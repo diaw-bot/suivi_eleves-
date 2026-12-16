@@ -3,12 +3,13 @@ const PROPRIETAIRE = "diaw-bot";
 const DEPOT = "suivi_eleves-";
 
 async function chargerDevoirs() {
-  const url = `https://api.github.com/repos/${PROPRIETAIRE}/${DEPOT}/contents/`;
+  const url = `https://api.github.com/repos/${PROPRIETAIRE}/${DEPOT}/contents/?ref=main`;
 
   const reponse = await fetch(url);
   if (!reponse.ok) {
-    throw new Error("Impossible de récupérer les fichiers GitHub.");
-  }
+  const erreur = await reponse.text();
+  throw new Error("GitHub : " + reponse.status + " - " + erreur);
+}
 
   const fichiers = await reponse.json();
 
