@@ -1,6 +1,6 @@
 
 const PROPRIETAIRE = "diaw-bot";
-const DEPOT = "suivi_eleves";
+const DEPOT = "suivi_eleves-";
 
 async function chargerDevoirs() {
   const url = `https://api.github.com/repos/${PROPRIETAIRE}/${DEPOT}/contents/`;
