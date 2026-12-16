@@ -1,30 +1,62 @@
 
-const classes = ["6e", "5e", "4e", "3e"];
-const matieres = ["maths", "svt"];
+const PROPRIETAIRE = "diaw-bot";
+const DEPOT = "suivi_eleves";
 
 async function chargerDevoirs() {
-  const fichiers = await fetch("./").then(r => r.text());
+  const url = `https://api.github.com/repos/${PROPRIETAIRE}/${DEPOT}/contents/`;
 
-  const liens = [...fichiers.matchAll(
-    /href="([^"]+\.html)"/gi
-  )].map(m => decodeURIComponent(m[1]));
+  const reponse = await fetch(url);
+  if (!reponse.ok) {
+    throw new Error("Impossible de récupérer les fichiers GitHub.");
+  }
 
-  const devoirs = {};
+  const fichiers = await reponse.json();
+
+  const classes = ["6e", "5e", "4e", "3e"];
+  const matieres = ["maths", "svt"];
+
+  const contenu = document.getElementById("contenu");
+  contenu.innerHTML = "";
 
   classes.forEach(classe => {
-    devoirs[classe] = {};
+    const carte = document.createElement("section");
+    carte.className = "card";
+
+    const titre = document.createElement("h2");
+    titre.textContent = "Classe de " + classe;
+    carte.appendChild(titre);
 
     matieres.forEach(matiere => {
-      devoirs[classe][matiere] = liens.filter(f => {
-        const nom = f.toLowerCase().split("/").pop();
-        return nom.startsWith(`${classe}-${matiere}`);
+      const sousTitre = document.createElement("h3");
+      sousTitre.textContent =
+        matiere === "maths" ? "Mathématiques" : "SVT";
+      carte.appendChild(sousTitre);
+
+      const devoirs = fichiers
+        .filter(f => f.type === "file" && f.name.toLowerCase().startsWith(classe + "-" + matiere) && f.name.toLowerCase().endsWith(".html"))
+        .sort((a, b) => a.name.localeCompare(b.name, "fr", {numeric:true}));
+
+      if (devoirs.length === 0) {
+        const vide = document.createElement("p");
+        vide.textContent = "Aucun devoir disponible.";
+        carte.appendChild(vide);
+      }
+
+      devoirs.forEach((fichier, index) => {
+        const lien = document.createElement("a");
+        lien.href = "./" + encodeURIComponent(fichier.name);
+        lien.textContent = "Devoir " + (index + 1);
+        carte.appendChild(lien);
       });
     });
-  });
 
-  return devoirs;
+    contenu.appendChild(carte);
+  });
 }
 
-chargerDevoirs().then(data => {
-  console.log("Devoirs détectés :", data);
+document.addEventListener("DOMContentLoaded", () => {
+  chargerDevoirs().catch(erreur => {
+    document.getElementById("contenu").textContent =
+      "Erreur de chargement : " + erreur.message;
+  });
 });
