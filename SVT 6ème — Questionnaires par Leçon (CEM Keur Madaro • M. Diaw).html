@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVT 6ème — Questionnaires par Leçon (CEM Keur Madaro • M. Diaw)</title>
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --surface: #ffffff;
+    --surface-alt: #f8faf9;
+    --primary: #146c43;
+    --primary-dark: #0d4d30;
+    --primary-light: #e6f4ec;
+    --accent: #b45309;
+    --accent-light: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dce5df;
+    --danger: #b91c1c;
+    --danger-light: #fee2e2;
+    --success: #15803d;
+    --success-light: #dcfce7;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header.inst-header {
+    background: linear-gradient(135deg, #0d4d30, #146c43);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .inst-top {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  .inst-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 4px 0 2px;
+  }
+  .inst-sub {
+    font-size: 0.9rem;
+    opacity: 0.95;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, transform 0.1s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-light:hover { background: rgba(255,255,255,0.26); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-whatsapp { background: #16a34a; color: #fff; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .layout {
+    max-width: 1240px;
+    margin: 20px auto;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { order: 2; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+  .sidebar h2 {
+    font-size: 1rem;
+    margin: 0 0 12px;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .theme-group { margin-bottom: 14px; }
+  .theme-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 10px 0 6px;
+    letter-spacing: 0.03em;
+  }
+  .lesson-nav-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson-nav-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+  .lesson-nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-done { background: var(--success-light); color: var(--success); }
+  .lesson-nav-btn.active .badge-done { background: #fff; color: var(--primary-dark); }
+  .badge-todo { background: #e2e8f0; color: #475569; }
+  .lesson-nav-btn.active .badge-todo { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .student-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field-group input, .field-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .lesson-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lesson-card h3 { margin: 4px 0; font-size: 0.98rem; color: var(--primary-dark); }
+  .lesson-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+  .lesson-header {
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .lesson-header .theme-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .lesson-header h2 { margin: 4px 0 6px; font-size: 1.25rem; }
+  .obj-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .progress-wrap {
+    margin: 12px 0 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .q-card.correct { border-color: #86efac; background: #f0fdf4; }
+  .q-card.wrong { border-color: #fca5a5; background: #fef2f2; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-num { font-weight: 700; color: var(--primary-dark); font-size: 0.92rem; }
+  .q-type {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .q-text { font-weight: 600; margin-bottom: 10px; font-size: 0.96rem; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    background: var(--surface-alt);
+    font-size: 0.92rem;
+  }
+  .opt-label:hover { border-color: var(--primary); background: var(--primary-light); }
+  .opt-label input { margin-top: 3px; accent-color: var(--primary); }
+  .short-input, .essay-input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .essay-input { min-height: 78px; resize: vertical; }
+
+  .feedback-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+  }
+  .feedback-box.bad { border-left-color: var(--danger); }
+
+  .score-panel {
+    background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+    border: 2px solid #86efac;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .score-big {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+  .report-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.84rem;
+    white-space: pre-wrap;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 10px 0;
+  }
+  .self-grade-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.84rem;
+  }
+  .mini-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+  .mini-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .actions-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<header class="inst-header">
+  <div class="header-inner">
+    <div>
+      <div class="inst-top">République du Sénégal • IA Thiès • IEF Thiès Département • CEM Keur Madaro</div>
+      <div class="inst-title">SVT 6ème — Questionnaires séparés par leçon</div>
+      <div class="inst-sub">Professeur : Monsieur Diaw • Programme officiel (GP &amp; GU) • 14 leçons × 20 questions</div>
+    </div>
+    <div class="nav-bar">
+      <button type="button" class="btn btn-light" id="btnHome">Accueil</button>
+      <button type="button" class="btn btn-light" id="btnPrev">Précédent</button>
+      <button type="button" class="btn btn-light" id="btnNext">Suivant</button>
+      <button type="button" class="btn btn-light" id="btnKey">Corrigé</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar card">
+    <h2>Programme SVT 6e (14 Leçons)</h2>
+    <div id="sidebarList"></div>
+  </aside>
+
+  <main>
+    <section class="card" style="margin-bottom:16px;">
+      <div class="student-bar">
+        <div class="field-group">
+          <label for="stuName">Nom et Prénom de l'élève</label>
+          <input type="text" id="stuName" placeholder="Ex. : Aminata Diallo">
+        </div>
+        <div class="field-group">
+          <label for="stuClass">Classe</label>
+          <select id="stuClass">
+            <option value="6ème A">6ème A</option>
+            <option value="6ème B">6ème B</option>
+            <option value="6ème C">6ème C</option>
+            <option value="6ème D">6ème D</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="stuDate">Date</label>
+          <input type="date" id="stuDate">
+        </div>
+        <div class="field-group">
+          <label for="profPhone">WhatsApp du Professeur (optionnel)</label>
+          <input type="tel" id="profPhone" placeholder="Ex. : 22177XXXXXXX">
+        </div>
+      </div>
+    </section>
+
+    <section id="mainContent" class="card"></section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const LESSONS = [{"id": 1, "theme": "Thème 1 : Environnement", "title": "Leçon 1 : Les composantes de l'environnement", "duration": "04 heures", "objectives": ["Identifier les composantes de l'environnement", "Classifier les composantes selon des critères (vivant / non vivant)", "Réaliser un herbier et une collection d'animaux", "Rédiger un compte rendu de sortie"], "questions": [{"type": "single", "q": "Laquelle de ces composantes de l'environnement appartient au milieu physique (non vivant) ?", "opts": ["Le manguier", "Le champignon", "La roche", "Le criquet"], "ans": 2, "exp": "Les roches, l'eau, l'air et le sol sont des composantes minérales non vivantes du milieu physique."}, {"type": "single", "q": "Quel matériel utilise-t-on principalement pour sécher et aplatir les échantillons de plantes d'un herbier ?", "opts": ["Du formol", "Du papier journal", "Des aiguilles entomologiques", "Un thermomètre"], "ans": 1, "exp": "Le papier journal absorbe l'humidité des végétaux pressés pour réaliser un herbier."}, {"type": "single", "q": "Dans un environnement proche du CEM Keur Madaro, un bâtiment scolaire et une route goudronnée sont classés parmi :", "opts": ["Les composantes vivantes", "Les composantes minérales naturelles", "Les constructions humaines (aménagements)", "Les champignons"], "ans": 2, "exp": "Les bâtiments, routes et champs aménagés représentent les réalisations humaines (composantes non vivantes)."}, {"type": "single", "q": "Parmi les éléments suivants, lequel est un être vivant ?", "opts": ["Le sable", "L'air", "Le champignon", "L'eau de pluie"], "ans": 2, "exp": "Les champignons, tout comme les végétaux et les animaux, sont des êtres vivants."}, {"type": "single", "q": "À quel moment d'un compte rendu de sortie indique-t-on la date, le lieu et les objectifs de la visite ?", "opts": ["Dans la conclusion", "Dans l'introduction", "Dans la légende de l'herbier", "Dans la liste du matériel"], "ans": 1, "exp": "L'introduction d'un compte rendu précise toujours le lieu, la date, l'heure et les objectifs de la sortie."}, {"type": "single", "q": "Quel produit liquide est cité dans le Guide d'Usage pour conserver certains petits animaux récoltés ?", "opts": ["L'huile végétale", "L'alcool ou le formol", "L'eau salée", "Le jus de citron"], "ans": 1, "exp": "On utilise de l'alcool ou du formol (sous supervision) pour conserver les échantillons animaux."}, {"type": "multi", "q": "Cochez les composantes VIVANTES de l'environnement :", "opts": ["Un baobab", "Une termitière occupée par des termites", "Le sol argileux", "Un champignon poussant sur du bois", "L'eau du marigot"], "ans": [0, 1, 3], "exp": "Les végétaux (baobab), les animaux (termites) et les champignons sont des êtres vivants."}, {"type": "multi", "q": "Quels éléments sont indispensables pour réaliser un herbier complet et exploitable ?", "opts": ["Chemise cartonnée A4", "Étiquettes d'identification", "Papier journal et scotch", "Formol pur", "Échantillons de végétaux séchés"], "ans": [0, 1, 2, 4], "exp": "Un herbier nécessite des plantes séchées entre du papier journal, fixées sur chemise cartonnée avec étiquettes."}, {"type": "multi", "q": "Lors d'une sortie écologique, quels outils permettent de recueillir des informations sur le milieu ?", "opts": ["Un bloc-notes et des crayons", "Un plan de situation du milieu", "Un thermomètre", "Un appareil photographique"], "ans": [0, 1, 2, 3], "exp": "Tous ces outils servent à observer, localiser, mesurer la température et noter les observations."}, {"type": "multi", "q": "Parmi les éléments suivants, cochez ceux qui relèvent du milieu physique non vivant :", "opts": ["L'air", "Les roches", "Les algues", "L'eau", "Le sol"], "ans": [0, 1, 3, 4], "exp": "L'air, les roches, l'eau et le sol forment les composantes minérales non vivantes."}, {"type": "tf", "q": "Les champignons font partie des composantes non vivantes de l'environnement.", "ans": false, "exp": "Faux. Les champignons sont des êtres vivants, distincts des végétaux et des animaux."}, {"type": "tf", "q": "Un compte rendu de sortie doit comporter une introduction, un développement et une conclusion.", "ans": true, "exp": "Vrai. C'est la structure réglementaire évaluée selon la grille du GP."}, {"type": "tf", "q": "Le critère « vivant / non vivant » permet de classer toutes les composantes d'un paysage.", "ans": true, "exp": "Vrai. C'est le critère fondamental de classification des composantes de l'environnement en 6e."}, {"type": "tf", "q": "Pour réaliser une collection d'insectes, on peut utiliser du polystyrène et des aiguilles.", "ans": true, "exp": "Vrai. Le polystyrène et les aiguilles permettent de fixer et présenter proprement les insectes."}, {"type": "short", "q": "Comment appelle-t-on une collection de plantes séchées, pressées et étiquetées sur des feuilles ?", "keywords": ["herbier"], "model": "Un herbier."}, {"type": "short", "q": "Citez deux composantes minérales non vivantes de l'environnement.", "keywords": ["eau", "air", "sol", "roche"], "model": "L'eau, l'air, le sol ou les roches."}, {"type": "short", "q": "Dans un compte rendu de sortie, quelle partie présente le bilan sommaire par rapport aux objectifs ?", "keywords": ["conclusion"], "model": "La conclusion."}, {"type": "essay", "q": "Un élève note lors d'une sortie : « J'ai observé un margouillat sur un mur en béton à l'ombre d'un neem, près d'une flaque d'eau. » Classez tous les éléments soulignés en composantes vivantes, composantes minérales et constructions humaines.", "model": "Composantes vivantes : margouillat (animal), neem (végétal). Composante minérale : eau (flaque d'eau). Construction humaine : mur en béton."}, {"type": "essay", "q": "Expliquez en 3 à 4 lignes les principales étapes pour réaliser un herbier propre et bien identifié.", "model": "1) Récolter des échantillons entiers (feuilles, tige, fleur). 2) Les étaler soigneusement et les sécher entre des feuilles de papier journal sous presse. 3) Fixer la plante sèche sur une chemise cartonnée A4 avec du scotch. 4) Coller une étiquette indiquant le nom, le lieu et la date de récolte."}, {"type": "essay", "q": "Pourquoi est-il important d'utiliser un vocabulaire scientifique précis et des illustrations dans un compte rendu de sortie ?", "model": "Cela rend le compte rendu clair, rigoureux et compréhensible, permet de vérifier l'exactitude des observations et facilite l'exploitation des données récoltées sur le terrain."}]}, {"id": 2, "theme": "Thème 1 : Environnement", "title": "Leçon 2 : Classification et répartition des êtres vivants", "duration": "04 heures", "objectives": ["Déterminer des critères de classification pour les végétaux et les animaux", "Classifier les végétaux (plantes à fleurs / sans fleurs) et les animaux (vertébrés / invertébrés)", "Expliquer la répartition des êtres vivants en fonction des facteurs du milieu"], "questions": [{"type": "single", "q": "Quel critère permet de classer simplement les végétaux en deux grands groupes en classe de 6e ?", "opts": ["La couleur des feuilles", "La présence ou l'absence de fleurs", "La hauteur de la tige", "L'odeur des racines"], "ans": 1, "exp": "Selon le GU 6e, on classe les végétaux en plantes à fleurs et plantes sans fleurs."}, {"type": "single", "q": "Parmi ces végétaux, lequel est une plante SANS fleurs ?", "opts": ["Le manguier", "L'arachide", "La fougère", "Le bissap (oseille de Guinée)"], "ans": 2, "exp": "Les fougères et les algues sont des plantes sans fleurs."}, {"type": "single", "q": "Quel critère permet de distinguer un vertébré d'un invertébré ?", "opts": ["La présence d'ailes", "La présence ou l'absence de colonne vertébrale", "Le nombre de pattes", "Le milieu de vie aquatique"], "ans": 1, "exp": "Les vertébrés possèdent une colonne vertébrale (squelette interne), contrairement aux invertébrés."}, {"type": "single", "q": "Lequel de ces animaux est un invertébré ?", "opts": ["Le tilapia (carpe)", "Le crapaud", "Le criquet", "Le pigeon"], "ans": 2, "exp": "Le criquet est un insecte sans colonne vertébrale : c'est un invertébré."}, {"type": "single", "q": "Pourquoi les mousses et les fougères vivent-elles surtout dans les endroits ombragés et humides ?", "opts": ["Elles craignent l'air", "Elles ont besoin d'humidité et d'une faible luminosité", "Elles mangent de la terre", "Elles fuient les animaux"], "ans": 1, "exp": "La répartition des êtres vivants dépend des facteurs du milieu (humidité, luminosité, température)."}, {"type": "single", "q": "Qu'est-ce qu'un critère de classification ?", "opts": ["Le nom latin d'un animal", "Un caractère précis choisi pour regrouper ou séparer des êtres vivants", "L'âge d'un arbre", "Le poids d'un échantillon"], "ans": 1, "exp": "Un critère de classification est un caractère observable (ex. présence de fleurs ou de vertèbres) permettant de trier."}, {"type": "multi", "q": "Cochez les animaux qui sont des VERTÉBRÉS :", "opts": ["La vache", "Le serpent", "L'escargot", "La sardine", "L'araignée"], "ans": [0, 1, 3], "exp": "La vache (mammifère), le serpent (reptile) et la sardine (poisson) ont une colonne vertébrale."}, {"type": "multi", "q": "Cochez les facteurs physiques du milieu qui influencent la répartition des êtres vivants :", "opts": ["L'humidité", "La température", "La luminosité (éclairement)", "La profondeur dans l'eau", "La marque de l'appareil photo"], "ans": [0, 1, 2, 3], "exp": "L'humidité, la température, la luminosité et la profondeur expliquent où vivent les espèces."}, {"type": "multi", "q": "Parmi ces végétaux, lesquels sont des plantes À FLEURS ?", "opts": ["Le mil", "L'algue verte", "Le baobab", "Le haricot (niébé)", "La fougère"], "ans": [0, 2, 3], "exp": "Le mil, le baobab et le niébé produisent des fleurs (puis des graines)."}, {"type": "multi", "q": "Cochez les animaux INVERTÉBRÉS :", "opts": ["Le ver de terre", "La crevette", "Le margouillat", "Le moustique", "La grenouille"], "ans": [0, 1, 3], "exp": "Le ver de terre, la crevette et le moustique ne possèdent pas de colonne vertébrale."}, {"type": "tf", "q": "Une algue marine est une plante à fleurs.", "ans": false, "exp": "Faux. Les algues sont des végétaux sans fleurs."}, {"type": "tf", "q": "Le poisson possède une colonne vertébrale : c'est donc un vertébré.", "ans": true, "exp": "Vrai. L'arête centrale du poisson correspond à sa colonne vertébrale."}, {"type": "tf", "q": "Tous les êtres vivants peuvent vivre dans n'importe quel milieu quelles que soient la température et l'humidité.", "ans": false, "exp": "Faux. Chaque être vivant a des exigences précises vis-à-vis des facteurs du milieu."}, {"type": "tf", "q": "La présence d'eau est un facteur déterminant pour la répartition des êtres vivants dans les régions sahéliennes.", "ans": true, "exp": "Vrai. L'eau et l'humidité conditionnent fortement la présence des végétaux et des animaux."}, {"type": "short", "q": "Comment appelle-t-on un animal qui possède une colonne vertébrale ?", "keywords": ["vertébré", "vertebre"], "model": "Un vertébré."}, {"type": "short", "q": "Dans quel grand groupe de végétaux classe-t-on le manguier et le niébé ?", "keywords": ["fleurs", "plante à fleurs", "plantes à fleurs"], "model": "Les plantes à fleurs."}, {"type": "short", "q": "Citez deux facteurs du milieu qui varient avec la profondeur dans un océan ou un lac.", "keywords": ["luminosité", "lumière", "température", "oxygène"], "model": "La luminosité (éclairement) et la température."}, {"type": "essay", "q": "On observe sous une pierre humide des cloportes et des vers de terre, alors que sur un rocher en plein soleil on observe des lézards. Expliquez cette répartition différente.", "model": "Les cloportes et les vers de terre recherchent l'humidité et fuient la forte lumière et la chaleur (facteurs du milieu). Le lézard supporte mieux la chaleur et la lumière directe."}, {"type": "essay", "q": "Proposez une classification simple des six êtres vivants suivants en précisant vos critères : manguier, fougère, chèvre, criquet, algue, tilapia.", "model": "1) Végétaux : plantes à fleurs (manguier), plantes sans fleurs (fougère, algue). 2) Animaux : vertébrés (chèvre, tilapia), invertébrés (criquet)."}, {"type": "essay", "q": "Lors d'une étude de trois milieux (mare, forêt claire, dune de sable), on constate que les espèces changent d'un milieu à l'autre. Rédigez une conclusion expliquant ce constat.", "model": "Les êtres vivants ne sont pas répartis au hasard : leur présence dépend des conditions physiques du milieu (présence d'eau, humidité, température, éclairement, nature du sol)."}]}, {"id": 3, "theme": "Thème 1 : Environnement", "title": "Leçon 3 : Les relations dans l'environnement", "duration": "06 heures", "objectives": ["Identifier les relations entre les êtres vivants (prédation, parasitisme, symbiose, commensalisme, coopération)", "Définir la notion de chaîne alimentaire et identifier ses maillons", "Expliquer l'influence des facteurs climatiques et édaphiques", "Identifier les actions favorables et défavorables de l'Homme"], "questions": [{"type": "single", "q": "Comment appelle-t-on la relation où un animal (le lion) tue et mange un autre animal (la gazelle) ?", "opts": ["Le parasitisme", "La prédation", "La symbiose", "Le commensalisme"], "ans": 1, "exp": "La prédation est la relation entre un prédateur qui capture et tue une proie pour s'en nourrir."}, {"type": "single", "q": "Dans une relation de parasitisme (ex. : le paludisme ou les tiques sur une vache), quel est l'effet sur les deux partenaires ?", "opts": ["Les deux en tirent profit", "L'un profite aux dépens de l'autre qui est lésé", "Aucun des deux n'est affecté", "Ils vivent sans contact"], "ans": 1, "exp": "Le parasite vit aux dépens de son hôte et lui nuit sans le tuer immédiatement."}, {"type": "single", "q": "Dans une chaîne alimentaire : Herbe → Criquet → Crapaud → Serpent, que signifie la flèche « → » ?", "opts": ["« court après »", "« est mangé par »", "« protège »", "« habite avec »"], "ans": 1, "exp": "La flèche signifie « est mangé par » et indique le sens du transfert de matière."}, {"type": "single", "q": "Quel est généralement le premier maillon d'une chaîne alimentaire ?", "opts": ["Un carnivore", "Un végétal chlorophyllien (producteur)", "Un parasite", "Un oiseau"], "ans": 1, "exp": "Les végétaux verts (producteurs) fabriquent la matière organique et forment le premier maillon."}, {"type": "single", "q": "Que désignent les facteurs « édaphiques » dans un milieu ?", "opts": ["Les facteurs liés au vent et à la pluie", "Les caractères et propriétés du sol", "Les relations entre animaux", "La hauteur des arbres"], "ans": 1, "exp": "Les facteurs édaphiques concernent les caractéristiques du sol (texture, humidité, perméabilité)."}, {"type": "single", "q": "Parmi ces actions de l'Homme sur l'environnement, laquelle est FAVORABLE ?", "opts": ["Les feux de brousse", "Le reboisement", "Le braconnage", "Le rejet d'eaux usées dans la mer"], "ans": 1, "exp": "Le reboisement protège les sols contre l'érosion et restaure le couvert végétal."}, {"type": "multi", "q": "Cochez les facteurs CLIMATIQUES du milieu physique :", "opts": ["La température", "L'humidité / pluviosité", "L'éclairement", "La prédation", "La porosité du sol"], "ans": [0, 1, 2], "exp": "Température, humidité et éclairement sont des facteurs climatiques."}, {"type": "multi", "q": "Cochez les actions NÉFASTES (défavorables) de l'Homme sur l'environnement :", "opts": ["La déforestation abusive", "La pollution par les plastiques", "La création de réserves naturelles", "Les feux de brousse", "Le tri des déchets"], "ans": [0, 1, 3], "exp": "Déforestation, pollution plastique et feux de brousse dégradent les écosystèmes."}, {"type": "multi", "q": "Quelles relations entre êtres vivants profitent aux DEUX partenaires ?", "opts": ["La symbiose (association obligatoire)", "La coopération (association facultative)", "Le parasitisme", "La prédation"], "ans": [0, 1], "exp": "La symbiose et la coopération sont des relations à bénéfice mutuel."}, {"type": "multi", "q": "Dans la chaîne alimentaire : Feuilles de mil → Chenille → Oiseau → Épervier, cochez les affirmations vraies :", "opts": ["Le mil est le producteur", "La chenille est un consommateur primaire", "L'épervier est mangé par la chenille", "L'oiseau est un prédateur de la chenille"], "ans": [0, 1, 3], "exp": "Le mil produit la matière, la chenille mange le mil, l'oiseau mange la chenille."}, {"type": "tf", "q": "Dans le commensalisme, un être vivant tire profit d'un autre sans lui causer de tort.", "ans": true, "exp": "Vrai. Le commensal profite (abri, restes de nourriture) sans nuire à son hôte."}, {"type": "tf", "q": "La température et l'humidité peuvent influencer la migration et la reproduction des animaux.", "ans": true, "exp": "Vrai. Les facteurs climatiques agissent sur la répartition, la migration, la nutrition et la reproduction."}, {"type": "tf", "q": "Une chaîne alimentaire peut commencer par un animal carnivore.", "ans": false, "exp": "Faux. Elle commence par un producteur (végétal chlorophyllien)."}, {"type": "tf", "q": "Réaliser une enquête locale permet d'identifier les actions néfastes de l'Homme et de proposer des solutions.", "ans": true, "exp": "Vrai. C'est l'une des activités clés de la Leçon 3 dans le GU."}, {"type": "short", "q": "Comment appelle-t-on une association étroite et durable bénéfique aux deux êtres vivants (ex. : champignon et algue dans un lichen) ?", "keywords": ["symbiose"], "model": "La symbiose."}, {"type": "short", "q": "Donnez le nom d'un facteur climatique qui agit sur la germination et la croissance des plantes.", "keywords": ["température", "humidité", "pluie", "éclairement", "lumière"], "model": "La température, l'humidité (ou l'éclairement)."}, {"type": "short", "q": "Écrivez une chaîne alimentaire simple à 3 maillons que l'on peut observer au Sénégal.", "keywords": ["herbe", "mil", "mangue", "chèvre", "criquet", "oiseau", "lion"], "model": "Exemple : Herbe → Mouton → Lion (ou Mil → Criquet → Oiseau)."}, {"type": "essay", "q": "Expliquez la différence entre le parasitisme et le commensalisme en donnant un exemple pour chaque cas.", "model": "Dans le parasitisme, le parasite profite de l'hôte en lui nuisant (ex. : tique sur un bœuf, ascaris chez l'Homme). Dans le commensalisme, le commensal profite de l'hôte (abri, restes alimentaires) sans lui nuire (ex. : oiseau nichant sur un baobab)."}, {"type": "essay", "q": "Dans votre quartier ou village, vous constatez l'accumulation de sachets plastiques et la coupe d'arbres. Rédigez deux actions concrètes à proposer dans un compte rendu d'enquête.", "model": "1) Organiser des journées de nettoiement et installer des poubelles pour limiter les déchets plastiques. 2) Mener une campagne de reboisement et sensibiliser la population sur l'utilité des arbres."}, {"type": "essay", "q": "En vous appuyant sur la notion de chaîne alimentaire, expliquez ce qui se passerait si tous les végétaux d'un milieu disparaissaient.", "model": "Sans végétaux (premier maillon producteur), les herbivores mourraient de faim ou migreraient, entraînant ensuite la disparition des carnivores. Toute la chaîne alimentaire s'effondrerait."}]}, {"id": 4, "theme": "Thème 2 : Production d'aliments", "title": "Leçon 4 : La production d'aliments par les végétaux chlorophylliens", "duration": "06 heures", "objectives": ["Démontrer la production de matière par les végétaux chlorophylliens", "Découvrir par l'expérience les conditions de production de matière organique", "Expliquer l'importance des végétaux chlorophylliens (autotrophie, rejet d'O2, absorption de CO2)"], "questions": [{"type": "single", "q": "Comment appelle-t-on la capacité des végétaux chlorophylliens à fabriquer leur propre matière organique à partir de substances minérales ?", "opts": ["Le parasitisme", "L'autotrophie", "La respiration", "La prédation"], "ans": 1, "exp": "Les végétaux verts sont autotrophes : ils produisent eux-mêmes leur matière organique."}, {"type": "single", "q": "Quel gaz est absorbé par les feuilles vertes à la lumière pour produire la matière organique ?", "opts": ["Le dioxygène (O₂)", "Le dioxyde de carbone (CO₂)", "L'azote", "La vapeur d'eau uniquement"], "ans": 1, "exp": "À la lumière, la plante chlorophyllienne absorbe le dioxyde de carbone (CO₂)."}, {"type": "single", "q": "Quel gaz est rejeté dans l'atmosphère par une plante verte éclairée ?", "opts": ["Le dioxyde de carbone (CO₂)", "Le dioxygène (O₂)", "Le méthane", "Le chlore"], "ans": 1, "exp": "Les végétaux chlorophylliens rejettent du dioxygène (O₂), indispensable à la vie."}, {"type": "single", "q": "Dans une expérience, on place un cache noir sur une feuille verte exposée au soleil. Que veut-on tester ?", "opts": ["Le rôle de l'eau", "Le rôle de la lumière", "Le rôle des sels minéraux", "Le rôle du vent"], "ans": 1, "exp": "Le cache noir bloque la lumière ; cela permet de vérifier que la lumière est indispensable."}, {"type": "single", "q": "Quel réactif utilise-t-on en laboratoire pour mettre en évidence la présence de dioxyde de carbone (CO₂) ?", "opts": ["L'eau distillée", "L'eau de chaux", "L'alcool", "Le sel marin"], "ans": 1, "exp": "L'eau de chaux se trouble en présence de dioxyde de carbone (CO₂)."}, {"type": "single", "q": "Lequel de ces signes montre qu'une plante produit de la matière organique ?", "opts": ["Elle garde exactement le même poids", "Sa taille, son diamètre, son poids et son nombre de feuilles augmentent", "Ses feuilles tombent toutes", "Elle devient transparente"], "ans": 1, "exp": "La croissance (taille, diamètre, poids) et la production de feuilles, tiges et fruits prouvent la production de matière."}, {"type": "multi", "q": "Cochez TOUTES les conditions indispensables à la production de matière organique par les végétaux chlorophylliens :", "opts": ["L'eau", "Les sels minéraux", "Le dioxyde de carbone (CO₂)", "La lumière", "La chlorophylle"], "ans": [0, 1, 2, 3, 4], "exp": "Les cinq éléments (eau, sels minéraux, CO₂, lumière, chlorophylle) sont indispensables."}, {"type": "multi", "q": "Pourquoi les végétaux chlorophylliens sont-ils indispensables à la vie sur Terre ?", "opts": ["Ils produisent de la matière organique (aliments)", "Ils rejettent du dioxygène (O₂)", "Ils épurent l'atmosphère en absorbant le CO₂", "Ils détruisent les sols"], "ans": [0, 1, 2], "exp": "Ils nourrissent les chaînes alimentaires, enrichissent l'air en O₂ et absorbent le CO₂."}, {"type": "multi", "q": "Dans une expérience témoin sur la nutrition minérale, on arrose un plant A avec de l'eau distillée et un plant B avec de l'eau contenant des sels minéraux. Que vérifie-t-on ?", "opts": ["L'eau distillée ne contient pas de sels minéraux", "Le plant B se développe mieux grâce aux sels minéraux", "La plante n'a besoin que de lumière", "Les sels minéraux sont nécessaires à la croissance"], "ans": [0, 1, 3], "exp": "La comparaison entre eau distillée (sans sels minéraux) et eau avec engrais/sels minéraux montre la nécessité des sels minéraux."}, {"type": "multi", "q": "Cochez les éléments minéraux puisés dans le sol par les racines de la plante :", "opts": ["L'eau", "Les sels minéraux", "La lumière", "Le dioxyde de carbone de l'air"], "ans": [0, 1], "exp": "Les racines absorbent l'eau et les sels minéraux du sol."}, {"type": "tf", "q": "Une plante verte peut fabriquer sa matière organique dans l'obscurité totale.", "ans": false, "exp": "Faux. La lumière est une condition indispensable à la production de matière organique."}, {"type": "tf", "q": "La chlorophylle est le pigment vert qui permet aux plantes de capter la lumière.", "ans": true, "exp": "Vrai. Sans chlorophylle, la plante ne peut pas réaliser cette synthèse."}, {"type": "tf", "q": "Les végétaux chlorophylliens rejettent du dioxyde de carbone lorsqu'ils produisent leur matière à la lumière.", "ans": false, "exp": "Faux. Ils absorbent du CO₂ et rejettent du dioxygène (O₂)."}, {"type": "tf", "q": "L'augmentation du poids sec et du nombre de feuilles d'un plant de niébé témoigne d'une production de matière.", "ans": true, "exp": "Vrai. La croissance et le développement de nouveaux organes traduisent la production de matière."}, {"type": "short", "q": "Comment appelle-t-on le pigment vert présent dans les feuilles des plantes ?", "keywords": ["chlorophylle"], "model": "La chlorophylle."}, {"type": "short", "q": "Quel liquide sans sels minéraux utilise-t-on comme témoin pour montrer l'importance des sels minéraux ?", "keywords": ["eau distillée", "distillée"], "model": "L'eau distillée."}, {"type": "short", "q": "Quel gaz les végétaux chlorophylliens rejettent-ils dans l'air lors de la production de matière organique ?", "keywords": ["oxygène", "dioxygène", "o2"], "model": "Le dioxygène (O₂)."}, {"type": "essay", "q": "Un élève place deux plantes identiques sous cloche : la plante A reçoit de l'air normal et de la lumière ; la plante B reçoit de l'air sans CO₂ (absorbé par de la potasse) et de la lumière. La plante A grandit, la plante B dépérit. Quelle conclusion tirez-vous ?", "model": "Les deux montages ne diffèrent que par la présence ou l'absence de CO₂. On en conclut que le dioxyde de carbone (CO₂) est indispensable à la croissance et à la production de matière organique par les végétaux chlorophylliens."}, {"type": "essay", "q": "Expliquez pourquoi on dit que les forêts sont les « poumons » de la planète en utilisant vos connaissances de SVT.", "model": "Les arbres (végétaux chlorophylliens) absorbent le dioxyde de carbone (CO₂) en excès dans l'atmosphère et rejettent du dioxygène (O₂) nécessaire à la respiration des êtres vivants."}, {"type": "essay", "q": "Décrivez brièvement une expérience simple permettant de prouver que la lumière est nécessaire à la croissance d'une jeune plante verte.", "model": "On prend deux jeunes plants identiques bien arrosés : on place le plant 1 à la lumière du jour et le plant 2 sous un carton opaque (à l'obscurité). Après quelques jours, le plant 1 reste vert et grandit, tandis que le plant 2 jaunit et cesse de croître : la lumière est donc indispensable."}]}, {"id": 5, "theme": "Thème 2 : Production d'aliments", "title": "Leçon 5 : L'amélioration de la production d'aliments par les animaux et les végétaux", "duration": "04 heures", "objectives": ["Expliquer la notion de production de matière par les animaux", "Identifier les conditions nécessaires et techniques pour améliorer la production animale et végétale"], "questions": [{"type": "single", "q": "Lequel de ces exemples illustre la production de matière par les animaux ?", "opts": ["La marche du mouton", "La production de lait, de viande et d'œufs", "La respiration d'un oiseau", "L'aboiement d'un chien"], "ans": 1, "exp": "La croissance (poids, taille) et la production de lait, viande et œufs constituent la production de matière animale."}, {"type": "single", "q": "Quelle technique consiste à introduire artificiellement du sperme d'un taureau performant chez une vache pour améliorer la race ?", "opts": ["Le bouturage", "L'insémination artificielle", "Le traitement phytosanitaire", "Le paillage"], "ans": 1, "exp": "L'insémination artificielle permet d'obtenir des descendants plus productifs (lait, viande)."}, {"type": "single", "q": "Quel produit apporte-t-on au sol pour fournir aux cultures les sels minéraux nécessaires à un meilleur rendement ?", "opts": ["Des insecticides uniquement", "Des engrais (organiques ou chimiques)", "Du sable sec", "De l'eau distillée"], "ans": 1, "exp": "L'apport d'engrais enrichit le sol en sels minéraux indispensables aux végétaux."}, {"type": "single", "q": "Que signifie « traitement phytosanitaire » en agriculture ?", "opts": ["Soigner les vaches malades", "Protéger les plantes contre les maladies et les ravageurs", "Construire un poulailler", "Trier les œufs"], "ans": 1, "exp": "Les traitements phytosanitaires protègent les cultures contre les insectes ravageurs et maladies."}, {"type": "single", "q": "La sélection animale consiste à :", "opts": ["Garder uniquement les animaux âgés", "Choisir les meilleurs reproducteurs selon les qualités recherchées", "Supprimer l'alimentation des animaux", "Mélanger toutes les espèces"], "ans": 1, "exp": "La sélection consiste à choisir les reproducteurs les plus performants (lait, viande, ponte)."}, {"type": "single", "q": "Le croisement en élevage vise à :", "opts": ["Réunir les qualités de deux races différentes chez les descendants", "Empêcher la reproduction", "Diminuer le poids des animaux", "Supprimer les soins vétérinaires"], "ans": 0, "exp": "Le croisement (ex. : race locale résistante × race laitière) combine résistance et forte production."}, {"type": "multi", "q": "Cochez les conditions nécessaires pour améliorer la production d'un élevage (bovins, volailles) :", "opts": ["Des soins vétérinaires (vaccinations, déparasitage)", "Une amélioration de l'habitat (hygiène, aération)", "Une alimentation riche et équilibrée", "L'abandon des animaux sans eau"], "ans": [0, 1, 2], "exp": "Soins vétérinaires, habitat sain et alimentation adaptée sont les conditions de base."}, {"type": "multi", "q": "Cochez les techniques utilisées pour améliorer la production ANIMALE :", "opts": ["La sélection", "Le croisement", "L'insémination artificielle", "Le sarclage"], "ans": [0, 1, 2], "exp": "Sélection, croisement et insémination artificielle sont les techniques d'amélioration animale du GU."}, {"type": "multi", "q": "Cochez les techniques ou conditions permettant d'améliorer les rendements VÉGÉTAUX :", "opts": ["L'apport d'engrais", "Les traitements phytosanitaires", "L'utilisation de semences sélectionnées et l'irrigation", "La destruction des racines"], "ans": [0, 1, 2], "exp": "Engrais, protection phytosanitaire, bonnes semences et eau améliorent la production végétale."}, {"type": "multi", "q": "À quoi reconnaît-on qu'un animal d'élevage produit de la matière ?", "opts": ["Son poids augmente", "Sa taille augmente", "La femelle produit du lait ou des œufs", "Il dort toute la journée"], "ans": [0, 1, 2], "exp": "Croissance (taille, poids, portée) et productions (lait, viande, œufs) traduisent la production de matière."}, {"type": "tf", "q": "Les animaux fabriquent leur matière à partir des aliments qu'ils consomment.", "ans": true, "exp": "Vrai. Contrairement aux végétaux autotrophes, les animaux doivent consommer des aliments."}, {"type": "tf", "q": "L'amélioration de l'habitat (poulailler ou étable propre) n'a aucun effet sur la production animale.", "ans": false, "exp": "Faux. Un habitat propre et adapté réduit les maladies et améliore la productivité."}, {"type": "tf", "q": "Au Sénégal, le croisement entre une vache locale (résistante au climat) et un taureau de race laitière permet d'augmenter la production de lait.", "ans": true, "exp": "Vrai. C'est un exemple concret d'amélioration génétique pratiqué au Sénégal."}, {"type": "tf", "q": "Les engrais organiques (fumier, compost) appauvrissent le sol en sels minéraux.", "ans": false, "exp": "Faux. Le fumier et le compost enrichissent le sol en matière organique et en sels minéraux."}, {"type": "short", "q": "Citez deux techniques utilisées pour améliorer la production animale.", "keywords": ["sélection", "croisement", "insémination"], "model": "La sélection, le croisement ou l'insémination artificielle."}, {"type": "short", "q": "Quel type de soins protège les animaux d'élevage contre les maladies ?", "keywords": ["vétérinaire", "vaccin", "soins"], "model": "Les soins vétérinaires (vaccinations, traitements)."}, {"type": "short", "q": "Comment appelle-t-on l'apport de substances nutritives minérales aux cultures ?", "keywords": ["engrais", "fertilisation", "fumier"], "model": "L'apport d'engrais (fertilisation)."}, {"type": "essay", "q": "Un éleveur de Thiès constate que ses poules pondent peu d'œufs et tombent souvent malades. Proposez-lui trois mesures concrètes pour améliorer sa production.", "model": "1) Améliorer l'habitat : nettoyer et aérer le poulailler. 2) Assurer des soins vétérinaires réguliers (vaccination, déparasitage). 3) Donner une alimentation équilibrée et de l'eau propre en quantité suffisante."}, {"type": "essay", "q": "Expliquez la différence entre la production de matière chez un végétal chlorophyllien et chez un animal.", "model": "Le végétal chlorophyllien est autotrophe : il produit sa matière organique à partir d'éléments minéraux (eau, sels minéraux, CO₂) grâce à la lumière. L'animal doit consommer des aliments (matière organique) pour croître et produire viande, lait ou œufs."}, {"type": "essay", "q": "Un agriculteur obtient une faible récolte de mil à cause des insectes ravageurs et d'un sol pauvre. Quelles deux techniques du cours lui conseillez-vous ?", "model": "1) Réaliser un apport d'engrais (fumier ou engrais minéral) pour enrichir le sol. 2) Effectuer un traitement phytosanitaire adapté pour protéger les plants contre les insectes ravageurs."}]}, {"id": 6, "theme": "Thème 3 : Déplacement chez les animaux", "title": "Leçon 6 : Adaptations aux déplacements en milieu terrestre", "duration": "10 heures", "objectives": ["Identifier les différents modes de déplacement en milieu terrestre", "Définir la notion de surface d'appui", "Décrire et schématiser l'organisation d'un membre locomoteur", "Expliquer les notions d'adaptation et de convergence"], "questions": [{"type": "single", "q": "Lequel de ces modes de déplacement est caractéristique du serpent en milieu terrestre ?", "opts": ["Le saut", "La reptation", "La marche bipède", "Le vol"], "ans": 1, "exp": "Le serpent se déplace par reptation en prenant appui sur le sol grâce à ses écailles et ondulations."}, {"type": "single", "q": "Qu'est-ce que la « surface d'appui » lors d'un déplacement terrestre ?", "opts": ["La partie du corps ou du membre qui entre en contact avec le sol pour pousser", "La couleur du pelage", "La tête de l'animal", "Le lieu où dort l'animal"], "ans": 0, "exp": "La surface d'appui est la zone de contact entre l'animal et le sol qui permet la propulsion."}, {"type": "single", "q": "Dans un membre locomoteur, quels sont les organes ACTIFS du mouvement ?", "opts": ["Les os", "Les muscles", "Les griffes", "Les poils"], "ans": 1, "exp": "Les muscles se contractent et tirent sur les os : ce sont les organes actifs du mouvement."}, {"type": "single", "q": "Dans un membre locomoteur, les os et les articulations constituent :", "opts": ["Les organes actifs", "Les organes passifs", "Les organes respiratoires", "Les surfaces portantes aériennes"], "ans": 1, "exp": "Les os ne se contractent pas eux-mêmes : ce sont les organes passifs mis en mouvement par les muscles."}, {"type": "single", "q": "Chez un animal sauteur comme la grenouille ou le criquet, quelle est la forme caractéristique des pattes postérieures ?", "opts": ["Courtes et droites", "Longues, musclées et repliées en Z", "En forme de nageoire", "Absentes"], "ans": 1, "exp": "Les pattes postérieures repliées en Z se détendent brusquement comme un ressort pour le saut."}, {"type": "single", "q": "Comment appelle-t-on le fait que des animaux de groupes différents (ex. : criquet et grenouille) possèdent des caractères semblables adaptés au même mode de déplacement ?", "opts": ["La parasitisme", "L'adaptation convergente (convergence)", "La germination", "L'autotrophie"], "ans": 1, "exp": "Deux animaux de groupes différents adaptés au même milieu/mode de vie présentent une convergence."}, {"type": "multi", "q": "Cochez les modes de déplacement en milieu terrestre :", "opts": ["La marche et la course", "Le saut", "La reptation", "La nage en haute mer"], "ans": [0, 1, 2], "exp": "Marche, course, saut et reptation sont des modes de déplacement terrestres."}, {"type": "multi", "q": "Cochez les étapes principales du saut chez un animal sauteur (ex. : grenouille ou lapin) :", "opts": ["La flexion (préparation / appui)", "La détente (extension brusque des membres postérieurs)", "La phase aérienne (suspension)", "La réception sur les membres antérieurs"], "ans": [0, 1, 2, 3], "exp": "Le saut comprend : flexion/impulsion, détente, suspension en l'air et réception."}, {"type": "multi", "q": "Cochez les éléments qui montrent l'adaptation du cheval ou de la gazelle à la course rapide :", "opts": ["Membres longs et fins", "Appui réduit à l'extrémité des doigts (onguligrade)", "Muscles puissants à la base des membres", "Corps lourd et pattes courtes"], "ans": [0, 1, 2], "exp": "La réduction de la surface d'appui au sabot, les membres longs et muscles puissants favorisent la course."}, {"type": "multi", "q": "Quels éléments doivent figurer sur un schéma fonctionnel d'un membre locomoteur ?", "opts": ["Un titre précis", "Les os (organes passifs)", "Les muscles (organes actifs)", "Des légendes claires et droites"], "ans": [0, 1, 2, 3], "exp": "Un schéma scientifique comporte un titre, les organes actifs/passifs et des légendes soignées."}, {"type": "tf", "q": "L'Homme, qui pose toute la plante du pied sur le sol, est un plantigrade.", "ans": true, "exp": "Vrai. La surface d'appui concerne toute la plante du pied."}, {"type": "tf", "q": "Les os se contractent tout seuls pour déplacer les membres.", "ans": false, "exp": "Faux. Ce sont les muscles (organes actifs) qui se contractent et tirent sur les os (organes passifs)."}, {"type": "tf", "q": "Le chat et le chien qui marchent sur leurs doigts sont des digitigrades.", "ans": true, "exp": "Vrai. Ils prennent appui sur leurs doigts."}, {"type": "tf", "q": "La ressemblance entre les pattes en Z du criquet (insecte) et de la grenouille (vertébré) est un exemple de convergence.", "ans": true, "exp": "Vrai. Deux groupes différents ont développé la même adaptation au saut."}, {"type": "short", "q": "Quel terme désigne les organes actifs qui permettent le mouvement des membres ?", "keywords": ["muscle", "muscles"], "model": "Les muscles."}, {"type": "short", "q": "Quelle lettre décrit la forme des pattes postérieures repliées d'un animal adapté au saut ?", "keywords": ["z"], "model": "En forme de Z."}, {"type": "short", "q": "Comment appelle-t-on le fait que la surface d'appui soit réduite aux sabots chez le cheval ?", "keywords": ["onguligrade"], "model": "Onguligrade."}, {"type": "essay", "q": "Expliquez pourquoi le guépard (digitigrade) et l'antilope (onguligrade) sont plus rapides à la course que l'ours ou l'Homme (plantigrades).", "model": "Chez le digitigrade et l'onguligrade, la surface d'appui au sol est réduite (doigts ou sabots), ce qui allonge le membre et diminue les frottements, permettant des foulées plus longues et plus rapides."}, {"type": "essay", "q": "Comparez le criquet et la grenouille : à quels groupes appartiennent-ils, quel est leur mode de déplacement commun, et quelle notion ce cas illustre-t-il ?", "model": "Le criquet est un invertébré (insecte) et la grenouille est un vertébré (amphibien). Tous deux pratiquent le saut grâce à de longues pattes postérieures musclées repliées en Z. Cela illustre la notion d'adaptation convergente (convergence)."}, {"type": "essay", "q": "Décrivez comment les muscles et les os coopèrent pour réaliser un mouvement d'extension de la patte lors du saut.", "model": "Les muscles (organes actifs) se contractent et exercent une traction sur les os (organes passifs) articulés entre eux, provoquant le dépliement rapide du membre qui pousse sur le sol."}]}, {"id": 7, "theme": "Thème 3 : Déplacement chez les animaux", "title": "Leçon 7 : Adaptations aux déplacements en milieu aérien", "duration": "10 heures", "objectives": ["Identifier le mode de déplacement en milieu aérien (le vol et ses phases)", "Définir la notion de surface portante", "Décrire et schématiser l'organisation de l'aile", "Expliquer les notions d'adaptation et de convergence en milieu aérien"], "questions": [{"type": "single", "q": "Quel est le mode de déplacement caractéristique des oiseaux, des chauves-souris et de nombreux insectes en milieu aérien ?", "opts": ["La reptation", "Le vol", "La nage", "Le saut uniquement"], "ans": 1, "exp": "Le vol est le mode de déplacement en milieu aérien."}, {"type": "single", "q": "Comment appelle-t-on la grande surface aplatie qui prend appui sur l'air pour soutenir l'animal en vol ?", "opts": ["La surface d'appui liquide", "La surface portante", "Le tégument", "La racine"], "ans": 1, "exp": "L'aile forme une surface portante qui s'appuie sur l'air."}, {"type": "single", "q": "Quelles sont les trois grandes phases d'un vol complet chez l'oiseau ?", "opts": ["Marche, course, arrêt", "Envol (décollage), vol proprement dit (battu ou plané), atterrissage", "Germination, croissance, floraison", "Absorption, digestion, rejet"], "ans": 1, "exp": "Le vol comporte l'envol, le vol proprement dit et l'atterrissage."}, {"type": "single", "q": "Chez l'oiseau, qu'est-ce qui forme la plus grande partie de la surface portante de l'aile ?", "opts": ["Des écailles", "Les grandes plumes (rémiges)", "Une membrane de peau sans plumes", "Des poils"], "ans": 1, "exp": "Les plumes (notamment les rémiges) forment une surface large, légère et imperméable à l'air."}, {"type": "single", "q": "Chez la chauve-souris, qu'est-ce qui constitue la surface portante de l'aile ?", "opts": ["Des plumes", "Une fine membrane de peau tendue entre les doigts allongés", "Des écailles rigides", "Des nageoires osseuses"], "ans": 1, "exp": "La chauve-souris est un mammifère dont l'aile est une membrane cutanée soutenue par des doigts très longs."}, {"type": "single", "q": "Quelle forme générale du corps facilite la pénétration dans l'air chez l'oiseau ?", "opts": ["Une forme cubique", "Une forme fuselée (aérodynamique)", "Une forme sphérique", "Une forme plate et carrée"], "ans": 1, "exp": "Le corps fuselé (aérodynamique) réduit la résistance de l'air pendant le vol."}, {"type": "multi", "q": "Cochez les adaptations qui allègent le corps de l'oiseau pour le vol :", "opts": ["Des os creux (pneumatiques) remplis d'air", "Des plumes légères", "L'absence de dents (remplacées par un bec léger)", "Des os très lourds et pleins de plomb"], "ans": [0, 1, 2], "exp": "Os creux, plumes légères et bec sans dents réduisent la masse de l'oiseau."}, {"type": "multi", "q": "Cochez les éléments qui participent à l'organisation de l'aile d'un oiseau :", "opts": ["Des os (humérus, radius, cubitus, main)", "Des muscles pectoraux puissants (organes actifs)", "Des plumes (rémiges)", "Des branchies"], "ans": [0, 1, 2], "exp": "L'aile associe squelette osseux (passif), muscles puissants (actifs) et plumes."}, {"type": "multi", "q": "Parmi les animaux suivants, lesquels sont adaptés au vol ?", "opts": ["Le pigeon", "La chauve-souris", "Le criquet adulte", "Le ver de terre"], "ans": [0, 1, 2], "exp": "Oiseaux (pigeon), mammifères volants (chauve-souris) et insectes ailés (criquet) pratiquent le vol."}, {"type": "multi", "q": "Quels caractères communs témoignent d'une convergence entre l'oiseau et la chauve-souris ?", "opts": ["Présence d'une large surface portante (aile)", "Corps léger et aérodynamique", "Muscles puissants assurant le battement des ailes", "Présence de plumes chez les deux"], "ans": [0, 1, 2], "exp": "La chauve-souris n'a pas de plumes (elle a des poils et une membrane), mais les deux ont une aile portante et des muscles puissants."}, {"type": "tf", "q": "La chauve-souris est un oiseau car elle sait voler.", "ans": false, "exp": "Faux. La chauve-souris est un mammifère (elle a des poils et allaite ses petits)."}, {"type": "tf", "q": "Lors du vol battu, l'oiseau abaisse vigoureusement ses ailes pour prendre appui sur l'air.", "ans": true, "exp": "Vrai. Le battement vers le bas pousse l'air et propulse l'oiseau."}, {"type": "tf", "q": "Dans le vol plané, l'oiseau garde les ailes étendues et immobiles en utilisant les courants d'air.", "ans": true, "exp": "Vrai. Les rapaces comme le milan utilisent souvent le vol plané."}, {"type": "tf", "q": "Les muscles pectoraux des oiseaux volants sont très peu développés.", "ans": false, "exp": "Faux. Les muscles pectoraux sont très puissants pour actionner les ailes."}, {"type": "short", "q": "Comment appelle-t-on la surface large et légère de l'aile qui s'appuie sur l'air ?", "keywords": ["surface portante", "portante"], "model": "La surface portante."}, {"type": "short", "q": "Quel adjectif qualifie la forme du corps de l'oiseau qui fend facilement l'air ?", "keywords": ["aérodynamique", "fuselée", "fuselé"], "model": "Fuselée (ou aérodynamique)."}, {"type": "short", "q": "Quels organes actifs actionnent les ailes lors du vol battu ?", "keywords": ["muscles", "pectoraux"], "model": "Les muscles (muscles pectoraux)."}, {"type": "essay", "q": "Comparez l'aile d'un oiseau et celle d'une chauve-souris (ressemblances et différences), puis indiquez la notion illustrée.", "model": "Ressemblances : toutes deux sont des membres antérieurs transformés en large surface portante légère, actionnée par des muscles puissants. Différences : l'aile de l'oiseau est recouverte de plumes, tandis que celle de la chauve-souris est une membrane de peau tendue entre de longs doigts. Cela illustre l'adaptation convergente (convergence) au vol."}, {"type": "essay", "q": "Expliquez comment le poids du corps d'un oiseau est réduit pour faciliter le vol.", "model": "L'oiseau possède des os creux remplis d'air (os pneumatiques), des plumes très légères, un bec corné sans dents et des sacs aériens, ce qui diminue fortement sa masse."}, {"type": "essay", "q": "Décrivez brièvement les trois phases du vol d'un pigeon observé dans la cour du collège.", "model": "1) L'envol : le pigeon pousse sur ses pattes et bat rapidement des ailes. 2) Le vol proprement dit : il alterne battements d'ailes et parfois vol plané. 3) L'atterrissage : il redresse le corps, freine avec ses ailes et la queue, puis se pose sur ses pattes."}]}, {"id": 8, "theme": "Thème 3 : Déplacement chez les animaux", "title": "Leçon 8 : Adaptations aux déplacements en milieu aquatique", "duration": "10 heures", "objectives": ["Identifier les modes de déplacement en milieu aquatique (nage, flottaison)", "Définir la surface d'appui en milieu aquatique", "Décrire l'organisation d'un membre locomoteur aquatique", "Expliquer les notions d'adaptation et de convergence en milieu aquatique"], "questions": [{"type": "single", "q": "Quel est le principal mode de déplacement actif des poissons dans l'eau ?", "opts": ["La reptation aérienne", "La nage", "Le saut", "La marche"], "ans": 1, "exp": "Les poissons se déplacent principalement par la nage."}, {"type": "single", "q": "Quelle forme du corps permet au poisson de glisser facilement dans l'eau en réduisant la résistance ?", "opts": ["Une forme carrée", "Une forme hydrodynamique (fuselée)", "Une forme étoilée", "Une forme sphérique"], "ans": 1, "exp": "La forme hydrodynamique (en fuseau) facilite la pénétration dans l'eau."}, {"type": "single", "q": "Chez le poisson, quelle nageoire assure principalement la propulsion vers l'avant ?", "opts": ["La nageoire caudale (queue)", "La nageoire dorsale", "La tête", "L'opercule"], "ans": 0, "exp": "Les ondulations du corps et la nageoire caudale poussent l'eau vers l'arrière pour propulser le poisson."}, {"type": "single", "q": "Chez le canard ou la grenouille, quelle adaptation de la patte augmente la surface d'appui sur l'eau ?", "opts": ["Des sabots", "Une palmure (membrane entre les doigts)", "Des plumes rémiges", "Des griffes rétractiles"], "ans": 1, "exp": "La palmure tendue entre les doigts forme une large rame qui s'appuie sur l'eau."}, {"type": "single", "q": "En milieu aquatique, quelle est la surface d'appui d'un animal nageur ?", "opts": ["L'air", "L'eau, sur laquelle s'appuient les nageoires ou pattes palmées", "Les rochers du fond uniquement", "Les nuages"], "ans": 1, "exp": "La nageoire ou la patte palmée pousse sur l'eau qui sert de milieu d'appui."}, {"type": "single", "q": "La ressemblance de forme entre un poisson (ex. : thiof), un dauphin (mammifère) et un manchot (oiseau) illustre :", "opts": ["Le parasitisme", "L'adaptation convergente (convergence)", "La germination", "La scissiparité"], "ans": 1, "exp": "Des animaux de groupes différents adaptés à la nage présentent une forme hydrodynamique : c'est la convergence."}, {"type": "multi", "q": "Cochez les caractères d'adaptation du poisson à la nage :", "opts": ["Corps fuselé (hydrodynamique)", "Peau glissante couverte de mucus et d'écailles", "Présence de nageoires (caudale, pectorales, dorsale...)", "Présence d'ailes à plumes"], "ans": [0, 1, 2], "exp": "Forme hydrodynamique, mucus glissant et nageoires optimisent la nage."}, {"type": "multi", "q": "Cochez les animaux qui possèdent des pattes palmées pour nager :", "opts": ["La grenouille", "Le canard", "Le pélican", "La chèvre"], "ans": [0, 1, 2], "exp": "La grenouille, le canard et le pélican ont des doigts reliés par une membrane (palmure)."}, {"type": "multi", "q": "Quels rôles jouent les nageoires paires (pectorales et pelviennes) et impaires (dorsale, anale) chez le poisson ?", "opts": ["Équilibre et stabilisation", "Changement de direction (gouvernail)", "Freinage", "Photosynthèse"], "ans": [0, 1, 2], "exp": "Les nageoires assurent la propulsion (caudale), l'équilibre, l'orientation et le freinage."}, {"type": "multi", "q": "Parmi les modes de déplacement suivants, lesquels s'observent en milieu aquatique ?", "opts": ["La nage", "La flottaison", "La propulsion par réaction (seiche, poulpe)", "Le vol plané"], "ans": [0, 1, 2], "exp": "Nage, flottaison et propulsion par réaction sont des déplacements aquatiques."}, {"type": "tf", "q": "Le dauphin est un poisson parce qu'il a un corps hydrodynamique et vit dans la mer.", "ans": false, "exp": "Faux. Le dauphin est un mammifère marin (il respire par des poumons et allaite ses petits)."}, {"type": "tf", "q": "Le mucus qui recouvre le corps du poisson diminue les frottements dans l'eau.", "ans": true, "exp": "Vrai. La peau lisse et glissante facilite le déplacement."}, {"type": "tf", "q": "Lorsque la grenouille replie sa patte vers l'avant dans l'eau, ses doigts se resserrent pour réduire la résistance.", "ans": true, "exp": "Vrai. Elle écarte les doigts lors de la poussée et les resserre au retour."}, {"type": "tf", "q": "Les poissons n'ont aucun muscle dans le corps.", "ans": false, "exp": "Faux. Les muscles du tronc et de la queue sont très développés pour faire onduler le corps."}, {"type": "short", "q": "Comment appelle-t-on la membrane de peau située entre les doigts d'un canard ou d'une grenouille ?", "keywords": ["palmure", "membrane"], "model": "Une palmure."}, {"type": "short", "q": "Quelle nageoire propulse principalement le poisson vers l'avant ?", "keywords": ["caudale", "queue"], "model": "La nageoire caudale."}, {"type": "short", "q": "Quel adjectif qualifie la forme fuselée qui facilite le déplacement dans l'eau ?", "keywords": ["hydrodynamique", "fuselée", "fuselé"], "model": "Hydrodynamique (ou fuselée)."}, {"type": "essay", "q": "Expliquez comment la grenouille utilise ses pattes postérieures palmées pour se propulser dans l'eau.", "model": "Lors de la poussée, la grenouille détend brusquement ses longues pattes postérieures en écartant les doigts : la palmure offre une grande surface d'appui sur l'eau et propulse l'animal vers l'avant. Lors du retour, elle replie les pattes doigts serrés pour offrir moins de résistance."}, {"type": "essay", "q": "Comparez le thon (poisson) et le dauphin (mammifère). Quelle notion biologique explique qu'ils aient une silhouette presque identique ?", "model": "Bien que le thon soit un poisson et le dauphin un mammifère, tous deux ont un corps hydrodynamique fuselé et des nageoires adaptées à la nage rapide. C'est un exemple d'adaptation convergente (convergence)."}, {"type": "essay", "q": "Citez trois caractères qui permettent à un poisson comme le tilapia de bien se déplacer dans l'eau.", "model": "1) Un corps fuselé hydrodynamique. 2) Une peau lisse couverte de mucus limitant les frottements. 3) Des nageoires (surtout la caudale) et des muscles puissants assurant propulsion, équilibre et direction."}]}, {"id": 9, "theme": "Thème 4 : Fonctions de reproduction", "title": "Leçon 9 : Introduction aux notions de cellules et de division cellulaire", "duration": "04 heures", "objectives": ["Réaliser une préparation microscopique et définir la cellule vivante", "Représenter par un dessin des observations microscopiques", "Définir les notions de division cellulaire, scissiparité et bourgeonnement"], "questions": [{"type": "single", "q": "Quel instrument utilise-t-on pour observer les cellules de l'épiderme d'oignon ou des infusoires ?", "opts": ["Une loupe à main simple", "Un microscope", "Un thermomètre", "Une balance"], "ans": 1, "exp": "Les cellules sont microscopiques : il faut un microscope pour les observer."}, {"type": "single", "q": "Qu'est-ce que la cellule ?", "opts": ["Un grain de sable", "L'unité de structure et de fonctionnement de tout être vivant", "Un organe de digestion", "Une graine de haricot"], "ans": 1, "exp": "Tout être vivant est constitué d'une ou plusieurs cellules : c'est l'unité de base du vivant."}, {"type": "single", "q": "Quelles sont les trois parties communes à presque toutes les cellules (animales et végétales) ?", "opts": ["Tige, feuille, racine", "Membrane plasmique, cytoplasme et noyau", "Coquille, œuf, larve", "Aile, plume, bec"], "ans": 1, "exp": "Une cellule typique comprend une membrane, un cytoplasme et un noyau."}, {"type": "single", "q": "Quelle structure supplémentaire entoure la cellule végétale (ex. : épiderme d'oignon) et lui donne une forme géométrique rigide ?", "opts": ["Une coquille calcaire", "Une paroi cellulosique (paroi squelettique)", "Des cils vibratiles", "Des pattes"], "ans": 1, "exp": "La cellule végétale possède une paroi rigide en plus de la membrane plasmique."}, {"type": "single", "q": "Comment appelle-t-on la division d'une cellule mère en deux cellules filles identiques (ex. : paramécie/infusoire) ?", "opts": ["La germination", "La division binaire ou scissiparité", "La photosynthèse", "La pollinisation"], "ans": 1, "exp": "La scissiparité (division binaire) coupe une cellule en deux cellules filles égales."}, {"type": "single", "q": "Quel mode de division cellulaire observe-t-on chez la levure lorsqu'une petite excroissance apparaît sur la cellule mère puis se détache ?", "opts": ["La scissiparité", "Le bourgeonnement", "La prédation", "La reptation"], "ans": 1, "exp": "La levure se multiplie par bourgeonnement : un bourgeon se forme, grandit et se sépare."}, {"type": "multi", "q": "Cochez le matériel nécessaire pour réaliser une préparation microscopique d'épiderme d'oignon :", "opts": ["Une lame et une lamelle", "Une pince fine", "Un colorant (ex. : bleu de méthylène ou rouge neutre)", "Une pipette", "Un marteau"], "ans": [0, 1, 2, 3], "exp": "Lame, lamelle, pince, pipette et colorant servent à monter et colorer l'échantillon."}, {"type": "multi", "q": "Cochez les affirmations exactes concernant la cellule :", "opts": ["Elle peut constituer à elle seule un être vivant unicellulaire (ex. : infusoire)", "Les plantes et animaux sont formés de très nombreuses cellules", "La cellule animale n'a pas de paroi rigide", "Seuls les animaux ont des cellules"], "ans": [0, 1, 2], "exp": "Tous les êtres vivants (animaux, végétaux, champignons, microbes) sont faits de cellules."}, {"type": "multi", "q": "Quelles règles doit-on respecter pour réussir un dessin d'observation microscopique ?", "opts": ["Dessiner au crayon noir bien taillé", "Donner un titre et indiquer le grossissement", "Tirer les traits de légende à la règle sans les croiser", "Colorier au feutre épais"], "ans": [0, 1, 2], "exp": "Un dessin scientifique est au crayon, net, titré, légendé à la règle avec le grossissement."}, {"type": "multi", "q": "Cochez les deux types de division cellulaire étudiés dans la Leçon 9 :", "opts": ["La division binaire (scissiparité)", "Le bourgeonnement", "La symbiose", "Le marcottage"], "ans": [0, 1], "exp": "Le GU 6e met l'accent sur la division binaire (scissiparité) et le bourgeonnement."}, {"type": "tf", "q": "Les levures sont des organismes unicellulaires qui se multiplient par bourgeonnement.", "ans": true, "exp": "Vrai. On observe des bourgeons sur les levures au microscope."}, {"type": "tf", "q": "La cellule végétale possède un noyau, un cytoplasme, une membrane et une paroi.", "ans": true, "exp": "Vrai. La paroi donne sa forme souvent polygonale à la cellule végétale."}, {"type": "tf", "q": "Lors de la division cellulaire, une cellule se divise pour donner de nouvelles cellules.", "ans": true, "exp": "Vrai. C'est ainsi que les êtres vivants croissent ou se multiplient."}, {"type": "tf", "q": "On peut observer les détails du noyau d'une cellule d'oignon à l'œil nu sans microscope.", "ans": false, "exp": "Faux. Les cellules et leur noyau sont invisibles à l'œil nu."}, {"type": "short", "q": "Comment appelle-t-on le liquide interne de la cellule dans lequel baigne le noyau ?", "keywords": ["cytoplasme"], "model": "Le cytoplasme."}, {"type": "short", "q": "Quel colorant ou matériel pose-t-on par-dessus l'échantillon sur la lame avant d'observer au microscope ?", "keywords": ["lamelle"], "model": "Une lamelle."}, {"type": "short", "q": "Quel nom donne-t-on à la division d'une cellule en deux cellules filles identiques ?", "keywords": ["scissiparité", "binaire", "division binaire"], "model": "La scissiparité (ou division binaire)."}, {"type": "essay", "q": "Décrivez les étapes pour réaliser une préparation microscopique d'épiderme interne de bulbe d'oignon.", "model": "1) Prélever une fine pellicule d'épiderme interne d'oignon avec une pince. 2) La déposer bien à plat sur une lame dans une goutte d'eau ou de colorant. 3) Recouvrir délicatement d'une lamelle en évitant les bulles d'air. 4) Observer au microscope."}, {"type": "essay", "q": "Expliquez la différence entre la scissiparité et le bourgeonnement en citant un exemple pour chacun.", "model": "Dans la scissiparité (ex. : infusoire/paramécie), la cellule mère se divise en deux cellules filles de même taille. Dans le bourgeonnement (ex. : levure), un petit bourgeon se forme sur la cellule mère, grandit puis se détache."}, {"type": "essay", "q": "Pourquoi dit-on que la cellule est l'unité de base du monde vivant ?", "model": "Parce que tous les êtres vivants (animaux, végétaux, champignons, micro-organismes) sont constitués d'une ou de plusieurs cellules qui assurent les fonctions vitales (nutrition, croissance, reproduction)."}]}, {"id": 10, "theme": "Thème 4 : Fonctions de reproduction", "title": "Leçon 10 : Comment obtenir une nouvelle plante ?", "duration": "08 heures", "objectives": ["Identifier les moyens d'obtenir une nouvelle plante (semis, bouturage, marcottage)", "Tester les conditions nécessaires à la germination", "Schématiser les parties de la graine et les étapes de la germination", "Produire des plants à partir d'organes végétatifs"], "questions": [{"type": "single", "q": "Quelle partie de la graine se développe pour donner la nouvelle plante (racine, tige, feuilles) ?", "opts": ["Le tégument", "L'embryon (le germe)", "Le bocal", "La feuille morte"], "ans": 1, "exp": "Le germe (embryon) contient la radicule, la tigelle et la gemmule qui forment la jeune plante."}, {"type": "single", "q": "Quel est le rôle des cotylédons dans une graine comme celle de l'arachide ou du niébé ?", "opts": ["Protéger contre les insectes uniquement", "Contenir les réserves nutritives nécessaires au début de la germination", "Fabriquer de la chlorophylle dans le noir", "Absorber la lumière"], "ans": 1, "exp": "Les cotylédons nourrissent le germe tant que la jeune plante n'a pas de feuilles vertes."}, {"type": "single", "q": "Comment appelle-t-on l'enveloppe protectrice qui entoure la graine ?", "opts": ["Le germe", "Le tégument", "La radicule", "Le bourgeon"], "ans": 1, "exp": "Le tégument protège l'intérieur de la graine contre les chocs et le dessèchement."}, {"type": "single", "q": "Quel organe sort en premier de la graine lors de la germination ?", "opts": ["La fleur", "La radicule (future racine)", "Le fruit", "Les pétales"], "ans": 1, "exp": "La radicule perce le tégument en premier pour fixer la plantule et puiser l'eau."}, {"type": "single", "q": "Quelle technique consiste à planter un morceau de tige (ex. : manioc ou patate douce) en terre pour obtenir une nouvelle plante ?", "opts": ["Le semis", "Le bouturage", "La scissiparité", "La prédation"], "ans": 1, "exp": "Le bouturage utilise un fragment de tige, de feuille ou de racine (la bouture) pour multiplier la plante."}, {"type": "single", "q": "Dans le marcottage, comment obtient-on une nouvelle plante ?", "opts": ["En coupant la tige avant qu'elle n'ait de racines", "En enterrant une branche encore reliée à la plante mère jusqu'à l'apparition de racines", "En semant des graines sèches sans eau", "En mettant la plante au congélateur"], "ans": 1, "exp": "Le marcottage provoque l'enracinement d'un rameau encore attaché à la plante mère avant de le séparer."}, {"type": "multi", "q": "Cochez les conditions INDISPENSABLES à la germination d'une graine :", "opts": ["De l'eau (humidité)", "De l'air (dioxygène)", "Une température convenable", "Une graine mûre et vivante (en bon état)", "De l'engrais chimique dès le 1er jour"], "ans": [0, 1, 2, 3], "exp": "Eau, air, température adaptée et bonne graine suffisent pour déclencher la germination."}, {"type": "multi", "q": "Cochez les trois parties principales d'une graine ouverte (ex. : haricot / niébé) :", "opts": ["Le tégument", "Les cotylédons", "Le germe (radicule, tigelle, gemmule)", "Les pétales"], "ans": [0, 1, 2], "exp": "Tégument, cotylédons et germe sont les trois parties de la graine."}, {"type": "multi", "q": "Parmi ces méthodes, lesquelles permettent d'obtenir une nouvelle plante sans utiliser de graine (multiplication végétative) ?", "opts": ["Le bouturage (à partir de la tige, racine ou feuille)", "Le marcottage", "Le semis de graines", "L'utilisation de tubercules ou bulbes"], "ans": [0, 1, 3], "exp": "Bouturage, marcottage et tubercules/bulbes produisent des plantes sans graines."}, {"type": "multi", "q": "Que vérifie-t-on si une graine placée sur du coton humide à 25 °C germe, alors qu'une graine identique sur du coton sec à 25 °C ne germe pas ?", "opts": ["L'eau est nécessaire à la germination", "La température est le seul facteur qui varie", "Le coton sec empêche l'imbibition", "La lumière bloque la germination"], "ans": [0, 2], "exp": "Le facteur qui varie est l'eau : elle est indispensable à la germination."}, {"type": "tf", "q": "Une graine peut germer sans aucune goutte d'eau.", "ans": false, "exp": "Faux. L'eau est indispensable pour ramollir le tégument et réveiller la vie de la graine."}, {"type": "tf", "q": "La lumière est indispensable pour déclencher le début de la germination d'une graine sous terre.", "ans": false, "exp": "Faux. Les graines germent très bien à l'obscurité dans le sol (elles utilisent les réserves des cotylédons)."}, {"type": "tf", "q": "Le bouturage du manioc permet d'obtenir une plante identique à la plante mère.", "ans": true, "exp": "Vrai. La multiplication végétative conserve les caractères de la plante mère."}, {"type": "tf", "q": "Au cours de la germination, les cotylédons se flétrissent progressivement à mesure que leurs réserves sont consommées.", "ans": true, "exp": "Vrai. Le germe puise dans les réserves des cotylédons pour grandir."}, {"type": "short", "q": "Quelle partie du germe donne la future tige ?", "keywords": ["tigelle"], "model": "La tigelle."}, {"type": "short", "q": "Comment appelle-t-on la technique de jardinage qui consiste à planter des graines ?", "keywords": ["semis", "semer"], "model": "Le semis."}, {"type": "short", "q": "Dans le jardin scolaire, citez une plante cultivée au Sénégal que l'on multiplie facilement par bouturage.", "keywords": ["manioc", "patate", "hibiscus", "menthe", "bougainvillier", "canne"], "model": "Le manioc (ou la patate douce, la menthe, le bougainvillier)."}, {"type": "essay", "q": "Un élève place des graines de niébé dans un bocal rempli d'eau froide jusqu'au bord et fermé hermétiquement. Elles ne germent pas. Expliquez pourquoi.", "model": "Les graines noyées dans un bocal fermé manquent d'air (dioxygène), qui est indispensable à la germination."}, {"type": "essay", "q": "Décrivez un protocole expérimental simple pour tester l'hypothèse : « La température influence la germination des graines ».", "model": "On prend deux lots identiques de graines sur du coton humide (même eau, même air). On place le lot A à température ambiante (~28 °C) et le lot B au réfrigérateur (~4 °C). Après quelques jours, le lot A germe mais pas le lot B, ce qui confirme l'influence de la température."}, {"type": "essay", "q": "Énumérez dans l'ordre les grandes étapes de la germination d'une graine de haricot.", "model": "1) La graine absorbe l'eau et gonfle ; le tégument se fend. 2) La radicule sort et s'enfonce dans le sol. 3) La tigelle s'allonge et soulève les cotylédons. 4) Les premières feuilles vertes (issues de la gemmule) s'ouvrent et la plantule devient autonome."}]}, {"id": 11, "theme": "Thème 5 : Les agressions contre l'Homme", "title": "Leçon 11 : Le paludisme", "duration": "04 heures", "objectives": ["Recenser les manifestations du paludisme", "Identifier l'agent pathogène (Plasmodium) et le vecteur (anophèle femelle)", "Représenter le cycle de développement du moustique", "Identifier les moments propices et moyens de prévention"], "questions": [{"type": "single", "q": "Quel est l'agent pathogène (microbe responsable) du paludisme ?", "opts": ["Le vibrion", "Le Plasmodium", "L'ascaris", "L'anophèle mâle"], "ans": 1, "exp": "Le paludisme est causé par un parasite microscopique appelé Plasmodium."}, {"type": "single", "q": "Quel insecte est le vecteur qui transmet le paludisme d'une personne malade à une personne saine ?", "opts": ["La mouche domestique", "L'anophèle femelle", "Le criquet", "Le cafard"], "ans": 1, "exp": "Seule la femelle du moustique anophèle pique pour se nourrir de sang et transmet le Plasmodium."}, {"type": "single", "q": "Dans quel élément du milieu vivent les œufs, les larves et les nymphes de l'anophèle ?", "opts": ["Dans le sable sec", "Dans les eaux stagnantes", "Sur les feuilles sèches", "Dans le sang"], "ans": 1, "exp": "Les stades aquatiques (œuf, larve, nymphe) se développent dans les eaux stagnantes (gîtes larvaires)."}, {"type": "single", "q": "Parmi ces symptômes, lequel est une manifestation typique d'un accès palustre ?", "opts": ["Une fièvre élevée accompagnée de frissons et sueurs", "Une fracture de la jambe", "Une carie dentaire", "Une perte de cheveux"], "ans": 0, "exp": "Forte fièvre, frissons, maux de tête, courbatures et sueurs sont les signes classiques du paludisme."}, {"type": "single", "q": "Où observe-t-on le Plasmodium lors d'un examen médical au laboratoire ?", "opts": ["Dans une goutte épaisse ou un frottis sanguin (lame mince)", "Dans une radio du pied", "Dans un herbier", "À l'œil nu sur la peau"], "ans": 0, "exp": "On observe le Plasmodium à l'intérieur des globules rouges sur une goutte épaisse ou lame mince."}, {"type": "single", "q": "Quel moyen mécanique individuel protège efficacement contre les piqûres d'anophèles pendant le sommeil ?", "opts": ["Boire de l'eau bouillie", "Dormir sous une moustiquaire imprégnée d'insecticide", "Se couper les ongles", "Porter des lunettes"], "ans": 1, "exp": "La moustiquaire imprégnée empêche le moustique de piquer la nuit."}, {"type": "multi", "q": "Cochez les manifestations (symptômes) possibles du paludisme :", "opts": ["Fièvre intermittente ou élevée", "Maux de tête et courbatures", "Frissons suivis de sueurs abondantes", "Fatigue et parfois vomissements"], "ans": [0, 1, 2, 3], "exp": "Tous ces signes peuvent apparaître lors d'une crise de paludisme."}, {"type": "multi", "q": "Cochez dans l'ordre les quatre stades du cycle de développement du moustique anophèle :", "opts": ["Œuf", "Larve", "Nymphe", "Adulte (imago)", "Têtard"], "ans": [0, 1, 2, 3], "exp": "Le cycle passe par : Œuf → Larve → Nymphe → Adulte."}, {"type": "multi", "q": "Cochez les moyens de PRÉVENTION et de LUTTE contre le paludisme :", "opts": ["Éliminer les eaux stagnantes (gîtes larvaires)", "Dormir sous moustiquaire imprégnée", "Pulvériser des insecticides adaptés", "Mettre des grillages aux fenêtres"], "ans": [0, 1, 2, 3], "exp": "On lutte à la fois contre les larves dans l'eau et contre les moustiques adultes."}, {"type": "multi", "q": "À quels moments du cycle du moustique la lutte est-elle particulièrement efficace ?", "opts": ["Au stade larvaire (dans les eaux stagnantes)", "Au stade adulte (avant ou pendant la recherche de repas sanguin)", "Uniquement quand la personne est déjà guérie"], "ans": [0, 1], "exp": "Détruire les gîtes larvaires et bloquer les adultes (moustiquaires, insecticides) coupe le cycle."}, {"type": "tf", "q": "L'anophèle mâle transmet aussi le paludisme par sa piqûre.", "ans": false, "exp": "Faux. L'anophèle mâle se nourrit de jus végétaux et ne pique pas l'Homme."}, {"type": "tf", "q": "Assécher les flaques d'eau et vider les récipients inutiles détruit les gîtes larvaires.", "ans": true, "exp": "Vrai. Sans eau stagnante, les œufs et larves ne peuvent pas se développer."}, {"type": "tf", "q": "Le paludisme est causé par l'eau sale que l'on boit.", "ans": false, "exp": "Faux. Il est transmis par la piqûre de l'anophèle femelle infectée par le Plasmodium."}, {"type": "tf", "q": "En cas de fièvre, il faut consulter rapidement un poste de santé pour un test et un traitement.", "ans": true, "exp": "Vrai. Un diagnostic précoce évite les formes graves."}, {"type": "short", "q": "Quel est le nom scientifique du parasite responsable du paludisme ?", "keywords": ["plasmodium"], "model": "Le Plasmodium."}, {"type": "short", "q": "Comment appelle-t-on le moustique vecteur du paludisme ?", "keywords": ["anophèle", "anophele"], "model": "L'anophèle femelle."}, {"type": "short", "q": "Où pond l'anophèle femelle pour assurer le développement de ses larves ?", "keywords": ["eau", "stagnante", "gîte", "flaque"], "model": "Dans les eaux stagnantes (gîtes larvaires)."}, {"type": "essay", "q": "Expliquez comment le paludisme se transmet d'une personne malade à une personne saine.", "model": "Une anophèle femelle pique une personne atteinte de paludisme et absorbe du sang contenant le Plasmodium. Plus tard, en piquant une personne saine, elle lui injecte le parasite avec sa salive, la contaminant à son tour."}, {"type": "essay", "q": "Pendant la saison des pluies (hivernage), les cas de paludisme augmentent. Expliquez pourquoi et proposez trois mesures de prévention communautaire.", "model": "Les pluies créent de nombreuses eaux stagnantes (gîtes larvaires) favorables à la multiplication des moustiques. Mesures : 1) Combler ou drainer les flaques d'eau. 2) Dormir systématiquement sous moustiquaire imprégnée. 3) Désherber les alentours et couvrir les réserves d'eau."}, {"type": "essay", "q": "Vous devez écrire un court message de sensibilisation (3-4 phrases) pour un sketch scolaire sur la prévention du paludisme.", "model": "« Le paludisme est dangereux mais évitable ! Supprimons les eaux stagnantes autour des maisons où pondent les moustiques, et dormons chaque nuit sous une moustiquaire imprégnée. Dès les premiers signes de fièvre, allons au poste de santé ! »"}]}, {"id": 12, "theme": "Thème 5 : Les agressions contre l'Homme", "title": "Leçon 12 : L'ascaridiose", "duration": "02 heures", "objectives": ["Identifier les manifestations de l'ascaridiose", "Identifier l'ascaris comme ver parasite", "Expliquer les modes d'infestation et le cycle de développement", "Identifier les moyens de prévention"], "questions": [{"type": "single", "q": "Quel est l'agent pathogène responsable de l'ascaridiose ?", "opts": ["Une bactérie (le vibrion)", "Un ver parasite appelé ascaris", "Un moustique", "Un champignon"], "ans": 1, "exp": "L'ascaris est un ver rond parasite qui vit dans l'intestin grêle de l'Homme."}, {"type": "single", "q": "Comment l'Homme s'infeste-t-il par l'ascaris ?", "opts": ["Par piqûre de moustique", "En avalant des œufs d'ascaris présents dans l'eau, les aliments souillés ou sur les mains sales", "En respirant l'air pur", "Par simple contact visuel"], "ans": 1, "exp": "L'infestation se fait par voie orale (péril fécal) via des aliments, eaux ou mains souillés par des œufs."}, {"type": "single", "q": "Quel insecte peut transporter mécaniquement les œufs d'ascaris des selles vers les aliments non protégés ?", "opts": ["La mouche", "Le papillon", "L'abeille", "La libellule"], "ans": 0, "exp": "Les mouches se posent sur les excréments puis sur les aliments, y déposant les œufs d'ascaris."}, {"type": "single", "q": "Quel médicament prescrit par un médecin permet d'éliminer les vers parasites de l'intestin ?", "opts": ["Un vermifuge", "Un insecticide de jardin", "Un engrais", "De l'eau de chaux"], "ans": 0, "exp": "Le vermifuge (sous prescription médicale) détruit ou expulse les vers parasites."}, {"type": "single", "q": "Où vivent les ascaris adultes dans le corps humain ?", "opts": ["Dans l'intestin grêle", "Dans les os", "Dans les cheveux", "Dans les oreilles"], "ans": 0, "exp": "Les ascaris adultes vivent dans l'intestin et leurs œufs sont rejetés avec les selles."}, {"type": "single", "q": "Pourquoi l'ascaridiose est-elle qualifiée de maladie du « péril fécal » ?", "opts": ["Elle vient du soleil", "Elle est liée à la contamination du milieu par les matières fécales (selles) contenant des œufs", "Elle touche uniquement les poissons", "Elle est transmise par le vent froid"], "ans": 1, "exp": "Les œufs sont évacués dans les selles humaines et contaminent l'eau, le sol et les aliments."}, {"type": "multi", "q": "Cochez les manifestations courantes de l'ascaridiose chez un enfant :", "opts": ["Douleurs abdominales (maux de ventre)", "Troubles digestifs (nausées, diarrhées, perte d'appétit)", "Retard de croissance ou amaigrissement", "Éruption de plumes"], "ans": [0, 1, 2], "exp": "Maux de ventre, troubles digestifs et fatigue/amaigrissement sont fréquents."}, {"type": "multi", "q": "Cochez les voies de contamination par les œufs d'ascaris :", "opts": ["Consommation de légumes ou fruits crus mal lavés", "Eau de boisson souillée", "Mains sales portées à la bouche", "Aliments laissés à l'air libre exposés aux mouches"], "ans": [0, 1, 2, 3], "exp": "Toutes ces voies amènent les œufs d'ascaris vers la bouche."}, {"type": "multi", "q": "Cochez les règles d'hygiène permettant de prévenir l'ascaridiose :", "opts": ["Se laver les mains au savon avant de manger et après les toilettes", "Utiliser des latrines (éviter la défécation à l'air libre)", "Bien laver les fruits et légumes et protéger les aliments des mouches", "Boire de l'eau de mare non traitée"], "ans": [0, 1, 2], "exp": "Hygiène des mains, utilisation des latrines et protection des aliments coupent le cycle."}, {"type": "multi", "q": "Que révèle un examen de selles au laboratoire chez une personne atteinte d'ascaridiose ?", "opts": ["La présence d'œufs d'ascaris", "La présence de Plasmodium", "Parfois l'expulsion d'un ver adulte", "La présence de chlorophylle"], "ans": [0, 2], "exp": "L'examen microscopique des selles met en évidence les œufs d'ascaris."}, {"type": "tf", "q": "L'ascaris est un ver parasite visible à l'œil nu à l'état adulte.", "ans": true, "exp": "Vrai. L'ascaris adulte mesure une quinzaine à une vingtaine de centimètres."}, {"type": "tf", "q": "Les œufs d'ascaris contenus dans les selles sont visibles à l'œil nu.", "ans": false, "exp": "Faux. Les œufs sont microscopiques."}, {"type": "tf", "q": "Se laver les mains avec de l'eau et du savon après avoir utilisé les latrines réduit le risque d'ascaridiose.", "ans": true, "exp": "Vrai. C'est un geste barrière essentiel."}, {"type": "tf", "q": "L'ascaridiose se transmet par la piqûre d'un moustique.", "ans": false, "exp": "Faux. Elle se transmet par ingestion d'œufs (aliments, eau ou mains souillés)."}, {"type": "short", "q": "Quel est le nom du ver parasite responsable de l'ascaridiose ?", "keywords": ["ascaris"], "model": "L'ascaris."}, {"type": "short", "q": "Quel type de médicament utilise-t-on sur prescription médicale pour traiter l'ascaridiose ?", "keywords": ["vermifuge"], "model": "Un vermifuge."}, {"type": "short", "q": "Quel équipement sanitaire faut-il utiliser pour éviter de souiller le sol avec les œufs d'ascaris ?", "keywords": ["latrine", "latrines", "toilette", "toilettes"], "model": "Les latrines (ou toilettes)."}, {"type": "essay", "q": "Expliquez comment le non-respect de l'utilisation des latrines peut provoquer la contamination de toute une famille par l'ascaris.", "model": "Les selles déposées dans la nature libèrent des œufs d'ascaris qui souillent le sol et l'eau. Les pluies, la poussière, les mouches ou les mains sales transportent ces œufs sur les légumes, l'eau de boisson et les plats, infestant la famille."}, {"type": "essay", "q": "Citez quatre comportements quotidiens à adopter pour éviter l'infestation par l'ascaris.", "model": "1) Se laver les mains au savon avant chaque repas et après les toilettes. 2) Utiliser des latrines propres. 3) Laver soigneusement les fruits et légumes crus avec de l'eau propre. 4) Couvrir les aliments pour les protéger des mouches."}, {"type": "essay", "q": "Résumez en quelques lignes le cycle simplifié de l'ascaris entre l'Homme et le milieu extérieur.", "model": "L'ascaris adulte vit dans l'intestin humain et pond des œufs rejetés dans les selles. Dans le milieu extérieur, ces œufs souillent l'eau, le sol ou les aliments. Avalés par un nouvel individu, ils libèrent des larves qui deviennent des vers adultes dans l'intestin."}]}, {"id": 13, "theme": "Thème 5 : Les agressions contre l'Homme", "title": "Leçon 13 : Le choléra", "duration": "02 heures", "objectives": ["Identifier les manifestations du choléra", "Identifier l'agent pathogène (le vibrion cholérique)", "Expliquer les modes de transmission du choléra", "Identifier les moyens de prévention individuels et collectifs"], "questions": [{"type": "single", "q": "Quel est l'agent pathogène responsable du choléra ?", "opts": ["Le Plasmodium", "Le vibrion cholérique (bactérie)", "L'ascaris", "L'anophèle"], "ans": 1, "exp": "Le choléra est dû à une bactérie en forme de virgule : le vibrion cholérique."}, {"type": "single", "q": "Quelle est la manifestation la plus grave et caractéristique du choléra ?", "opts": ["Des diarrhées aqueuses très abondantes et des vomissements entraînant une déshydratation rapide", "Une simple toux sèche", "Des démangeaisons aux pieds", "Une fièvre lente sans perte d'eau"], "ans": 0, "exp": "Le choléra provoque des diarrhées liquides abondantes (« eau de riz ») et une déshydratation sévère."}, {"type": "single", "q": "Comment observe-t-on le vibrion cholérique ?", "opts": ["À l'œil nu", "Au microscope (microphotographie)", "Avec des jumelles", "Sans aucun instrument"], "ans": 1, "exp": "Le vibrion est un microbe (bactérie) microscopique."}, {"type": "single", "q": "Quelle est la principale voie de transmission du choléra ?", "opts": ["L'eau, les boissons, les aliments solides et les mains souillés par le vibrion", "Les piqûres de moustiques", "Les rayons du soleil", "Le vent sec"], "ans": 0, "exp": "Le choléra se transmet par l'eau et les aliments contaminés ou les mains sales."}, {"type": "single", "q": "Face à une personne atteinte de choléra, quelle est l'urgence médicale immédiate en attendant ou au centre de santé ?", "opts": ["Lui interdire de boire", "La réhydrater rapidement (SRO / perfusion)", "La faire courir", "Lui donner uniquement des fruits secs"], "ans": 1, "exp": "La déshydratation rapide étant mortelle, la réhydratation (SRO) est prioritaire."}, {"type": "single", "q": "Quel geste d'hygiène individuelle est fondamental après tout passage aux toilettes et avant de manipuler des aliments ?", "opts": ["Se laver les mains avec de l'eau et du savon", "Se peigner", "Mettre des chaussures neuves", "Ouvrir les fenêtres"], "ans": 0, "exp": "Le lavage des mains au savon détruit ou élimine les vibrions."}, {"type": "multi", "q": "Cochez les manifestations du choléra :", "opts": ["Diarrhées aqueuses abondantes", "Vomissements", "Déshydratation rapide (soif intense, yeux enfoncés, faiblesse)", "Croissance rapide de la taille"], "ans": [0, 1, 2], "exp": "Diarrhées, vomissements et déshydratation rapide caractérisent le choléra."}, {"type": "multi", "q": "Cochez les sources possibles de contamination par le vibrion cholérique :", "opts": ["Eau de puits ou de robinet contaminée", "Aliments crus ou préparés dans de mauvaises conditions d'hygiène", "Mains souillées après contact avec des selles de malade", "Moustiquaire imprégnée"], "ans": [0, 1, 2], "exp": "Eau, boissons, aliments et mains souillés véhiculent le vibrion."}, {"type": "multi", "q": "Cochez les mesures de PRÉVENTION contre le choléra :", "opts": ["Boire de l'eau potable (bouillie ou javellisée si doute)", "Se laver les mains au savon régulièrement", "Utiliser des latrines et désinfecter les selles/vomissures des malades", "Protéger les aliments des mouches et manger chaud"], "ans": [0, 1, 2, 3], "exp": "L'eau potable, l'hygiène des mains, les latrines et la protection alimentaire préviennent le choléra."}, {"type": "multi", "q": "Quelles autres maladies sont également liées au péril fécal (citées dans le GU 6e) ?", "opts": ["L'ascaridiose", "La bilharziose", "La dysenterie amibienne", "Le paludisme"], "ans": [0, 1, 2], "exp": "Le GU cite ascaridiose, bilharziose et dysenterie amibienne comme maladies du péril fécal."}, {"type": "tf", "q": "Le vibrion cholérique est une bactérie visible à l'œil nu.", "ans": false, "exp": "Faux. C'est un micro-organisme visible uniquement au microscope."}, {"type": "tf", "q": "Faire bouillir l'eau suspecte ou la traiter avec quelques gouttes d'eau de Javel permet d'éliminer le vibrion.", "ans": true, "exp": "Vrai. L'ébullition et la chloration rendent l'eau sûre."}, {"type": "tf", "q": "Le choléra peut provoquer la mort en quelques heures s'il n'est pas pris en charge.", "ans": true, "exp": "Vrai. La déshydratation sévère est une urgence vitale."}, {"type": "tf", "q": "Il est sans danger de laver les ustensiles de cuisine dans une eau souillée par des eaux usées.", "ans": false, "exp": "Faux. Les ustensiles contaminés transmettent le microbe aux aliments."}, {"type": "short", "q": "Quel est le nom du microbe responsable du choléra ?", "keywords": ["vibrion"], "model": "Le vibrion cholérique."}, {"type": "short", "q": "Quelle perte massive menace la vie du malade atteint de choléra ?", "keywords": ["déshydratation", "eau", "liquide"], "model": "La déshydratation (perte massive d'eau et de sels minéraux)."}, {"type": "short", "q": "Citez deux moyens pour rendre une eau douteuse potable.", "keywords": ["bouillir", "ébullition", "javel", "filtrer", "chlore"], "model": "La faire bouillir ou la traiter à l'eau de Javel (chloration)."}, {"type": "essay", "q": "Comparez les agents pathogènes et les modes de transmission du paludisme et du choléra.", "model": "Le paludisme est causé par un parasite (Plasmodium) transmis par la piqûre de l'anophèle femelle. Le choléra est causé par une bactérie (vibrion) transmise par l'eau, les aliments et les mains souillés (péril fécal)."}, {"type": "essay", "q": "Lors d'une alerte au choléra dans une commune, quelles consignes d'hygiène collectives et individuelles doivent être appliquées immédiatement ?", "model": "Se laver les mains au savon avant de manger et après les toilettes ; boire uniquement de l'eau potable (traitée ou bouillie) ; bien cuire les aliments et les couvrir ; utiliser des latrines ; isoler et orienter tout cas suspect vers le centre de santé."}, {"type": "essay", "q": "Pourquoi recommande-t-on de bien cuire les aliments et de les consommer chauds en période d'épidémie de choléra ?", "model": "La chaleur de la cuisson détruit le vibrion cholérique éventuellement présent sur les aliments, réduisant ainsi fortement le risque d'infestation."}]}, {"id": 14, "theme": "Thème 6 : Géologie / Les paysages", "title": "Leçon 14 : Les paysages", "duration": "08 heures", "objectives": ["Identifier les éléments d'un paysage local et réaliser un croquis", "Réaliser un profil topographique (courbes de niveau, équidistance, échelle)", "Démontrer la diversité des paysages (côtier, montagneux, sableux, argileux...)", "Expliquer l'aspect et l'évolution des paysages (propriétés des roches et érosion)"], "questions": [{"type": "single", "q": "Lequel de ces éléments fait partie du « réseau hydrographique » d'un paysage ?", "opts": ["Une colline rocheuse", "Un fleuve, une rivière ou un étang", "Une route goudronnée", "Une forêt de rôniers"], "ans": 1, "exp": "Le réseau hydrographique regroupe l'ensemble des cours d'eau et plans d'eau."}, {"type": "single", "q": "Sur une carte topographique, comment appelle-t-on les lignes qui relient tous les points situés à la même altitude ?", "opts": ["Les lignes de bus", "Les courbes de niveau", "Les chaînes alimentaires", "Les failles"], "ans": 1, "exp": "Les courbes de niveau représentent le relief en reliant les points d'égale altitude."}, {"type": "single", "q": "Que représente « l'équidistance » sur une carte topographique ?", "opts": ["La couleur des arbres", "La différence d'altitude constante entre deux courbes de niveau voisines", "La longueur d'un fleuve", "Le nombre d'habitants"], "ans": 1, "exp": "L'équidistance est la dénivellation constante séparant deux courbes de niveau successives."}, {"type": "single", "q": "Quelle propriété d'une roche désigne sa capacité à laisser passer l'eau à travers elle ?", "opts": ["La dureté", "La perméabilité", "La couleur", "La température"], "ans": 1, "exp": "Une roche perméable (comme le sable) laisse passer l'eau ; une roche imperméable (comme l'argile) la retient."}, {"type": "single", "q": "Parmi ces roches, laquelle est meuble (non cohérente) et très perméable ?", "opts": ["Le basalte", "Le sable", "Le granite sain", "Le marbre"], "ans": 1, "exp": "Le sable est une roche meuble (grains non soudés) et très perméable."}, {"type": "single", "q": "Qu'est-ce qu'un « affleurement » dans un paysage ?", "opts": ["Un endroit où la roche du sous-sol est visible à la surface du sol", "Un nuage bas", "Une plante aquatique", "Un pont en béton"], "ans": 0, "exp": "Un affleurement est une portion de roche du sous-sol exposée à l'air libre (falaise, carrière, talus)."}, {"type": "multi", "q": "Cochez les quatre grandes composantes d'un paysage local :", "opts": ["Le relief (sol, affleurements, roches)", "Le réseau hydrographique (cours d'eau, mares)", "Le couvert végétal", "Les activités et constructions humaines", "Les planètes du système solaire"], "ans": [0, 1, 2, 3], "exp": "Relief, hydrographie, végétation et traces humaines composent un paysage."}, {"type": "multi", "q": "Cochez les principaux agents d'érosion qui transforment et modèlent les paysages :", "opts": ["L'eau (pluie, ruissellement, vagues)", "Le vent", "Les variations de température", "Les êtres vivants (racines, Homme)"], "ans": [0, 1, 2, 3], "exp": "Eau, vent, température et êtres vivants sont les agents d'érosion."}, {"type": "multi", "q": "Cochez les propriétés des roches étudiées pour expliquer la diversité des paysages :", "opts": ["La perméabilité", "La porosité", "La cohérence", "La dureté"], "ans": [0, 1, 2, 3], "exp": "Perméabilité, porosité, cohérence et dureté expliquent la résistance des roches à l'érosion."}, {"type": "multi", "q": "Parmi les types de paysages suivants, lesquels peut-on observer au Sénégal ?", "opts": ["Paysages côtiers (falaises de Dakar, plages)", "Paysages sableux (dunes des Niayes / Ferlo)", "Paysages montagneux / collinaires (Kédougou)", "Paysages argileux / marécageux (deltas, bolongs)"], "ans": [0, 1, 2, 3], "exp": "Le Sénégal présente une grande diversité de paysages côtiers, sableux, collinaires et argileux."}, {"type": "tf", "q": "Plus les courbes de niveau sont rapprochées sur une carte, plus la pente est forte.", "ans": true, "exp": "Vrai. Des courbes serrées indiquent une forte dénivellation sur une courte distance."}, {"type": "tf", "q": "L'argile est une roche très perméable qui ne retient jamais l'eau.", "ans": false, "exp": "Faux. L'argile est imperméable : elle retient l'eau en surface."}, {"type": "tf", "q": "Un paysage reste figé et ne change jamais au cours du temps.", "ans": false, "exp": "Faux. Les paysages évoluent sous l'action des agents d'érosion et des activités humaines."}, {"type": "tf", "q": "La modélisation avec une pomme de terre coupée en tranches permet de comprendre les courbes de niveau.", "ans": true, "exp": "Vrai. C'est l'activité pratique recommandée dans le GU 6e."}, {"type": "short", "q": "Comment appelle-t-on la représentation graphique de la coupe du relief réalisée à partir d'une carte topographique ?", "keywords": ["profil", "topographique", "profil topographique"], "model": "Un profil topographique."}, {"type": "short", "q": "Quelle propriété d'une roche indique qu'elle résiste à la rayure (ex. : le quartz raye le verre) ?", "keywords": ["dureté", "durete"], "model": "La dureté."}, {"type": "short", "q": "Citez deux agents naturels d'érosion qui façonnent les dunes ou les falaises.", "keywords": ["eau", "vent", "vagues", "pluie", "température"], "model": "L'eau (pluie, vagues) et le vent."}, {"type": "essay", "q": "Expliquez pourquoi un paysage sur sous-sol argileux forme souvent des mares en saison des pluies, alors qu'un paysage sableux reste sec en surface.", "model": "L'argile est une roche imperméable qui empêche l'eau de pluie de s'infiltrer : l'eau s'accumule en mares. Le sable est très perméable et poreux : l'eau s'infiltre rapidement en profondeur."}, {"type": "essay", "q": "Décrivez les étapes pour réaliser un croquis de paysage lors d'une sortie géologique.", "model": "1) Repérer les différents plans (premier plan, second plan, arrière-plan). 2) Tracer les lignes directrices du relief, des cours d'eau et des masses végétales. 3) Représenter de façon simplifiée les constructions humaines. 4) Ajouter un titre, l'orientation et une légende claire."}, {"type": "essay", "q": "Comment l'action de l'Homme et les agents d'érosion peuvent-ils faire évoluer un paysage côtier ou rural en quelques années ?", "model": "Les vagues et le vent érodent les côtes et déplacent le sable ; le ruissellement creuse des ravines sur les sols nus. L'Homme accélère ou freine cette évolution par le déboisement, les carrières, l'urbanisation ou au contraire par le reboisement et les digues."}]}];
+
+const state = {
+  view: 'home', // 'home' | 'quiz' | 'key'
+  lessonId: 1,
+  answers: {},      // { [lessonId]: { [qIdx]: val } }
+  submitted: {},    // { [lessonId]: boolean }
+  essayGrades: {},  // { [lessonId]: { [qIdx]: 0 | 0.5 | 1 } }
+  student: { name: '', cls: '6ème A', date: new Date().toISOString().slice(0, 10), phone: '00221776849061' }
+};
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem('svt6e_diaw_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.answers) state.answers = parsed.answers;
+      if (parsed.submitted) state.submitted = parsed.submitted;
+      if (parsed.essayGrades) state.essayGrades = parsed.essayGrades;
+      if (parsed.student) { state.student = Object.assign(state.student, parsed.student); if (!state.student.phone) state.student.phone = '00221776849061'; }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('svt6e_diaw_v1', JSON.stringify({
+      answers: state.answers,
+      submitted: state.submitted,
+      essayGrades: state.essayGrades,
+      student: state.student
+    }));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+function normalizeText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+function isQuestionCorrect(q, userVal) {
+  if (q.type === 'single') {
+    return userVal === q.ans;
+  }
+  if (q.type === 'tf') {
+    return userVal === q.ans;
+  }
+  if (q.type === 'multi') {
+    if (!Array.isArray(userVal) || userVal.length === 0) return false;
+    const a = [...userVal].sort((x, y) => x - y);
+    const b = [...q.ans].sort((x, y) => x - y);
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+  if (q.type === 'short') {
+    const norm = normalizeText(userVal);
+    if (!norm) return false;
+    return q.keywords.some(k => norm.includes(normalizeText(k)));
+  }
+  return null;
+}
+
+function computeLessonScore(lessonId) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  const ans = state.answers[lessonId] || {};
+  const eg = state.essayGrades[lessonId] || {};
+  let objScore = 0;
+  let essayScore = 0;
+  lesson.questions.forEach((q, idx) => {
+    if (q.type === 'essay') {
+      essayScore += (typeof eg[idx] === 'number' ? eg[idx] : 0);
+    } else {
+      if (isQuestionCorrect(q, ans[idx])) objScore += 1;
+    }
+  });
+  return { objScore, essayScore, total: objScore + essayScore };
+}
+
+function getAppreciation(score) {
+  if (score >= 16) return 'Très bien — Maîtrise solide du programme';
+  if (score >= 13) return 'Bien — Bon travail, quelques points à affiner';
+  if (score >= 10) return 'Assez bien — Résultat satisfaisant, poursuivez vos révisions';
+  return 'À consolider — Relisez le cours et le corrigé détaillé';
+}
+
+function esc(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderSidebar() {
+  const container = document.getElementById('sidebarList');
+  const themes = [...new Set(LESSONS.map(l => l.theme))];
+  let html = '';
+  themes.forEach(theme => {
+    html += `<div class="theme-group"><div class="theme-label">${esc(theme)}</div>`;
+    LESSONS.filter(l => l.theme === theme).forEach(l => {
+      const active = state.view !== 'home' && state.lessonId === l.id ? 'active' : '';
+      const done = state.submitted[l.id];
+      const sc = computeLessonScore(l.id).total;
+      const badge = done
+        ? `<span class="badge badge-done">${sc}/20</span>`
+        : `<span class="badge badge-todo">20 Q</span>`;
+      html += `<button type="button" class="lesson-nav-btn ${active}" data-lesson="${l.id}">
+        <span>L${l.id}. ${esc(l.title.replace(/^Leçon \d+\s*:\s*/, ''))}</span>
+        ${badge}
+      </button>`;
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('.lesson-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lessonId = Number(btn.dataset.lesson);
+      state.view = 'quiz';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+function renderHome() {
+  const completedCount = LESSONS.filter(l => state.submitted[l.id]).length;
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Vue d'ensemble — Programme officiel SVT 6ème</span>
+      <h2>14 Questionnaires séparés (280 questions au total)</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.92rem;">
+        Chaque leçon dispose de son propre questionnaire de <strong>20 questions mixtes</strong> (QCM à choix unique, choix multiples, Vrai/Faux, réponses courtes et réponses rédigées), avec correction automatique et envoi du compte rendu sur WhatsApp.
+        Progression actuelle : <strong>${completedCount} / 14 leçons validées</strong>.
+      </p>
+    </div>
+    <div class="home-grid">
+  `;
+  LESSONS.forEach(l => {
+    const done = state.submitted[l.id];
+    const sc = computeLessonScore(l.id).total;
+    html += `
+      <div class="lesson-card">
+        <div>
+          <div style="font-size:0.74rem;font-weight:700;color:var(--primary);text-transform:uppercase;">${esc(l.theme)}</div>
+          <h3>${esc(l.title)}</h3>
+          <p>Durée officielle : ${esc(l.duration)} • 20 questions</p>
+          <p style="margin-top:6px;">${done ? `<strong>Score : ${sc} / 20</strong>` : 'Statut : À faire'}</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary" data-open-quiz="${l.id}" style="flex:1;justify-content:center;">Ouvrir</button>
+          <button type="button" class="btn btn-outline" data-open-key="${l.id}">Corrigé</button>
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.querySelectorAll('[data-open-quiz]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openQuiz); state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+  document.querySelectorAll('[data-open-key]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openKey); state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+}
+
+function typeLabel(t) {
+  if (t === 'single') return 'QCM • Choix unique';
+  if (t === 'multi') return 'QCM • Choix multiples';
+  if (t === 'tf') return 'Vrai ou Faux';
+  if (t === 'short') return 'Réponse courte';
+  return 'Réponse rédigée';
+}
+
+function formatUserAnswer(q, val) {
+  if (val === undefined || val === null || val === '' || (Array.isArray(val) && val.length === 0)) return 'Aucune réponse';
+  if (q.type === 'single') return q.opts[val] || 'Aucune réponse';
+  if (q.type === 'multi') return val.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return val === true ? 'Vrai' : 'Faux';
+  return String(val);
+}
+
+function formatCorrectAnswer(q) {
+  if (q.type === 'single') return q.opts[q.ans];
+  if (q.type === 'multi') return q.ans.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return q.ans ? 'Vrai' : 'Faux';
+  return q.model;
+}
+
+function buildReportText(lesson) {
+  const sc = computeLessonScore(lesson.id);
+  const ans = state.answers[lesson.id] || {};
+  const lines = [
+    '=== COMPTE RENDU SVT 6EME (CEM KEUR MADARO) ===',
+    `Élève : ${state.student.name || 'Non renseigné'}`,
+    `Classe : ${state.student.cls}`,
+    `Matière : SVT 6ème (Prof. M. Diaw)`,
+    `Leçon : ${lesson.title}`,
+    `Date : ${state.student.date}`,
+    `Note : ${sc.total} / 20 (Objectif : ${sc.objScore}/17, Rédaction : ${sc.essayScore}/3)`,
+    `Appréciation : ${getAppreciation(sc.total)}`,
+    '',
+    '--- DÉTAIL DES RÉPONSES ---'
+  ];
+  lesson.questions.forEach((q, idx) => {
+    const u = formatUserAnswer(q, ans[idx]);
+    const c = formatCorrectAnswer(q);
+    if (q.type === 'essay') {
+      const g = (state.essayGrades[lesson.id] || {})[idx] || 0;
+      lines.push(`Q${idx+1} [Rédigée - ${g}/1 pt] : ${u}`);
+    } else {
+      const ok = isQuestionCorrect(q, ans[idx]);
+      lines.push(`Q${idx+1} [${ok ? 'JUSTE 1pt' : 'FAUX 0pt'}] : Réponse = ${u}${ok ? '' : ' | Attendu = ' + c}`);
+    }
+  });
+  return lines.join('\n');
+}
+
+function renderQuiz() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  const ans = state.answers[lesson.id] || {};
+  const isSub = !!state.submitted[lesson.id];
+  const answeredCount = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const pct = Math.round((answeredCount / 20) * 100);
+
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">${esc(lesson.theme)} • Durée : ${esc(lesson.duration)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <ul class="obj-list">${lesson.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+    </div>
+    <div class="progress-meta">
+      <span>Progression : <strong>${answeredCount} / 20</strong> questions renseignées</span>
+      <span>Barème : <strong>20 points</strong> (1 pt / question)</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+
+  if (isSub) {
+    const sc = computeLessonScore(lesson.id);
+    const report = buildReportText(lesson);
+    const phoneDigits = (state.student.phone || '').replace(/\D/g, '').replace(/^00/, '');
+    const waUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(report)}`;
+    html += `
+      <div class="score-panel">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--primary-dark);text-transform:uppercase;">Résultat du questionnaire</div>
+        <div class="score-big">${sc.total} / 20</div>
+        <div style="margin:4px 0 8px;font-weight:600;">${esc(getAppreciation(sc.total))}</div>
+        <div style="font-size:0.86rem;color:var(--muted);">Questions auto-corrigées (Q1–Q17) : <strong>${sc.objScore} / 17</strong> • Questions rédigées (Q18–Q20, auto-évaluées ci-dessous) : <strong>${sc.essayScore} / 3</strong></div>
+        <div class="report-box" id="reportPreview">${esc(report)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a class="btn btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener">Envoyer mes résultats sur WhatsApp</a>
+          <button type="button" class="btn btn-secondary" id="btnCopyReport">Copier le compte rendu</button>
+          <button type="button" class="btn btn-outline" id="btnResetLesson">Refaire ce questionnaire</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">Note : Le bouton WhatsApp prépare votre message ; vous devez ensuite appuyer sur « Envoyer » dans WhatsApp.</p>
+      </div>
+    `;
+  }
+
+  lesson.questions.forEach((q, idx) => {
+    const val = ans[idx];
+    let cardCls = 'q-card';
+    let ok = null;
+    if (isSub && q.type !== 'essay') {
+      ok = isQuestionCorrect(q, val);
+      cardCls += ok ? ' correct' : ' wrong';
+    }
+    html += `<div class="${cardCls}" data-qidx="${idx}">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} / 20 (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>`;
+
+    if (q.type === 'single') {
+      q.opts.forEach((opt, oi) => {
+        const checked = val === oi ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'multi') {
+      const arr = Array.isArray(val) ? val : [];
+      q.opts.forEach((opt, oi) => {
+        const checked = arr.includes(oi) ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="checkbox" data-multi="${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'tf') {
+      [true, false].forEach(b => {
+        const checked = val === b ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${b}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${b ? 'Vrai' : 'Faux'}</span>
+        </label>`;
+      });
+    } else if (q.type === 'short') {
+      html += `<input type="text" class="short-input" data-short="${idx}" value="${esc(val || '')}" placeholder="Saisissez votre réponse courte ici..." ${isSub ? 'disabled' : ''}>`;
+    } else {
+      html += `<textarea class="essay-input" data-essay="${idx}" placeholder="Rédigez votre réponse complète et justifiée ici..." ${isSub ? 'disabled' : ''}>${esc(val || '')}</textarea>`;
+    }
+
+    if (isSub) {
+      if (q.type === 'essay') {
+        const eg = (state.essayGrades[lesson.id] || {})[idx] ?? 0;
+        html += `<div class="feedback-box">
+          <strong>Réponse attendue :</strong> ${esc(q.model)}
+          <div class="self-grade-row">
+            <span>Auto-évaluation (ou note du professeur) :</span>
+            ${[0, 0.5, 1].map(pt => `<button type="button" class="mini-btn ${eg === pt ? 'selected' : ''}" data-egrade="${idx}" data-pt="${pt}">${pt} pt</button>`).join('')}
+          </div>
+        </div>`;
+      } else {
+        html += `<div class="feedback-box ${ok ? '' : 'bad'}">
+          <strong>${ok ? 'Bonne réponse (+1 pt)' : 'Réponse incorrecte (0 pt)'}</strong> — Attendu : <em>${esc(formatCorrectAnswer(q))}</em><br>
+          <span>${esc(q.exp)}</span>
+        </div>`;
+      }
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-secondary" id="btnFooterPrev" ${lesson.id <= 1 ? 'disabled' : ''}>← Leçon précédente</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      ${!isSub ? `<button type="button" class="btn btn-primary" id="btnSubmitQuiz">Valider et corriger (${answeredCount}/20)</button>` : `<button type="button" class="btn btn-outline" id="btnGoKey">Voir le Corrigé complet</button>`}
+    </div>
+    <button type="button" class="btn btn-secondary" id="btnFooterNext" ${lesson.id >= LESSONS.length ? 'disabled' : ''}>Leçon suivante →</button>
+  </div>`;
+
+  document.getElementById('mainContent').innerHTML = html;
+
+  // Bind inputs
+  if (!isSub) {
+    lesson.questions.forEach((q, idx) => {
+      if (q.type === 'single' || q.type === 'tf') {
+        document.querySelectorAll(`input[name="q_${lesson.id}_${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            state.answers[lesson.id][idx] = q.type === 'tf' ? (inp.value === 'true') : Number(inp.value);
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'multi') {
+        document.querySelectorAll(`input[data-multi="${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            const checked = [...document.querySelectorAll(`input[data-multi="${idx}"]:checked`)].map(c => Number(c.value));
+            state.answers[lesson.id][idx] = checked;
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'short') {
+        const el = document.querySelector(`input[data-short="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      } else {
+        const el = document.querySelector(`textarea[data-essay="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      }
+    });
+  } else {
+    document.querySelectorAll('[data-egrade]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.egrade);
+        const pt = Number(btn.dataset.pt);
+        if (!state.essayGrades[lesson.id]) state.essayGrades[lesson.id] = {};
+        state.essayGrades[lesson.id][qIdx] = pt;
+        saveState();
+        renderAll();
+      });
+    });
+    const copyBtn = document.getElementById('btnCopyReport');
+    if (copyBtn) copyBtn.addEventListener('click', () => {
+      const txt = buildReportText(lesson);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Compte rendu copié !')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    });
+    const resetBtn = document.getElementById('btnResetLesson');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      delete state.submitted[lesson.id];
+      delete state.answers[lesson.id];
+      delete state.essayGrades[lesson.id];
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const subBtn = document.getElementById('btnSubmitQuiz');
+  if (subBtn) subBtn.addEventListener('click', () => {
+    state.submitted[lesson.id] = true;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  const goKey = document.getElementById('btnGoKey');
+  if (goKey) goKey.addEventListener('click', () => { state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.getElementById('btnFooterPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+  document.getElementById('btnFooterNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+}
+
+function updateProgressOnly(lesson) {
+  const ans = state.answers[lesson.id] || {};
+  const count = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const fill = document.querySelector('.progress-fill');
+  if (fill) fill.style.width = `${Math.round((count / 20) * 100)}%`;
+  const meta = document.querySelector('.progress-meta span strong');
+  if (meta) meta.textContent = `${count} / 20`;
+  const sub = document.getElementById('btnSubmitQuiz');
+  if (sub) sub.textContent = `Valider et corriger (${count}/20)`;
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('Compte rendu copié !'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function renderKey() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Corrigé détaillé &amp; Barème • ${esc(lesson.theme)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">Barème total : <strong>20 points</strong> (1 point par question) • Conforme au GP et au GU SVT 6ème.</p>
+    </div>
+  `;
+  lesson.questions.forEach((q, idx) => {
+    html += `<div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>
+      <div class="feedback-box">
+        <strong>Réponse attendue :</strong> ${esc(formatCorrectAnswer(q))}<br>
+        ${q.exp ? `<span>${esc(q.exp)}</span>` : ''}
+      </div>
+    </div>`;
+  });
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-primary" id="btnBackToQuiz">← Retour au questionnaire</button>
+  </div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.getElementById('btnBackToQuiz').addEventListener('click', () => { state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+}
+
+function renderAll() {
+  renderSidebar();
+  if (state.view === 'home') renderHome();
+  else if (state.view === 'key') renderKey();
+  else renderQuiz();
+  document.getElementById('btnPrev').disabled = (state.view === 'home' || state.lessonId <= 1);
+  document.getElementById('btnNext').disabled = (state.view === 'home' || state.lessonId >= LESSONS.length);
+  document.getElementById('btnKey').disabled = (state.view === 'home');
+}
+
+loadSaved();
+
+document.getElementById('stuName').value = state.student.name;
+document.getElementById('stuClass').value = state.student.cls;
+document.getElementById('stuDate').value = state.student.date;
+document.getElementById('profPhone').value = state.student.phone;
+
+['stuName', 'stuClass', 'stuDate', 'profPhone'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => {
+    if (id === 'stuName') state.student.name = e.target.value;
+    if (id === 'stuClass') state.student.cls = e.target.value;
+    if (id === 'stuDate') state.student.date = e.target.value;
+    if (id === 'profPhone') state.student.phone = e.target.value;
+    saveState();
+  });
+});
+
+document.getElementById('btnHome').addEventListener('click', () => { state.view = 'home'; renderAll(); });
+document.getElementById('btnPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); } });
+document.getElementById('btnNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); } });
+document.getElementById('btnKey').addEventListener('click', () => {
+  state.view = state.view === 'key' ? 'quiz' : 'key';
+  renderAll();
+});
+
+renderAll();
+</script>
+</body>
+</html>

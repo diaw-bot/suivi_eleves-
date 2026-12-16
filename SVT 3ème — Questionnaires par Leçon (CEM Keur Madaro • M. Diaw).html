@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVT 3ème — Questionnaires par Leçon (CEM Keur Madaro • M. Diaw)</title>
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --surface: #ffffff;
+    --surface-alt: #f8faf9;
+    --primary: #146c43;
+    --primary-dark: #0d4d30;
+    --primary-light: #e6f4ec;
+    --accent: #b45309;
+    --accent-light: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dce5df;
+    --danger: #b91c1c;
+    --danger-light: #fee2e2;
+    --success: #15803d;
+    --success-light: #dcfce7;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header.inst-header {
+    background: linear-gradient(135deg, #0d4d30, #146c43);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .inst-top {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  .inst-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 4px 0 2px;
+  }
+  .inst-sub {
+    font-size: 0.9rem;
+    opacity: 0.95;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, transform 0.1s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-light:hover { background: rgba(255,255,255,0.26); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-whatsapp { background: #16a34a; color: #fff; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .layout {
+    max-width: 1240px;
+    margin: 20px auto;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { order: 2; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+  .sidebar h2 {
+    font-size: 1rem;
+    margin: 0 0 12px;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .theme-group { margin-bottom: 14px; }
+  .theme-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 10px 0 6px;
+    letter-spacing: 0.03em;
+  }
+  .lesson-nav-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson-nav-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+  .lesson-nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-done { background: var(--success-light); color: var(--success); }
+  .lesson-nav-btn.active .badge-done { background: #fff; color: var(--primary-dark); }
+  .badge-todo { background: #e2e8f0; color: #475569; }
+  .lesson-nav-btn.active .badge-todo { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .student-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field-group input, .field-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .lesson-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lesson-card h3 { margin: 4px 0; font-size: 0.98rem; color: var(--primary-dark); }
+  .lesson-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+  .lesson-header {
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .lesson-header .theme-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .lesson-header h2 { margin: 4px 0 6px; font-size: 1.25rem; }
+  .obj-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .progress-wrap {
+    margin: 12px 0 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .q-card.correct { border-color: #86efac; background: #f0fdf4; }
+  .q-card.wrong { border-color: #fca5a5; background: #fef2f2; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-num { font-weight: 700; color: var(--primary-dark); font-size: 0.92rem; }
+  .q-type {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .q-text { font-weight: 600; margin-bottom: 10px; font-size: 0.96rem; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    background: var(--surface-alt);
+    font-size: 0.92rem;
+  }
+  .opt-label:hover { border-color: var(--primary); background: var(--primary-light); }
+  .opt-label input { margin-top: 3px; accent-color: var(--primary); }
+  .short-input, .essay-input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .essay-input { min-height: 78px; resize: vertical; }
+
+  .feedback-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+  }
+  .feedback-box.bad { border-left-color: var(--danger); }
+
+  .score-panel {
+    background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+    border: 2px solid #86efac;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .score-big {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+  .report-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.84rem;
+    white-space: pre-wrap;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 10px 0;
+  }
+  .self-grade-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.84rem;
+  }
+  .mini-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+  .mini-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .actions-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<header class="inst-header">
+  <div class="header-inner">
+    <div>
+      <div class="inst-top">République du Sénégal • IA Thiès • IEF Thiès Département • CEM Keur Madaro</div>
+      <div class="inst-title">SVT 3ème — Questionnaires séparés par leçon</div>
+      <div class="inst-sub">Professeur : Monsieur Diaw • Programme officiel (GP &amp; GU) • 14 leçons × 20 questions</div>
+    </div>
+    <div class="nav-bar">
+      <button type="button" class="btn btn-light" id="btnHome">Accueil</button>
+      <button type="button" class="btn btn-light" id="btnPrev">Précédent</button>
+      <button type="button" class="btn btn-light" id="btnNext">Suivant</button>
+      <button type="button" class="btn btn-light" id="btnKey">Corrigé</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar card">
+    <h2>Programme SVT 3ème (14 Leçons)</h2>
+    <div id="sidebarList"></div>
+  </aside>
+
+  <main>
+    <section class="card" style="margin-bottom:16px;">
+      <div class="student-bar">
+        <div class="field-group">
+          <label for="stuName">Nom et Prénom de l'élève</label>
+          <input type="text" id="stuName" placeholder="Ex. : Aminata Diallo">
+        </div>
+        <div class="field-group">
+          <label for="stuClass">Classe</label>
+          <select id="stuClass">
+            <option value="3ème A">3ème A</option>
+<option value="3ème B">3ème B</option>
+<option value="3ème C">3ème C</option>
+<option value="3ème D">3ème D</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="stuDate">Date</label>
+          <input type="date" id="stuDate">
+        </div>
+        <div class="field-group">
+          <label for="profPhone">WhatsApp du Professeur</label>
+          <input type="tel" id="profPhone" placeholder="00221776849061">
+        </div>
+      </div>
+    </section>
+
+    <section id="mainContent" class="card"></section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const LESSONS = [{"id": 1, "theme": "Thème 1 : Fonctions de relation", "title": "Leçon 1 : Le fonctionnement du système nerveux", "duration": "08 heures", "objectives": ["Distinguer mouvement volontaire et mouvement involontaire (réflexe)", "Identifier les éléments impliqués dans un acte réflexe (arc réflexe)", "Expliquer la naissance et la propagation de l'influx nerveux", "Identifier les règles d'hygiène du système nerveux"], "questions": [{"type": "single", "q": "Comment appelle-t-on une réaction motrice involontaire, rapide, stéréotypée et prévisible déclenchée par un stimulus ?", "opts": ["Un acte volontaire", "Un réflexe (réaction involontaire)", "Une digestion", "Une sécrétion hormonale"], "ans": 1, "exp": "Un réflexe (ex. : retrait de la main devant une flamme) est une réponse involontaire et immédiate."}, {"type": "single", "q": "Quel est le centre nerveux qui commande les réflexes médullaires (comme le réflexe de retrait de la patte ou rotulien) ?", "opts": ["L'estomac", "La moelle épinière", "Le foie", "Le poumon"], "ans": 1, "exp": "La moelle épinière est le centre nerveux des réflexes médullaires, tandis que le cerveau commande les actes volontaires."}, {"type": "single", "q": "Quel est l'ordre exact des cinq éléments de l'arc réflexe ?", "opts": ["Effecteur → Centre nerveux → Récepteur", "Récepteur sensoriel → Nerf sensitif (afférent) → Centre nerveux → Nerf moteur (efférent) → Organe effecteur (muscle)", "Nerf moteur → Récepteur → Cerveau", "Muscle → Nerf sensitif → Peau"], "ans": 1, "exp": "L'influx naît au récepteur, va par le nerf sensitif au centre nerveux, puis repart par le nerf moteur vers l'effecteur."}, {"type": "single", "q": "Quel rôle joue le cerveau dans un mouvement VOLONTAIRE (ex. : saisir un stylo) ?", "opts": ["Aucun rôle", "Il élabore la commande motrice consciente qui descend par la moelle épinière et les nerfs moteurs", "Il sert uniquement à filtrer le sang", "Il reçoit le message uniquement après le mouvement"], "ans": 1, "exp": "L'aire motrice du cortex cérébral déclenche les mouvements volontaires."}, {"type": "single", "q": "Comment appelle-t-on le signal électrique qui prend naissance au niveau d'un récepteur stimulé et se propage le long des nerfs ?", "opts": ["L'hémoglobine", "L'influx nerveux (message nerveux)", "La sève élaborée", "L'enzyme"], "ans": 1, "exp": "L'influx nerveux est un message de nature électrique qui circule le long des neurones."}, {"type": "single", "q": "Comment appelle-t-on la zone de jonction et de communication entre deux neurones (ou entre un neurone et un muscle) ?", "opts": ["Une villosité", "Une synapse", "Une strate", "Un néphron"], "ans": 1, "exp": "Au niveau de la synapse, des médiateurs chimiques transmettent le message d'un neurone à l'autre."}, {"type": "multi", "q": "Cochez les éléments indispensables pour qu'un réflexe médullaire se produise :", "opts": ["Un stimulus efficace et un récepteur sensoriel intact (peau)", "Un conducteur sensitif (nerf sensitif)", "Un centre nerveux (moelle épinière) intact", "Un conducteur moteur et un effecteur (muscle)"], "ans": [0, 1, 2, 3], "exp": "La lésion d'un seul de ces 5 éléments supprime le réflexe."}, {"type": "multi", "q": "Cochez les parties d'un neurone (cellule nerveuse) :", "opts": ["Le corps cellulaire (avec noyau)", "Les dendrites", "L'axone (fibre nerveuse)", "Les cotylédons"], "ans": [0, 1, 2], "exp": "Le neurone comprend un corps cellulaire, des dendrites et un axone."}, {"type": "multi", "q": "Cochez les substances qui perturbent gravement le fonctionnement du système nerveux :", "opts": ["L'alcool", "Le tabac et le chanvre indien (drogues)", "L'excès de café/excitants et le manque de sommeil", "L'eau potable"], "ans": [0, 1, 2], "exp": "Alcool, drogues et manque de sommeil altèrent les réflexes, la vigilance et la mémoire."}, {"type": "multi", "q": "Cochez les règles d'hygiène du système nerveux :", "opts": ["Dormir suffisamment (8 à 9 h pour un élève)", "Éviter l'alcool, le tabac et toute drogue", "Pratiquer une activité physique et gérer son temps de travail", "Consommer des somnifères sans avis médical"], "ans": [0, 1, 2], "exp": "Sommeil régulier, sport et refus des toxiques préservent le système nerveux."}, {"type": "tf", "q": "La section d'un nerf moteur empêche le muscle de se contracter lors d'un réflexe, même si la sensibilité est conservée.", "ans": true, "exp": "Vrai. Le message sensitif arrive au centre, mais la commande motrice ne peut plus atteindre le muscle."}, {"type": "tf", "q": "Les réflexes sont des réactions lentes qui nécessitent une longue réflexion du cerveau.", "ans": false, "exp": "Faux. Les réflexes sont rapides, automatiques et involontaires."}, {"type": "tf", "q": "L'encéphale comprend le cerveau, le cervelet et le bulbe rachidien.", "ans": true, "exp": "Vrai. L'encéphale et la moelle épinière forment le système nerveux central."}, {"type": "tf", "q": "L'alcool accélère les réflexes et améliore la conduite automobile.", "ans": false, "exp": "Faux. L'alcool allonge le temps de réaction et provoque des accidents."}, {"type": "short", "q": "Quel est le centre nerveux du réflexe rotulien ou du retrait de la patte chez la grenouille ?", "keywords": ["moelle", "épinière", "epiniere"], "model": "La moelle épinière."}, {"type": "short", "q": "Comment appelle-t-on l'unité cellulaire de base du tissu nerveux ?", "keywords": ["neurone"], "model": "Le neurone."}, {"type": "short", "q": "Comment nomme-t-on le trajet suivi par l'influx nerveux lors d'un réflexe ?", "keywords": ["arc réflexe", "arc reflexe"], "model": "L'arc réflexe."}, {"type": "essay", "q": "Une grenouille décérébrée (cerveau détruit, moelle épinière intacte) retire sa patte lorsqu'on pince ses orteils avec une pince ou de l'acide dilué. Puis on détruit sa moelle épinière : elle ne réagit plus. Que démontre cette double expérience ?", "model": "1) Le retrait de la patte sans cerveau prouve que ce réflexe ne dépend pas du cerveau : c'est un réflexe médullaire. 2) La disparition de la réaction après destruction de la moelle épinière prouve que la moelle épinière est le centre nerveux indispensable à ce réflexe."}, {"type": "essay", "q": "Citez dans l'ordre les 5 maillons qui interviennent lorsque vous retirez brusquement votre main après avoir touché une casserole brûlante.", "model": "1) Récepteur : les terminaisons nerveuses de la peau captent la chaleur. 2) Conducteur sensitif : le nerf sensitif conduit l'influx vers la moelle épinière. 3) Centre nerveux : la moelle épinière transforme le message. 4) Conducteur moteur : le nerf moteur transmet l'ordre. 5) Effecteur : les muscles du bras se contractent et retirent la main."}, {"type": "essay", "q": "Expliquez pourquoi un élève qui dort tard sur son téléphone a des difficultés de concentration et des réflexes lents le lendemain en classe.", "model": "Le manque de sommeil empêche la récupération des neurones et fatigue le système nerveux central, ce qui diminue l'attention, la mémorisation et ralentit la transmission de l'influx nerveux."}]}, {"id": 2, "theme": "Thème 1 : Fonctions de relation", "title": "Leçon 2 : Étude de la vision", "duration": "08 heures", "objectives": ["Identifier les différentes parties de l'œil et leur rôle", "Expliquer le mécanisme de l'accommodation et la formation de l'image sur la rétine", "Identifier les défauts de la vision (myopie, hypermétropie, presbytie) et leur correction"], "questions": [{"type": "single", "q": "Sur quelle membrane sensible à la lumière située au fond de l'œil se forme l'image renversée des objets ?", "opts": ["La cornée", "La rétine", "La sclérotique", "L'iris"], "ans": 1, "exp": "La rétine contient les cellules photoréceptrices (cônes et bâtonnets) qui transforment la lumière en influx nerveux."}, {"type": "single", "q": "Quel organe transparent de l'œil modifie sa courbure (se bombe ou s'aplatit) pour faire la mise au point selon la distance ?", "opts": ["Le nerf optique", "Le cristallin", "La paupière", "La choroïde"], "ans": 1, "exp": "Le cristallin est une lentille biconvexe souple qui assure l'accommodation."}, {"type": "single", "q": "Comment appelle-t-on l'ajustement automatique de la courbure du cristallin pour voir nettement un objet proche ?", "opts": ["La réfraction fixe", "L'accommodation", "La myopie", "La coagulation"], "ans": 1, "exp": "En vision de près, les muscles ciliaires se contractent et le cristallin se bombe pour ramener l'image sur la rétine."}, {"type": "single", "q": "Dans quel défaut de la vision l'image d'un objet éloigné se forme-t-elle EN AVANT de la rétine (vision floue de loin) ?", "opts": ["L'hypermétropie", "La myopie", "La presbytie uniquement", "Le daltonisme"], "ans": 1, "exp": "L'œil myope est trop long ou trop convergent ; on le corrige par des verres divergents (concaves)."}, {"type": "single", "q": "Avec quel type de verres corrige-t-on l'hypermétropie (image formée en arrière de la rétine) ?", "opts": ["Des verres divergents", "Des verres convergents (convexes)", "Des verres opaques", "Des miroirs plans"], "ans": 1, "exp": "Les verres convergents rapprochent l'image sur la rétine."}, {"type": "single", "q": "Quel nerf transmet les messages visuels de la rétine jusqu'au cortex visuel du cerveau ?", "opts": ["Le nerf sciatique", "Le nerf optique", "Le nerf auditif", "La moelle épinière"], "ans": 1, "exp": "Le nerf optique relie l'œil aux aires visuelles occipitales du cerveau, qui redressent et interprètent l'image."}, {"type": "multi", "q": "Cochez les milieux transparents traversés par la lumière de l'extérieur vers la rétine :", "opts": ["La cornée", "L'humeur aqueuse", "Le cristallin", "Le corps vitré (humeur vitrée)"], "ans": [0, 1, 2, 3], "exp": "La lumière traverse successivement cornée, humeur aqueuse, cristallin et corps vitré."}, {"type": "multi", "q": "Cochez les rôles de l'iris et de la pupille :", "opts": ["L'iris régule la quantité de lumière entrant dans l'œil (diaphragme)", "En forte lumière, la pupille se rétrécit (myosis)", "À l'obscurité, la pupille se dilate (mydriase)", "L'iris fabrique les larmes"], "ans": [0, 1, 2], "exp": "L'iris ajuste l'ouverture de la pupille comme le diaphragme d'un appareil photo."}, {"type": "multi", "q": "Cochez les défauts courants de la vision :", "opts": ["La myopie (corrigée par verre divergent)", "L'hypermétropie (corrigée par verre convergent)", "La presbytie (perte d'élasticité du cristallin avec l'âge, corrigée par verre convergent de près)", "L'ascaridiose"], "ans": [0, 1, 2], "exp": "Myopie, hypermétropie et presbytie sont les principaux défauts optiques de l'œil."}, {"type": "multi", "q": "Cochez les règles d'hygiène de la vision :", "opts": ["Lire dans un endroit bien éclairé sans regarder le soleil directement", "Respecter une distance suffisante devant les écrans et livres", "Consulter un ophtalmologiste en cas de maux de tête ou vision floue", "Se frotter les yeux avec des mains sales"], "ans": [0, 1, 2], "exp": "Bon éclairage, distance adaptée et suivi médical protègent la vue."}, {"type": "tf", "q": "L'image qui se forme sur la rétine est réelle et renversée.", "ans": true, "exp": "Vrai. Le cerveau redresse ensuite cette image pour nous faire percevoir le monde à l'endroit."}, {"type": "tf", "q": "Lors de l'accommodation pour voir un objet proche, le cristallin s'aplatit au maximum.", "ans": false, "exp": "Faux. Pour voir de près, le cristallin se bombe (devient plus convergent)."}, {"type": "tf", "q": "Le point aveugle (papille) est la zone de la rétine où part le nerf optique et qui est dépourvue de photorécepteurs.", "ans": true, "exp": "Vrai. Aucune image n'y est perçue."}, {"type": "tf", "q": "On corrige la myopie avec des verres convergents.", "ans": false, "exp": "Faux. On la corrige avec des verres divergents."}, {"type": "short", "q": "Quelle partie de l'œil joue le rôle de lentille souple pour l'accommodation ?", "keywords": ["cristallin"], "model": "Le cristallin."}, {"type": "short", "q": "Quel type de verre corrige la myopie ?", "keywords": ["divergent", "concave"], "model": "Un verre divergent."}, {"type": "short", "q": "Quelle membrane du fond de l'œil transforme l'image lumineuse en influx nerveux ?", "keywords": ["rétine", "retine"], "model": "La rétine."}, {"type": "essay", "q": "Un élève placé au fond de la classe ne voit pas nettement ce qui est écrit au tableau, mais lit parfaitement son cahier de près. Quel est son défaut visuel, où se forme l'image et quel verre lui faut-il ?", "model": "Il souffre de myopie : l'image des objets éloignés se forme en avant de sa rétine (œil trop long ou trop convergent). Il doit porter des lunettes à verres divergents pour repousser l'image sur la rétine."}, {"type": "essay", "q": "Expliquez le rôle du cerveau dans la vision en montrant pourquoi on dit que « c'est le cerveau qui voit ».", "model": "L'œil capte la lumière et forme une image renversée sur la rétine, qui la convertit en influx nerveux. Ce message est transmis par le nerf optique jusqu'aux aires visuelles du cerveau, qui l'analyse, le redresse et donne la sensation consciente de vision."}, {"type": "essay", "q": "Expliquez comment varie le diamètre de la pupille quand on passe d'une salle sombre au plein soleil, et quel est l'intérêt de cette réaction.", "model": "Au plein soleil, l'iris se contracte et rétrécit la pupille (réflexe pupillaire) pour limiter la quantité de lumière entrant dans l'œil et éviter d'éblouir ou d'endommager la rétine."}]}, {"id": 3, "theme": "Thème 2 : Fonctions de nutrition", "title": "Leçon 3 : La respiration chez l'espèce humaine", "duration": "08 heures", "objectives": ["Décrire les mouvements respiratoires (inspiration, expiration) et les volumes d'air", "Suivre le trajet de l'air dans les voies respiratoires", "Expliquer les échanges gazeux au niveau des alvéoles pulmonaires et des organes"], "questions": [{"type": "single", "q": "Quel est le trajet exact de l'air lors d'une inspiration ?", "opts": ["Fosses nasales → Pharynx → Larynx → Trachée → Bronches → Bronchioles → Alvéoles pulmonaires", "Bouche → Œsophage → Estomac → Poumons", "Alvéoles → Bronches → Trachée → Nez", "Nez → Cœur → Artères"], "ans": 0, "exp": "L'air passe par les voies respiratoires jusqu'aux alvéoles pulmonaires."}, {"type": "single", "q": "Au niveau de quelle structure pulmonaire se font les échanges gazeux entre l'air et le sang ?", "opts": ["La trachée", "Les alvéoles pulmonaires", "Le diaphragme", "Le larynx"], "ans": 1, "exp": "Les millions d'alvéoles offrent une immense surface fine et vascularisée pour les échanges O₂/CO₂."}, {"type": "single", "q": "Que devient le diaphragme lors d'une INSPIRATION normale ?", "opts": ["Il se relâche et remonte", "Il se contracte et s'abaisse, augmentant le volume de la cage thoracique", "Il disparaît", "Il bloque la trachée"], "ans": 1, "exp": "La contraction du diaphragme et des muscles intercostaux augmente le volume thoracique et fait entrer l'air."}, {"type": "single", "q": "Par comparaison avec l'air inspiré, l'air EXPIRÉ est :", "opts": ["Plus riche en O₂ et plus pauvre en CO₂", "Plus pauvre en O₂, plus riche en CO₂ et saturé en vapeur d'eau", "Identique en tout point", "Sans aucun gaz"], "ans": 1, "exp": "Air inspiré (~21 % O₂, 0,03 % CO₂) → Air expiré (~16 % O₂, ~4-5 % CO₂, plus chaud et humide)."}, {"type": "single", "q": "Par quel mécanisme physique le dioxygène passe-t-il de l'alvéole vers le sang (et le CO₂ du sang vers l'alvéole) ?", "opts": ["Par diffusion des gaz de la zone de plus forte pression (concentration) vers la zone de plus faible pression", "Par contraction osseuse", "Par digestion enzymatique", "Par gravité uniquement"], "ans": 0, "exp": "Les gaz diffusent toujours du milieu où leur pression partielle est élevée vers celui où elle est faible."}, {"type": "single", "q": "Comment appelle-t-on le volume maximal d'air que l'on peut expirer après une inspiration forcée ?", "opts": ["Le volume courant", "La capacité vitale (environ 3,5 à 5 L)", "L'air résiduel", "La pression artérielle"], "ans": 1, "exp": "Capacité vitale = air courant + air complémentaire + air de réserve."}, {"type": "multi", "q": "Cochez les caractéristiques du tissu pulmonaire et des alvéoles qui facilitent les échanges gazeux :", "opts": ["Surface d'échange immense (environ 70 à 100 m²)", "Paroi alvéolaire et capillaire extrêmement fine", "Très forte vascularisation (nombreux capillaires sanguins)", "Paroi épaisse et osseuse"], "ans": [0, 1, 2], "exp": "Grande surface, finesse et richesse sanguine optimisent la diffusion des gaz."}, {"type": "multi", "q": "Cochez les formes de transport des gaz respiratoires dans le sang :", "opts": ["L'O₂ est surtout transporté fixé à l'hémoglobine (oxyhémoglobine, HbO₂) et un peu dissous", "Le CO₂ est transporté dissous dans le plasma, sous forme de bicarbonates et fixé à l'hémoglobine", "Le sang quittant les poumons est rouge vif (riche en O₂)", "Le sang quittant les muscles est toujours bleu pur"], "ans": [0, 1, 2], "exp": "Le sang riche en HbO₂ est rouge vif ; le sang pauvre en O₂ est rouge sombre."}, {"type": "multi", "q": "Cochez les méfaits du tabac et de la pollution atmosphérique sur l'appareil respiratoire :", "opts": ["Destruction progressive des alvéoles (emphysème)", "Dépôt de goudrons favorisant le cancer du poumon", "Paralysie des cils des bronches et bronchite chronique", "Augmentation de la capacité respiratoire"], "ans": [0, 1, 2], "exp": "Le tabac et les fumées détruisent les cils, encrassent et lèsent gravement les poumons."}, {"type": "multi", "q": "Que se passe-t-il au niveau d'un muscle en activité ?", "opts": ["Le sang entrant lui apporte du O₂", "Le sang sortant est plus pauvre en O₂ et plus riche en CO₂", "Les échanges se font à travers la paroi des capillaires", "Le muscle produit de l'oxygène"], "ans": [0, 1, 2], "exp": "Les cellules consomment l'O₂ et rejettent du CO₂ dans le sang."}, {"type": "tf", "q": "L'expiration normale est un phénomène passif dû au relâchement des muscles respiratoires et à l'élasticité des poumons.", "ans": true, "exp": "Vrai. Le diaphragme remonte et chasse l'air hors des poumons."}, {"type": "tf", "q": "L'air expiré trouble l'eau de chaux car il est enrichi en dioxyde de carbone.", "ans": true, "exp": "Vrai. C'est le test classique de mise en évidence du CO₂."}, {"type": "tf", "q": "Les poumons sont des muscles qui se contractent tout seuls pour aspirer l'air.", "ans": false, "exp": "Faux. Les poumons sont des organes élastiques passifs qui suivent les mouvements de la cage thoracique et du diaphragme."}, {"type": "tf", "q": "Le monoxyde de carbone (CO) contenu dans la fumée de tabac ou de charbon se fixe sur l'hémoglobine à la place du dioxygène.", "ans": true, "exp": "Vrai. C'est un gaz très toxique pouvant provoquer l'asphyxie."}, {"type": "short", "q": "Quel muscle sépare le thorax de l'abdomen et joue un rôle majeur dans la ventilation pulmonaire ?", "keywords": ["diaphragme"], "model": "Le diaphragme."}, {"type": "short", "q": "Comment s'appelle la molécule formée par l'union de l'hémoglobine et du dioxygène ?", "keywords": ["oxyhémoglobine", "oxyhemoglobine"], "model": "L'oxyhémoglobine."}, {"type": "short", "q": "Quel réactif se trouble lorsqu'on souffle dedans avec une paille ?", "keywords": ["eau de chaux", "chaux"], "model": "L'eau de chaux."}, {"type": "essay", "q": "Expliquez le mécanisme complet de l'inspiration (rôle des muscles, du volume thoracique et de la pression de l'air).", "model": "Lors de l'inspiration, le diaphragme se contracte et s'abaisse tandis que les muscles intercostaux soulèvent les côtes. Le volume de la cage thoracique et des poumons augmente, la pression de l'air pulmonaire diminue et devient inférieure à la pression atmosphérique : l'air extérieur entre dans les poumons."}, {"type": "essay", "q": "Expliquez comment le dioxygène passe de l'air alvéolaire jusqu'aux cellules d'un muscle de la jambe.", "model": "Dans les alvéoles, l'O₂ diffuse à travers la fine paroi vers le sang des capillaires où il se fixe sur l'hémoglobine des globules rouges. Le sang oxygéné revient au cœur gauche, est propulsé par l'aorte jusqu'aux capillaires du muscle, où l'O₂ se détache et diffuse vers les cellules musculaires."}, {"type": "essay", "q": "Pourquoi la respiration par le nez est-elle préférable à la respiration par la bouche ?", "model": "Les fosses nasales possèdent des poils, du mucus et une muqueuse richement vascularisée qui filtrent les poussières/microbes, humidifient et réchauffent l'air avant qu'il n'atteigne les poumons."}]}, {"id": 4, "theme": "Thème 2 : Fonctions de nutrition", "title": "Leçon 4 : Les phénomènes énergétiques accompagnant la respiration", "duration": "06 heures", "objectives": ["Identifier les modifications physiologiques lors de l'effort physique (rythmes cardiaque et respiratoire)", "Mettre en évidence la consommation de nutriments (glucose) et de O₂ par les organes", "Expliquer la libération d'énergie (mécanique et thermique) lors de la respiration cellulaire"], "questions": [{"type": "single", "q": "Que devient le glucose consommé par les cellules en présence de dioxygène (respiration cellulaire) ?", "opts": ["Il est stocké tel quel sans réaction", "Il est oxydé (dégradé) pour libérer de l'énergie, du CO₂ et de l'eau", "Il se transforme en sel minéral", "Il sort par la peau intact"], "ans": 1, "exp": "Glucose + O₂ → CO₂ + H₂O + Énergie (utilisable par la cellule + chaleur)."}, {"type": "single", "q": "Sous quelles deux formes principales l'énergie libérée par la respiration cellulaire apparaît-elle lors d'un effort musculaire ?", "opts": ["Lumière et son", "Énergie mécanique (travail/mouvement) et énergie thermique (chaleur)", "Énergie nucléaire", "Énergie solaire"], "ans": 1, "exp": "Une partie sert au travail musculaire, le reste est dissipé sous forme de chaleur (qui élève la température corporelle)."}, {"type": "single", "q": "Par rapport à un muscle au repos, un muscle en activité consomme :", "opts": ["Moins de glucose et moins de O₂", "Beaucoup plus de glucose et de dioxygène (O₂), et rejette plus de CO₂", "Uniquement de l'eau distillée", "Zéro nutriment"], "ans": 1, "exp": "L'activité musculaire augmente fortement les besoins énergétiques."}, {"type": "single", "q": "Pourquoi les fréquences respiratoire et cardiaque augmentent-elles pendant une course ?", "opts": ["Pour ralentir le sang", "Pour apporter plus vite davantage de dioxygène et de glucose aux muscles et évacuer le CO₂", "Pour refroidir l'air extérieur", "Par hasard"], "ans": 1, "exp": "L'adaptation cardio-respiratoire répond à la hausse des besoins des muscles."}, {"type": "single", "q": "Quelle réserve énergétique est stockée directement dans le muscle et le foie pour fournir rapidement du glucose ?", "opts": ["L'amidon", "Le glycogène", "Le calcium", "L'urée"], "ans": 1, "exp": "Le glycogène musculaire et hépatique est hydrolysé en glucose lors de l'effort."}, {"type": "single", "q": "Qu'observe-t-on si l'on mesure la température d'un muscle en contraction ou d'une personne qui court ?", "opts": ["La température baisse fortement", "La température augmente (dégagement de chaleur)", "Elle tombe à 0 °C", "Elle ne varie jamais"], "ans": 1, "exp": "La respiration cellulaire libère une part importante d'énergie thermique (chaleur), d'où la transpiration pour refroidir le corps."}, {"type": "multi", "q": "Cochez les éléments CONSOMMÉS par un muscle lors de la respiration cellulaire :", "opts": ["Le dioxygène (O₂)", "Les nutriments énergétiques (surtout le glucose)", "Le dioxyde de carbone (CO₂)", "L'urée"], "ans": [0, 1], "exp": "O₂ et glucose sont les réactifs de la respiration cellulaire."}, {"type": "multi", "q": "Cochez les déchets PRODUITS par la respiration cellulaire :", "opts": ["Le dioxyde de carbone (CO₂)", "De l'eau (H₂O)", "De la chaleur (énergie thermique)", "Du dioxygène pur"], "ans": [0, 1, 2], "exp": "CO₂ et eau sont les déchets matériels ; la chaleur accompagne la libération d'énergie."}, {"type": "multi", "q": "Quelles modifications physiologiques observe-t-on chez un élève pendant un 1000 m en EPS ?", "opts": ["Augmentation du rythme cardiaque (pouls)", "Augmentation du rythme respiratoire (ventilation)", "Augmentation de la température corporelle et transpiration", "Arrêt complet de la circulation"], "ans": [0, 1, 2], "exp": "Cœur, poumons et thermorégulation (sueur) s'activent pendant l'effort."}, {"type": "multi", "q": "Pourquoi le sang veineux sortant d'un muscle en activité est-il plus chaud et plus sombre que le sang artériel entrant ?", "opts": ["Il a perdu du dioxygène (moins d'oxyhémoglobine)", "Il s'est enrichi en dioxyde de carbone", "Il a récupéré la chaleur produite par le muscle", "Il s'est transformé en urine"], "ans": [0, 1, 2], "exp": "Moins d'O₂, plus de CO₂ et plus de chaleur caractérisent le sang efférent d'un muscle actif."}, {"type": "tf", "q": "La respiration a lieu uniquement dans les poumons et jamais dans les cellules.", "ans": false, "exp": "Faux. Les poumons assurent les échanges gazeux externes, mais la respiration cellulaire (libération d'énergie) se fait dans chaque cellule."}, {"type": "tf", "q": "La sueur produite lors d'un effort permet d'évacuer l'excès de chaleur et de maintenir la température du corps autour de 37 °C.", "ans": true, "exp": "Vrai. L'évaporation de la sueur refroidit la peau."}, {"type": "tf", "q": "Un muscle au repos ne consomme ni dioxygène ni glucose.", "ans": false, "exp": "Faux. Même au repos, les cellules vivantes respirent pour rester en vie (métabolisme de base)."}, {"type": "tf", "q": "La quantité de glycogène dans un muscle diminue après un effort prolongé.", "ans": true, "exp": "Vrai. Le glycogène est consommé pour fournir du glucose."}, {"type": "short", "q": "Quel nutriment énergétique principal est oxydé dans les cellules pour produire de l'énergie ?", "keywords": ["glucose"], "model": "Le glucose."}, {"type": "short", "q": "Sous quelle forme le glucose est-il mis en réserve dans les muscles et le foie ?", "keywords": ["glycogène", "glycogene"], "model": "Le glycogène."}, {"type": "short", "q": "Écrivez l'équation bilan simplifiée de la respiration cellulaire.", "keywords": ["glucose", "co2", "energie", "énergie"], "model": "Glucose + O₂ → CO₂ + H₂O + Énergie."}, {"type": "essay", "q": "À partir des mesures de sang entrant et sortant d'un muscle au repos puis en activité (O₂ consommé : 5 mL → 15 mL ; glucose consommé : 10 mg → 40 mg), quelle conclusion tirez-vous ?", "model": "Lorsqu'un muscle passe du repos à l'activité, sa consommation en dioxygène et en glucose augmente fortement (triplée pour l'O₂, quadruplée pour le glucose) afin de produire l'énergie nécessaire à la contraction."}, {"type": "essay", "q": "Expliquez pourquoi un sportif doit s'hydrater et prendre un repas riche en glucides avant ou après une compétition.", "model": "L'effort consomme beaucoup de réserves glucidiques (glycogène/glucose) et entraîne une perte d'eau et de sels minéraux par la sueur. S'hydrater et recharger en glucides évite la fatigue musculaire et les crampes."}, {"type": "essay", "q": "Expliquez le rôle du sang comme intermédiaire entre les organes digestifs, les poumons et les muscles lors d'un effort.", "model": "Le sang transporte le glucose absorbé par l'intestin grêle et le dioxygène capté dans les poumons jusqu'aux muscles. En retour, il évacue le CO₂ produit par les muscles vers les poumons pour être expiré."}]}, {"id": 5, "theme": "Thème 2 : Fonctions de nutrition", "title": "Leçon 5 : La fermentation, un autre moyen de se procurer de l'énergie", "duration": "04 heures", "objectives": ["Identifier la fermentation alcoolique (levures) et la fermentation lactique (bactéries lactiques)", "Connaître les caractéristiques et utilités de la fermentation", "Comparer respiration cellulaire et fermentation"], "questions": [{"type": "single", "q": "Dans quelles conditions de milieu se produit généralement la fermentation chez les levures ou les bactéries lactiques ?", "opts": ["En présence d'une très grande quantité de dioxygène", "En absence (ou très faible quantité) de dioxygène : milieu anaérobie", "Dans le vide spatial", "À 150 °C"], "ans": 1, "exp": "La fermentation est une dégradation incomplète de matière organique en milieu anaérobie (sans O₂)."}, {"type": "single", "q": "Quels produits fabriquent les levures lors de la fermentation ALCOOLIQUE du glucose ?", "opts": ["De l'acide lactique uniquement", "De l'alcool (éthanol) et du dioxyde de carbone (CO₂) + un peu d'énergie", "Du dioxygène et de l'amidon", "Du sel de cuisine"], "ans": 1, "exp": "Glucose → Éthanol + CO₂ + faible énergie. Le CO₂ fait lever la pâte à pain."}, {"type": "single", "q": "Quel microorganisme assure la fermentation LACTIQUE qui transforme le lait en lait caillé ou en yaourt ?", "opts": ["L'ascaris", "Les bactéries lactiques (ferments lactiques)", "Le Plasmodium", "Les fougères"], "ans": 1, "exp": "Les bactéries lactiques transforment le lactose du lait en acide lactique, ce qui fait cailler les protéines du lait."}, {"type": "single", "q": "Pourquoi la pâte à pain gonfle-t-elle lorsqu'on y ajoute de la levure de boulanger ?", "opts": ["Parce que l'alcool fait bouillir l'eau", "Parce que les levures dégagent du dioxyde de carbone (CO₂) qui reste piégé dans la pâte", "Parce que le blé pousse dedans", "Parce que la levure absorbe le sel"], "ans": 1, "exp": "Les bulles de CO₂ produites par la fermentation alcoolique font lever la pâte ; l'alcool s'évapore à la cuisson."}, {"type": "single", "q": "Quelle est la principale différence énergétique entre la respiration cellulaire et la fermentation pour une même quantité de glucose ?", "opts": ["La fermentation libère beaucoup PLUS d'énergie que la respiration", "La respiration (dégradation complète avec O₂) libère beaucoup PLUS d'énergie que la fermentation (dégradation partielle)", "Elles libèrent exactement la même énergie", "La fermentation ne libère aucune énergie"], "ans": 1, "exp": "En respiration, le glucose est totalement oxydé (grand rendement) ; en fermentation, il reste de l'énergie dans l'alcool ou l'acide lactique."}, {"type": "single", "q": "Quelle fermentation peut aussi se produire temporairement dans nos propres muscles lors d'un effort très violent manquant d'O₂ ?", "opts": ["La fermentation alcoolique", "La fermentation lactique (production d'acide lactique)", "La photosynthèse", "La diagenèse"], "ans": 1, "exp": "En manque d'O₂ lors d'un sprint intense, le muscle produit de l'acide lactique (associé à la fatigue)."}, {"type": "multi", "q": "Cochez les aliments ou produits obtenus grâce à la fermentation :", "opts": ["Le pain (fermentation alcoolique par levures)", "Le lait caillé et le yaourt (fermentation lactique)", "Le vinaigre et certains jus fermentés", "Le sable de plage"], "ans": [0, 1, 2], "exp": "Boulangerie et industrie laitière utilisent largement les fermentations."}, {"type": "multi", "q": "Cochez les caractéristiques de la FERMENTATION :", "opts": ["Se déroule sans dioxygène (anaérobiose)", "Dégradation incomplète du glucose", "Faible rendement énergétique comparé à la respiration", "Nécessite toujours de la chlorophylle"], "ans": [0, 1, 2], "exp": "Anaérobiose, dégradation partielle et faible rendement caractérisent la fermentation."}, {"type": "multi", "q": "Dans un flacon fermé contenant de l'eau tiède, du sucre et de la levure de boulanger (relié à de l'eau de chaux), qu'observe-t-on ?", "opts": ["Des bulles de gaz s'échappent", "L'eau de chaux se trouble (présence de CO₂)", "Une odeur d'alcool apparaît dans le flacon", "Il se forme de la glace"], "ans": [0, 1, 2], "exp": "Le dégagement de CO₂ et la formation d'éthanol prouvent la fermentation alcoolique."}, {"type": "multi", "q": "Cochez les points COMMUNS entre respiration et fermentation :", "opts": ["Toutes deux dégradent un substrat organique (ex. : glucose)", "Toutes deux libèrent de l'énergie utilisable par la cellule", "Toutes deux font intervenir des êtres vivants (ou cellules)", "Toutes deux consomment du dioxygène"], "ans": [0, 1, 2], "exp": "Seule la respiration consomme du dioxygène ; les deux produisent de l'énergie à partir du glucose."}, {"type": "tf", "q": "La fermentation alcoolique produit du dioxygène.", "ans": false, "exp": "Faux. Elle produit de l'éthanol (alcool) et du dioxyde de carbone (CO₂)."}, {"type": "tf", "q": "Les bactéries lactiques transforment le lactose du lait en acide lactique, ce qui provoque le caillage du lait.", "ans": true, "exp": "Vrai. L'acidité fait coaguler la caséine du lait."}, {"type": "tf", "q": "La fermentation libère plus d'énergie par molécule de glucose que la respiration.", "ans": false, "exp": "Faux. Elle en libère beaucoup moins car la dégradation du glucose est incomplète."}, {"type": "tf", "q": "La levure est un champignon microscopique unicellulaire capable de respirer en présence d'O₂ et de fermenter en absence d'O₂.", "ans": true, "exp": "Vrai. La levure est aéro-anaérobie facultative."}, {"type": "short", "q": "Quel gaz dégagé par la levure fait gonfler la pâte à pain ?", "keywords": ["co2", "dioxyde de carbone", "carbone"], "model": "Le dioxyde de carbone (CO₂)."}, {"type": "short", "q": "Quel acide est produit lors de la fabrication du yaourt par les ferments lactiques ?", "keywords": ["lactique", "acide lactique"], "model": "L'acide lactique."}, {"type": "short", "q": "Comment qualifie-t-on un milieu dépourvu de dioxygène ?", "keywords": ["anaérobie", "anaerobie"], "model": "Un milieu anaérobie."}, {"type": "essay", "q": "Comparez la respiration et la fermentation selon trois critères : besoin en O₂, produits formés et quantité d'énergie libérée.", "model": "1) Besoin en O₂ : indispensable pour la respiration, inutile/absent pour la fermentation. 2) Produits : CO₂ + H₂O (déchets minéraux) en respiration ; alcool + CO₂ ou acide lactique (résidus organiques) en fermentation. 3) Énergie : très élevée en respiration, faible en fermentation."}, {"type": "essay", "q": "Expliquez comment on fabrique du yaourt à partir du lait frais (rôle de la température et des ferments).", "model": "On ensemence du lait tiède (~40–45 °C) avec des bactéries lactiques (un peu de yaourt) et on maintient au chaud dans un récipient fermé. Les bactéries fermentent le lactose en acide lactique, ce qui acidifie le milieu et fait coaguler le lait en yaourt."}, {"type": "essay", "q": "Pourquoi le pain cuit au four ne contient-il pas d'alcool malgré la fermentation alcoolique de la pâte ?", "model": "Pendant la cuisson à haute température au four, le peu d'éthanol produit par les levures s'évapore complètement, tout en laissant les alvéoles formées par le CO₂."}]}, {"id": 6, "theme": "Thème 2 : Fonctions de nutrition", "title": "Leçon 6 : Le rôle du rein dans l'excrétion urinaire et la régulation du milieu intérieur", "duration": "06 heures", "objectives": ["Identifier les organes de l'appareil urinaire", "Expliquer les rôles du rein (épuration des déchets, régulation de l'eau et des sels minéraux)", "Localiser la formation de l'urine (néphron) et connaître les règles d'hygiène"], "questions": [{"type": "single", "q": "Quels organes forment l'appareil urinaire humain dans l'ordre du trajet de l'urine ?", "opts": ["Reins → Uretères → Vessie → Urètre", "Vessie → Reins → Urètre → Uretères", "Foie → Estomac → Vessie → Anus", "Reins → Urètre → Vessie → Uretères"], "ans": 0, "exp": "Les deux reins fabriquent l'urine, les uretères la conduisent à la vessie (stockage), puis l'urètre l'évacue."}, {"type": "single", "q": "Comment appelle-t-on le principal déchet azoté toxique filtré par les reins dans le sang et éliminé dans l'urine ?", "opts": ["Le glucose", "L'urée", "L'amidon", "L'oxyhémoglobine"], "ans": 1, "exp": "L'urée (provenant de la dégradation des acides aminés/protéines) est toxique si elle s'accumule dans le sang."}, {"type": "single", "q": "Quelle est l'unité microscopique fonctionnelle du rein qui filtre le sang et fabrique l'urine ?", "opts": ["Le neurone", "Le néphron (tube urinifère)", "L'alvéole", "La villosité"], "ans": 1, "exp": "Chaque rein contient environ un million de néphrons (glomérule + tube urinifère)."}, {"type": "single", "q": "Que révèle la présence anormale de GLUCOSE dans l'urine d'un patient (glycosurie) ?", "opts": ["Un fonctionnement normal", "Un signe possible de diabète sucré (excès de sucre dans le sang dépassant le seuil rénal)", "Un paludisme", "Une simple soif"], "ans": 1, "exp": "Chez un sujet sain, le rein réabsorbe tout le glucose : l'urine ne contient ni glucose ni protéines."}, {"type": "single", "q": "Que signifie la présence d'albumine (protéines) dans l'urine (albuminurie) ?", "opts": ["Une bonne santé rénale", "Une atteinte ou lésion du filtre rénal (glomérules des néphrons)", "Une consommation d'eau pure", "Un rhume"], "ans": 1, "exp": "Les protéines sont de grosses molécules qui ne doivent pas traverser un filtre rénal sain."}, {"type": "single", "q": "En plus d'épurer le sang des déchets, quel autre rôle fondamental assurent les reins ?", "opts": ["La régulation de la teneur en eau et en sels minéraux du milieu intérieur (maintien de l'équilibre)", "La digestion de l'amidon", "La fabrication des globules rouges uniquement", "La vision"], "ans": 0, "exp": "Les reins ajustent le volume et la concentration de l'urine pour maintenir constant le milieu intérieur."}, {"type": "multi", "q": "Cochez les constituants NORMAUX de l'urine d'une personne saine :", "opts": ["Eau (environ 95 %)", "Sels minéraux (chlorures, etc.)", "Déchets azotés (urée, acide urique)", "Glucose et albumine en grande quantité"], "ans": [0, 1, 2], "exp": "L'urine normale contient eau, sels minéraux et déchets azotés, mais ni glucose ni albumine."}, {"type": "multi", "q": "Cochez les étapes de la formation de l'urine dans le néphron :", "opts": ["Filtration glomérulaire du plasma (sauf grosses protéines et cellules)", "Réabsorption sélective du glucose, d'une grande partie de l'eau et des sels utiles", "Sécrétion/concentration des déchets vers le tube collecteur", "Digestion par l'amylase"], "ans": [0, 1, 2], "exp": "Filtration, réabsorption et sécrétion tubulaire produisent l'urine définitive."}, {"type": "multi", "q": "Pourquoi dit-on que le rein est très richement irrigué par le sang ?", "opts": ["Il reçoit environ 20 à 25 % du débit cardiaque par les artères rénales", "Le sang est filtré plusieurs fois par heure", "La présence de glomérules capillaires dans chaque néphron", "Il ne reçoit jamais de sang"], "ans": [0, 1, 2], "exp": "L'artère rénale apporte le sang à épurer ; la veine rénale renvoie le sang épuré."}, {"type": "multi", "q": "Cochez les bonnes pratiques protégeant la santé des reins :", "opts": ["Boire suffisamment d'eau propre chaque jour (1,5 à 2 L)", "Éviter l'automédication abusive et les excès de sel/alcool", "Ne pas se retenir trop longtemps d'uriner et traiter rapidement les infections urinaires", "Ne boire qu'un verre d'eau par semaine"], "ans": [0, 1, 2], "exp": "Hydratation suffisante, hygiène et prudence avec les médicaments protègent les reins."}, {"type": "tf", "q": "La vessie fabrique l'urine à partir du sang.", "ans": false, "exp": "Faux. Ce sont les reins qui fabriquent l'urine ; la vessie ne fait que la stocker temporairement."}, {"type": "tf", "q": "Si l'on boit beaucoup d'eau, les reins produisent une urine plus abondante et plus claire pour maintenir l'équilibre hydrique.", "ans": true, "exp": "Vrai. Le rein régule le volume d'eau de l'organisme."}, {"type": "tf", "q": "Une insuffisance rénale grave nécessite un traitement par dialyse (rein artificiel) ou greffe de rein.", "ans": true, "exp": "Vrai. Sans épuration du sang, les déchets toxiques (urée) s'accumulent."}, {"type": "tf", "q": "Le sang de la veine rénale contient plus d'urée que le sang de l'artère rénale.", "ans": false, "exp": "Faux. L'artère rénale apporte le sang chargé d'urée ; la veine rénale ressort épurée (moins d'urée)."}, {"type": "short", "q": "Comment appelle-t-on l'unité microscopique du rein qui fabrique l'urine ?", "keywords": ["néphron", "nephron"], "model": "Le néphron."}, {"type": "short", "q": "Quel conduit relie chaque rein à la vessie ?", "keywords": ["uretère", "uretere", "uretères"], "model": "L'uretère."}, {"type": "short", "q": "Quel déchet azoté principal est éliminé dans l'urine ?", "keywords": ["urée", "uree"], "model": "L'urée."}, {"type": "essay", "q": "En comparant la composition du plasma sanguin et celle de l'urine normale (protéines : 70 g/L vs 0 ; glucose : 1 g/L vs 0 ; urée : 0,3 g/L vs 20 g/L), quels deux rôles du rein mettez-vous en évidence ?", "model": "1) Rôle de barrière sélective : le rein retient les substances utiles (protéines non filtrées, glucose entièrement réabsorbé). 2) Rôle d'épuration et de concentration : il élimine et concentre fortement les déchets toxiques comme l'urée."}, {"type": "essay", "q": "Expliquez comment les reins interviennent pour maintenir constant le milieu intérieur quand il fait très chaud et que l'on transpire beaucoup sans boire assez.", "model": "Pour compenser la perte d'eau par la sueur et éviter la déshydratation du sang, les reins réabsorbent un maximum d'eau : ils produisent une urine peu abondante et très foncée (concentrée)."}, {"type": "essay", "q": "Citez trois conseils simples pour prévenir les calculs rénaux et les infections urinaires.", "model": "1) Boire régulièrement de l'eau potable tout au long de la journée. 2) Limiter l'excès de sel et d'aliments trop riches. 3) Uriner dès que le besoin se fait sentir et maintenir une bonne hygiène intime."}]}, {"id": 7, "theme": "Thème 3 : Immunité", "title": "Leçon 7 : L'immunité et la réponse immunitaire", "duration": "04 heures", "objectives": ["Décrire la réponse immunitaire non spécifique (barrières naturelles, phagocytose)", "Expliquer la réponse immunitaire spécifique (antigène, anticorps, spécificité)", "Définir la notion d'immunité et la mémoire immunitaire"], "questions": [{"type": "single", "q": "Qu'est-ce qu'un antigène ?", "opts": ["Une cellule de notre peau saine", "Toute substance ou molécule étrangère à l'organisme capable de déclencher une réponse immunitaire", "Un globule rouge normal", "Un médicament contre la douleur"], "ans": 1, "exp": "Les microbes, toxines ou cellules étrangères portent des antigènes reconnus comme « non-soi »."}, {"type": "single", "q": "Comment appelle-t-on l'ingestion et la digestion d'un microbe par certains globules blancs (phagocytes) ?", "opts": ["La coagulation", "La phagocytose", "La vaccination", "La fermentation"], "ans": 1, "exp": "La phagocytose est une défense rapide et non spécifique réalisée dès qu'un microbe franchit une barrière."}, {"type": "single", "q": "Pourquoi la phagocytose est-elle qualifiée de réponse immunitaire NON SPÉCIFIQUE ?", "opts": ["Parce qu'elle agit de la même manière contre n'importe quel microbe", "Parce qu'elle ne détruit qu'un seul virus précis", "Parce qu'elle n'existe pas chez l'Homme", "Parce qu'elle dure 10 ans"], "ans": 0, "exp": "Les phagocytes attaquent tout élément étranger sans distinction d'espèce."}, {"type": "single", "q": "Que sont les anticorps ?", "opts": ["Des globules rouges modifiés", "Des protéines produites par certains lymphocytes pour neutraliser spécifiquement un antigène donné", "Des bactéries utiles", "Des vitamines"], "ans": 1, "exp": "Chaque anticorps a une forme complémentaire d'un seul antigène précis (spécificité)."}, {"type": "single", "q": "Lors d'un deuxième contact avec le même microbe, pourquoi la production d'anticorps est-elle beaucoup plus rapide et plus abondante ?", "opts": ["Grâce à la mémoire immunitaire (lymphocytes mémoire)", "Parce que la peau est plus épaisse", "Parce que le microbe est plus faible", "Par hasard"], "ans": 0, "exp": "Le système immunitaire garde en mémoire les antigènes déjà rencontrés."}, {"type": "single", "q": "Que signifie la « spécificité » des anticorps ?", "opts": ["Un anticorps donné peut détruire tous les microbes du monde", "Un anticorps dirigé contre un antigène A (ex. : tétanos) ne peut pas neutraliser un antigène B (ex. : diphtérie)", "Les anticorps sont toujours identiques", "Les anticorps agissent sans reconnaître l'antigène"], "ans": 1, "exp": "La liaison antigène-anticorps fonctionne comme une clé et sa serrure."}, {"type": "multi", "q": "Cochez les quatre étapes de la PHAGOCYTOSE dans l'ordre :", "opts": ["Adhésion (accolement du phagocyte au microbe)", "Ingestion (formation de pseudopodes et capture dans une vacuole)", "Digestion par des enzymes", "Rejet des débris"], "ans": [0, 1, 2, 3], "exp": "Adhésion → Ingestion → Digestion → Rejet résument la phagocytose."}, {"type": "multi", "q": "Cochez les signes locaux de la réaction inflammatoire autour d'une écharde ou petite plaie :", "opts": ["Rougeur", "Chaleur locale", "Gonflement (œdème)", "Douleur"], "ans": [0, 1, 2, 3], "exp": "Rougeur, chaleur, gonflement et douleur traduisent l'afflux de sang et de phagocytes."}, {"type": "multi", "q": "Cochez les caractéristiques de la réponse immunitaire SPÉCIFIQUE :", "opts": ["Plus lente à se mettre en place lors du 1er contact", "Dirigée contre un antigène précis", "Fait intervenir les lymphocytes et les anticorps", "Possède une mémoire immunitaire"], "ans": [0, 1, 2, 3], "exp": "Spécificité et mémoire caractérisent l'immunité adaptative."}, {"type": "multi", "q": "À quoi correspond le pus qui peut apparaître dans une plaie infectée ?", "opts": ["Un mélange de débris de microbes", "De globules blancs (phagocytes) morts", "De cellules lésées et de liquide", "De globules rouges neufs"], "ans": [0, 1, 2], "exp": "Le pus témoigne du combat entre phagocytes et bactéries."}, {"type": "tf", "q": "Un anticorps antitétanique protège efficacement contre la rougeole.", "ans": false, "exp": "Faux. Les anticorps sont strictement spécifiques : l'antitétanique n'agit que contre la toxine tétanique."}, {"type": "tf", "q": "La peau intacte et les muqueuses constituent la première ligne de défense non spécifique.", "ans": true, "exp": "Vrai. Elles bloquent mécaniquement et chimiquement l'entrée des microbes."}, {"type": "tf", "q": "La mémoire immunitaire explique pourquoi on n'attrape généralement pas deux fois certaines maladies comme la rougeole.", "ans": true, "exp": "Vrai. La réponse secondaire est immédiate et très intense."}, {"type": "tf", "q": "Les globules rouges réalisent la phagocytose des bactéries.", "ans": false, "exp": "Faux. Ce sont certains globules blancs (phagocytes) qui réalisent la phagocytose."}, {"type": "short", "q": "Comment appelle-t-on une molécule étrangère qui déclenche une réaction immunitaire ?", "keywords": ["antigène", "antigene"], "model": "Un antigène."}, {"type": "short", "q": "Quel nom donne-t-on aux protéines spécifiques produites par les lymphocytes B pour neutraliser un antigène ?", "keywords": ["anticorps"], "model": "Les anticorps."}, {"type": "short", "q": "Comment appelle-t-on l'absorption et la digestion d'un microbe par un globule blanc ?", "keywords": ["phagocytose"], "model": "La phagocytose."}, {"type": "essay", "q": "Expliquez la différence entre la réponse immunitaire non spécifique et la réponse immunitaire spécifique.", "model": "La réponse non spécifique (barrières, inflammation, phagocytose) est immédiate et agit de la même façon contre tout microbe. La réponse spécifique est plus lente au premier contact, cible précisément un antigène donné via des anticorps ou lymphocytes spécialisés, et laisse une mémoire immunitaire."}, {"type": "essay", "q": "Une souris A guérie du tétanos reçoit ensuite une injection mortelle de toxine tétanique : elle survit. Si on lui injecte la toxine diphtérique, elle meurt. Interprétez ces résultats.", "model": "La souris A a conservé des anticorps et une mémoire immunitaire contre la toxine tétanique, ce qui la protège. En revanche, elle meurt face à la toxine diphtérique car les anticorps antitétaniques sont spécifiques et inefficaces contre la diphtérie."}, {"type": "essay", "q": "Expliquez pourquoi une plaie qui gonfle, rougit et devient chaude montre que votre système immunitaire est déjà en action.", "model": "Ces signes traduisent la réaction inflammatoire : les vaisseaux sanguins se dilatent pour amener davantage de sang et de phagocytes sur le lieu de l'infection afin d'éliminer les microbes par phagocytose."}]}, {"id": 8, "theme": "Thème 3 : Immunité", "title": "Leçon 8 : Le système immunitaire", "duration": "04 heures", "objectives": ["Identifier les organes du système immunitaire (organes centraux et périphériques)", "Identifier les cellules du système immunitaire (phagocytes, lymphocytes B et T) et leur coopération"], "questions": [{"type": "single", "q": "Dans quel organe naissent toutes les cellules du sang et du système immunitaire ?", "opts": ["Le foie adulte", "La moelle osseuse rouge (dans les os)", "La rate uniquement", "L'estomac"], "ans": 1, "exp": "La moelle osseuse rouge produit les cellules souches des globules rouges, plaquettes et globules blancs."}, {"type": "single", "q": "Quels sont les deux organes lymphoïdes CENTRAUX (primaires) où naissent et mûrissent les lymphocytes ?", "opts": ["La rate et les amygdales", "La moelle osseuse et le thymus", "Les reins et le cœur", "Le pancréas et le cerveau"], "ans": 1, "exp": "Les lymphocytes B mûrissent dans la moelle osseuse ; les lymphocytes T mûrissent dans le thymus."}, {"type": "single", "q": "Pourquoi les ganglions lymphatiques (cou, aisselles, aine) gonflent-ils souvent lors d'une infection ?", "opts": ["Parce qu'ils stockent des graisses", "Parce que les lymphocytes s'y multiplient activement pour combattre les microbes", "Parce qu'ils se remplissent d'air", "Parce qu'ils digèrent le sucre"], "ans": 1, "exp": "Les ganglions sont des organes lymphoïdes périphériques où s'organise la réponse immunitaire."}, {"type": "single", "q": "Quelles cellules produisent et libèrent les anticorps dans le sang ?", "opts": ["Les hématies", "Les lymphocytes B (devenus plasmocytes)", "Les plaquettes", "Les neurones"], "ans": 1, "exp": "Les lymphocytes B assurent l'immunité humorale en sécrétant des anticorps."}, {"type": "single", "q": "Quel est le rôle principal des lymphocytes T tueurs (cytotoxiques) ?", "opts": ["Fabriquer de la bile", "Détruire directement par contact les cellules infectées par un virus ou les cellules cancéreuses", "Transporter le dioxygène", "Produire l'urine"], "ans": 1, "exp": "Les lymphocytes T assurent l'immunité à médiation cellulaire."}, {"type": "single", "q": "Quel type de lymphocyte joue le rôle de « chef d'orchestre » en activant les lymphocytes B et les lymphocytes T tueurs ?", "opts": ["Le lymphocyte T4 (auxiliaire / CD4)", "Le globule rouge", "L'hématie falciforme", "Le néphron"], "ans": 0, "exp": "Les lymphocytes T4 (LT4) coordonnent la réponse immunitaire ; ce sont eux qui sont détruits par le VIH."}, {"type": "multi", "q": "Cochez les organes lymphoïdes PÉRIPHÉRIQUES (lieux de rencontre entre antigènes et lymphocytes) :", "opts": ["Les ganglions lymphatiques", "La rate", "Les amygdales et plaques de Peyer (intestin)", "Le cristallin"], "ans": [0, 1, 2], "exp": "Ganglions, rate et amygdales sont des organes lymphoïdes périphériques."}, {"type": "multi", "q": "Cochez les différentes catégories de globules blancs (leucocytes) :", "opts": ["Les phagocytes (polynucléaires et macrophages)", "Les lymphocytes B", "Les lymphocytes T (T4 et T8)", "Les thrombocytes (plaquettes)"], "ans": [0, 1, 2], "exp": "Les leucocytes regroupent les phagocytes et les lymphocytes (B et T)."}, {"type": "multi", "q": "Comment coopèrent les cellules immunitaires face à une infection ?", "opts": ["Les macrophages présentent l'antigène aux lymphocytes", "Les LT4 stimulent les LB et les LT8", "Les LB produisent des anticorps qui facilitent ensuite la phagocytose", "Chaque cellule ignore totalement les autres"], "ans": [0, 1, 2], "exp": "La coopération cellulaire entre macrophages, LT4, LB et LT8 rend la défense très efficace."}, {"type": "multi", "q": "Que montrent des ganglions enflés sous la mâchoire lors d'une angine ?", "opts": ["Le système immunitaire est activé", "Les lymphocytes se multiplient dans les ganglions", "Une défense contre un microbe de la gorge", "Un arrêt de la moelle osseuse"], "ans": [0, 1, 2], "exp": "L'adénopathie (ganglion gonflé) est le signe d'une réaction immunitaire active."}, {"type": "tf", "q": "Le thymus est un organe lymphoïde central situé dans le thorax où mûrissent les lymphocytes T.", "ans": true, "exp": "Vrai. Le « T » de lymphocyte T vient de Thymus."}, {"type": "tf", "q": "Les lymphocytes B détruisent directement les cellules cancéreuses sans produire d'anticorps.", "ans": false, "exp": "Faux. Les LB produisent des anticorps ; ce sont les LT cytotoxiques qui détruisent les cellules infectées/cancéreuses."}, {"type": "tf", "q": "Les cellules immunitaires circulent à la fois dans le sang et dans la lymphe.", "ans": true, "exp": "Vrai. Elles patrouillent dans tout l'organisme."}, {"type": "tf", "q": "Sans lymphocytes T4, la coopération immunitaire est gravement affaiblie.", "ans": true, "exp": "Vrai. Les LT4 sont indispensables pour activer les LB et les LT8."}, {"type": "short", "q": "Dans quel organe central naissent toutes les cellules immunitaires ?", "keywords": ["moelle osseuse", "moelle"], "model": "La moelle osseuse rouge."}, {"type": "short", "q": "Quelles cellules produisent les anticorps ?", "keywords": ["lymphocytes b", "lb", "plasmocytes"], "model": "Les lymphocytes B (plasmocytes)."}, {"type": "short", "q": "Quel organe du thorax assure la maturation des lymphocytes T ?", "keywords": ["thymus"], "model": "Le thymus."}, {"type": "essay", "q": "Expliquez le rôle respectif des lymphocytes B et des lymphocytes T lors d'une infection virale.", "model": "Les lymphocytes B produisent des anticorps spécifiques qui neutralisent les virus libres dans le sang et la lymphe. Les lymphocytes T tueurs reconnaissent et détruisent les cellules du corps déjà infectées par le virus, empêchant sa multiplication."}, {"type": "essay", "q": "Pourquoi compare-t-on le lymphocyte T4 à un « chef d'orchestre » du système immunitaire ?", "model": "Parce qu'après reconnaissance de l'antigène, le LT4 libère des messagers chimiques (interleukines) indispensables pour stimuler la multiplication des lymphocytes B (anticorps) et des lymphocytes T8 (tueurs)."}, {"type": "essay", "q": "Distinguez organes lymphoïdes centraux et organes lymphoïdes périphériques en donnant deux exemples pour chacun.", "model": "Les organes centraux (moelle osseuse, thymus) sont le lieu de naissance et de maturation des lymphocytes. Les organes périphériques (ganglions lymphatiques, rate, amygdales) sont les lieux où les lymphocytes mûrs rencontrent les antigènes et déclenchent la défense."}]}, {"id": 9, "theme": "Thème 3 : Immunité", "title": "Leçon 9 : Les groupes sanguins et la transfusion sanguine", "duration": "04 heures", "objectives": ["Expliquer la notion de groupes sanguins (système ABO et facteur Rhésus)", "Déterminer les règles de compatibilité lors des transfusions sanguines"], "questions": [{"type": "single", "q": "Sur quoi repose la différence entre les groupes sanguins A, B, AB et O ?", "opts": ["Sur la couleur du plasma", "Sur la présence ou l'absence d'antigènes (agglutinogènes A et/ou B) à la surface des globules rouges", "Sur l'âge de la personne", "Sur la taille des os"], "ans": 1, "exp": "Les hématies portent l'antigène A (groupe A), B (groupe B), A et B (AB), ou aucun des deux (O)."}, {"type": "single", "q": "Quels anticorps (agglutinines) possède naturellement dans son plasma une personne de groupe sanguin A ?", "opts": ["Anti-A", "Anti-B", "Anti-A et Anti-B", "Aucun anticorps"], "ans": 1, "exp": "Une personne A possède l'antigène A sur ses hématies et l'anticorps anti-B dans son plasma."}, {"type": "single", "q": "Quel groupe sanguin ne possède AUCUN antigène A ni B sur ses globules rouges et est qualifié de « donneur universel » (en système ABO) ?", "opts": ["Le groupe AB", "Le groupe O", "Le groupe A", "Le groupe B"], "ans": 1, "exp": "Les hématies O n'ont ni A ni B : elles ne sont pas agglutinées par les anticorps du receveur."}, {"type": "single", "q": "Quel groupe sanguin ne possède AUCUN anticorps anti-A ni anti-B dans son plasma et est « receveur universel » (en système ABO) ?", "opts": ["Le groupe O", "Le groupe AB", "Le groupe A", "Le groupe B"], "ans": 1, "exp": "Le plasma AB n'a ni anti-A ni anti-B : il peut recevoir du sang A, B, AB ou O."}, {"type": "single", "q": "Que se passe-t-il si l'on transfuse du sang incompatible (ex. : sang A donné à un receveur O qui a des anticorps anti-A) ?", "opts": ["Une agglutination (formation d'amas) et destruction des globules rouges pouvant être mortelle", "Une guérison plus rapide", "Un simple rhume", "Rien du tout"], "ans": 0, "exp": "Les anticorps du receveur agglutinent les hématies incompatibles du donneur, bloquant les vaisseaux."}, {"type": "single", "q": "Que signifie le signe « + » ou « - » (facteur Rhésus, ex. : O+ ou A-) ?", "opts": ["La présence (Rh+) ou l'absence (Rh-) de l'antigène D (Rhésus) sur les globules rouges", "La température du sang", "Le taux de sucre", "Le poids du donneur"], "ans": 0, "exp": "Une personne Rh- ne doit pas recevoir de sang Rh+ (risque de production d'anticorps anti-Rh)."}, {"type": "multi", "q": "Cochez les quatre groupes du système ABO :", "opts": ["Groupe A", "Groupe B", "Groupe AB", "Groupe O"], "ans": [0, 1, 2, 3], "exp": "Le système ABO comporte quatre groupes principaux."}, {"type": "multi", "q": "À une personne de groupe A+, quels sangs peut-on transfuser sans risque d'agglutination ABO/Rh ?", "opts": ["A+", "A-", "O+", "O-", "B+"], "ans": [0, 1, 2, 3], "exp": "Un receveur A+ peut recevoir A+, A-, O+ et O- (jamais de B ni de AB)."}, {"type": "multi", "q": "Quelles précautions obligatoires prend le Centre de Transfusion Sanguine avant toute transfusion ?", "opts": ["Déterminer le groupe ABO et Rhésus du donneur et du receveur", "Tester l'absence de maladies transmissibles (VIH, hépatites, paludisme, syphilis)", "Vérifier l'état de santé du donneur", "Mélanger tous les groupes dans la même poche"], "ans": [0, 1, 2], "exp": "Compatibilité immunologique et sécurité infectieuse sont vérifiées systématiquement."}, {"type": "multi", "q": "Lors d'un test de groupage sur lame avec des sérums-tests, un sang qui s'agglutine avec l'anti-A ET avec l'anti-B appartient à quel groupe ?", "opts": ["Groupe AB", "Possède l'antigène A", "Possède l'antigène B", "Groupe O"], "ans": [0, 1, 2], "exp": "L'agglutination avec les deux sérums révèle la présence des deux antigènes A et B → groupe AB."}, {"type": "tf", "q": "Un sujet de groupe O possède à la fois des anticorps anti-A et anti-B dans son plasma.", "ans": true, "exp": "Vrai. Il ne peut donc recevoir que du sang du groupe O."}, {"type": "tf", "q": "Un donneur O+ peut donner son sang à un receveur A- sans aucun danger.", "ans": false, "exp": "Faux. Le facteur Rh+ est incompatible avec un receveur Rh-."}, {"type": "tf", "q": "Donner son sang est un acte citoyen utile, sans danger pour un donneur adulte en bonne santé.", "ans": true, "exp": "Vrai. Le prélèvement utilise du matériel stérile à usage unique et le volume est vite régénéré."}, {"type": "tf", "q": "L'agglutination correspond au regroupement en paquets des globules rouges par des anticorps spécifiques.", "ans": true, "exp": "Vrai. C'est la réaction antigène-anticorps à éviter lors d'une transfusion."}, {"type": "short", "q": "Quel groupe sanguin (avec Rhésus) est le donneur universel absolu ?", "keywords": ["o-", "o negatif", "o négatif"], "model": "Le groupe O- (O négatif)."}, {"type": "short", "q": "Quel groupe sanguin (avec Rhésus) est le receveur universel absolu ?", "keywords": ["ab+", "ab positif"], "model": "Le groupe AB+ (AB positif)."}, {"type": "short", "q": "Comment appelle-t-on le regroupement en amas des globules rouges lors d'une transfusion incompatible ?", "keywords": ["agglutination"], "model": "L'agglutination."}, {"type": "essay", "q": "Un blessé de groupe B- a besoin d'une transfusion urgente. Quels groupes sanguins peut-on lui donner et pourquoi ?", "model": "On peut lui donner uniquement du sang B- ou O-. En effet, son plasma contient des anticorps anti-A (qui interdisent A et AB) et il est Rhésus négatif (ce qui interdit les sangs Rh+ comme B+ ou O+)."}, {"type": "essay", "q": "Sur une lame de laboratoire, une goutte de sang d'un élève ne s'agglutine ni avec le sérum anti-A, ni avec le sérum anti-B, mais s'agglutine avec le sérum anti-Rhésus (anti-D). Quel est son groupe sanguin complet ? Justifiez.", "model": "Son groupe sanguin est O+. L'absence d'agglutination avec anti-A et anti-B montre qu'il n'a ni antigène A ni antigène B (groupe O), et l'agglutination avec anti-D montre la présence du facteur Rhésus (+)."}, {"type": "essay", "q": "Expliquez pourquoi il faut éviter qu'une femme Rh- enceinte d'un enfant Rh+ développe des anticorps anti-Rh lors de l'accouchement.", "model": "Si des hématies Rh+ du bébé passent dans le sang de la mère Rh- à l'accouchement, elle produit des anticorps anti-Rh. Lors d'une grossesse suivante avec un fœtus Rh+, ces anticorps traverseraient le placenta et détruiraient les globules rouges du bébé (d'où la prévention médicale par sérum anti-D)."}]}, {"id": 10, "theme": "Thème 3 : Immunité", "title": "Leçon 10 : Aide à l'immunité (prévention et traitement)", "duration": "04 heures", "objectives": ["Expliquer le principe et l'intérêt de la vaccination (prévention active)", "Expliquer le principe de la sérothérapie (traitement passif d'urgence)", "Distinguer vaccin et sérum, et connaître le rôle des antibiotiques et de l'asepsie/antisepsie"], "questions": [{"type": "single", "q": "Quel est le principe de la VACCINATION ?", "opts": ["Injecter des anticorps prêts à agir pour 15 jours", "Introduire un microbe tué, atténué ou une anatoxine (antigène inoffensif) pour stimuler la mémoire immunitaire", "Donner des antibiotiques tous les jours", "Transfuser du sang complet"], "ans": 1, "exp": "Le vaccin apprend au système immunitaire à fabriquer ses propres anticorps et cellules mémoire."}, {"type": "single", "q": "Quelle est la principale différence entre un VACCIN et un SÉRUM (sérothérapie) ?", "opts": ["Le vaccin est curatif et immédiat ; le sérum est préventif et lent", "Le vaccin est préventif (action lente mais durable) ; le sérum est curatif/urgence (apporte des anticorps tout prêts, action immédiate mais brève)", "Les deux contiennent des antibiotiques", "Le sérum crée une mémoire immunitaire à vie"], "ans": 1, "exp": "Vaccination = immunité active durable ; Sérothérapie = immunité passive immédiate mais temporaire."}, {"type": "single", "q": "À quoi servent les rappels de vaccination ?", "opts": ["À effacer les anticorps", "À réactiver la mémoire immunitaire et maintenir un taux élevé d'anticorps pendant des années", "À remplacer l'alimentation", "À tuer les globules rouges"], "ans": 1, "exp": "Les rappels renforcent durablement la protection immunitaire."}, {"type": "single", "q": "Une personne non vaccinée se blesse profondément avec un clou rouillé (risque de tétanos). Que doit faire le médecin en urgence ?", "opts": ["Uniquement un vaccin seul qui met 15 jours à agir", "Une sérothérapie (sérum antitétanique pour une protection immédiate) associée souvent à une vaccination (sérovaccination)", "Donner de l'eau sucrée", "Ne rien faire"], "ans": 1, "exp": "Le sérum protège immédiatement contre la toxine tétanique, le temps que le vaccin prenne le relais."}, {"type": "single", "q": "Quel traitement curatif utilise-t-on pour aider le corps à éliminer une infection BACTÉRIENNE déclarée ?", "opts": ["Un antibiotique (prescrit par un médecin)", "Un vaccin contre la grippe", "Un sérum physiologique salé seul", "Des vitamines uniquement"], "ans": 0, "exp": "Les antibiotiques détruisent les bactéries ou bloquent leur multiplication."}, {"type": "single", "q": "Qu'est-ce qu'un antibiogramme ?", "opts": ["Un vaccin contre le paludisme", "Un examen de laboratoire permettant de choisir l'antibiotique le plus efficace contre une bactérie donnée", "Une radio des poumons", "Un test de groupe sanguin"], "ans": 1, "exp": "L'antibiogramme évite l'inefficacité et limite la résistance bactérienne."}, {"type": "multi", "q": "Cochez les caractéristiques de la VACCINATION :", "opts": ["Action préventive (avant d'être malade)", "Immunité active (l'organisme fabrique ses propres anticorps)", "Protection lente à s'installer mais durable grâce à la mémoire immunitaire", "Apporte directement des anticorps d'un autre individu"], "ans": [0, 1, 2], "exp": "C'est le sérum qui apporte des anticorps tout prêts, pas le vaccin."}, {"type": "multi", "q": "Cochez les caractéristiques de la SÉROTHÉRAPIE :", "opts": ["Action immédiate (anticorps prêts à l'emploi)", "Immunité passive de courte durée (quelques semaines)", "Utilisée en urgence (ex. : tétanos, morsure de serpent)", "Crée une mémoire immunitaire définitive"], "ans": [0, 1, 2], "exp": "Les anticorps du sérum sont éliminés progressivement : il n'y a pas de mémoire."}, {"type": "multi", "q": "Cochez les maladies contre lesquelles les enfants sont protégés par le Programme Élargi de Vaccination (PEV) au Sénégal :", "opts": ["La tuberculose (BCG) et la poliomyélite", "La rougeole et la fièvre jaune", "La diphtérie, le tétanos et la coqueluche (DTC)", "L'hépatite B"], "ans": [0, 1, 2, 3], "exp": "Le PEV protège les enfants contre toutes ces maladies graves."}, {"type": "multi", "q": "Pourquoi faut-il respecter la durée et la dose prescrites d'un traitement antibiotique ?", "opts": ["Pour éliminer totalement les bactéries responsables", "Pour éviter l'apparition de bactéries résistantes aux antibiotiques", "Pour éviter une rechute", "Pour transformer les bactéries en virus"], "ans": [0, 1, 2], "exp": "Arrêter trop tôt un antibiotique sélectionne des bactéries résistantes."}, {"type": "tf", "q": "La sérothérapie confère une immunité immédiate mais de courte durée.", "ans": true, "exp": "Vrai. Les anticorps injectés protègent tout de suite puis sont dégradés en quelques semaines."}, {"type": "tf", "q": "On vaccine un malade pour le guérir d'une angine bactérienne déjà déclarée.", "ans": false, "exp": "Faux. Le vaccin est préventif ; l'angine bactérienne se traite par antibiotiques."}, {"type": "tf", "q": "La sérovaccination associe l'effet immédiat du sérum et la protection durable du vaccin.", "ans": true, "exp": "Vrai. C'est la méthode utilisée en urgence après une plaie à risque tétanique."}, {"type": "tf", "q": "Prendre des antibiotiques sans ordonnance contre un simple rhume viral est utile et recommandé.", "ans": false, "exp": "Faux. Les antibiotiques sont inefficaces contre les virus et favorisent l'antibiorésistance."}, {"type": "short", "q": "Comment appelle-t-on l'injection d'un sérum contenant des anticorps tout prêts ?", "keywords": ["sérothérapie", "serotherapie"], "model": "La sérothérapie."}, {"type": "short", "q": "Quelle pratique préventive consiste à injecter des antigènes atténués pour développer la mémoire immunitaire ?", "keywords": ["vaccination", "vaccin"], "model": "La vaccination."}, {"type": "short", "q": "Quel examen permet de tester la sensibilité d'une bactérie à différents antibiotiques ?", "keywords": ["antibiogramme"], "model": "Un antibiogramme."}, {"type": "essay", "q": "Comparez dans un court texte structuré la vaccination et la sérothérapie (nature du produit, délai d'action, durée de protection, usage).", "model": "Le vaccin contient un antigène atténué/tué : il est préventif, agit lentement (le temps que le corps fabrique ses anticorps) mais protège durablement grâce à la mémoire immunitaire. Le sérum contient des anticorps déjà prêts : il est curatif/d'urgence, agit immédiatement mais protège seulement quelques semaines (immunité passive)."}, {"type": "essay", "q": "Expliquez le principe d'une courbe de taux d'anticorps après une 1ère injection de vaccin suivie d'un rappel un mois plus tard.", "model": "Après la 1ère injection (réponse primaire), le taux d'anticorps monte lentement et reste modéré. Après le rappel (réponse secondaire grâce aux lymphocytes mémoire), la production d'anticorps est quasi immédiate, beaucoup plus élevée et durable."}, {"type": "essay", "q": "Pourquoi la vaccination collective (couverture vaccinale élevée) protège-t-elle aussi les personnes fragiles qui ne peuvent pas être vaccinées ?", "model": "Quand la grande majorité de la population est immunisée, le microbe ne circule presque plus et ne peut plus se propager facilement : c'est l'immunité de groupe."}]}, {"id": 11, "theme": "Thème 3 : Immunité", "title": "Leçon 11 : Dysfonctionnement du système immunitaire : cas de l'infection à VIH/SIDA", "duration": "04 heures", "objectives": ["Expliquer les caractéristiques et le mode d'action du VIH sur le système immunitaire", "Identifier les modes de transmission du VIH (et les situations sans risque)", "Identifier les moyens de prévention et l'importance du dépistage"], "questions": [{"type": "single", "q": "Que signifie le sigle SIDA ?", "opts": ["Syndrome d'ImmunoDéficience Acquise", "Système Immunitaire de Défense Active", "Sérum contre les Infections Digestives", "Santé Internationale de Dakar"], "ans": 0, "exp": "Le SIDA est le stade avancé d'immunodéficience causé par le Virus de l'Immunodéficience Humaine (VIH)."}, {"type": "single", "q": "Quelles cellules clés du système immunitaire sont ciblées et détruites progressivement par le VIH ?", "opts": ["Les globules rouges", "Les lymphocytes T4 (LT4)", "Les plaquettes", "Les cellules de la peau"], "ans": 1, "exp": "En détruisant les LT4 (chefs d'orchestre), le VIH effondre l'ensemble des défenses immunitaires."}, {"type": "single", "q": "Que signifie être « séropositif » au VIH ?", "opts": ["Être guéri du VIH", "Posséder des anticorps anti-VIH dans son sang, preuve qu'on est infecté par le virus", "Avoir le groupe sanguin O+", "Être immunisé à vie contre le VIH"], "ans": 1, "exp": "La séropositivité est détectée par un test sanguin recherchant les anticorps anti-VIH."}, {"type": "single", "q": "Que sont les « maladies opportunistes » (ex. : tuberculose, pneumonies, mycoses) au stade SIDA ?", "opts": ["Des maladies qui profitent de l'effondrement des défenses immunitaires pour se développer gravement", "Des maladies transmises par les moustiques uniquement", "Des maladies bénignes qui protègent du VIH", "Des allergies aux fleurs"], "ans": 0, "exp": "Chez un sujet sain elles sont maîtrisées, mais sans LT4 elles deviennent mortelles."}, {"type": "single", "q": "Quelle est la seule façon de savoir avec certitude si une personne est infectée par le VIH ?", "opts": ["La regarder attentivement", "Faire un test de dépistage sanguin (confidentiel et gratuit)", "Prendre sa température", "Vérifier son groupe sanguin"], "ans": 1, "exp": "Une personne séropositive peut paraître en parfaite santé pendant des années (phase asymptomatique)."}, {"type": "single", "q": "Quel traitement médical permet aux personnes vivant avec le VIH de bloquer la multiplication du virus et de vivre normalement ?", "opts": ["Les antirétroviraux (ARV)", "L'aspirine", "Les vermifuges", "Le sérum antitétanique"], "ans": 0, "exp": "Les ARV bloquent le virus et permettent de restaurer les LT4 (mais ne guérissent pas définitivement)."}, {"type": "multi", "q": "Cochez les TROIS seuls modes de transmission prouvés du VIH :", "opts": ["Voie sexuelle (rapports sexuels non protégés)", "Voie sanguine (sang contaminé, seringues/lames souillées non stériles)", "Transmission mère-enfant (grossesse, accouchement, allaitement sans suivi médical)", "Piqûre de moustique ou poignée de main"], "ans": [0, 1, 2], "exp": "Le VIH ne se transmet ni par les moustiques, ni par les salutations, ni en partageant un repas."}, {"type": "multi", "q": "Cochez les situations qui ne présentent AUCUN risque de transmission du VIH :", "opts": ["Serrer la main, embrasser sur la joue ou s'asseoir à côté d'une personne séropositive", "Partager le même plat (ex. : thiéboudienne) ou les toilettes", "Être piqué par un moustique", "Partager une lame de rasoir souillée de sang frais"], "ans": [0, 1, 2], "exp": "Le partage d'objets tranchants souillés de sang présente un risque ; la vie quotidienne en société n'en présente aucun."}, {"type": "multi", "q": "Cochez les moyens de PRÉVENTION contre le VIH :", "opts": ["Abstinence ou fidélité mutuelle entre partenaires séronégatifs", "Utilisation systématique et correcte du préservatif", "Utilisation de matériel stérile à usage unique (seringues, lames)", "Suivi médical et ARV pour les mères séropositives afin de protéger le bébé"], "ans": [0, 1, 2, 3], "exp": "Prévention sexuelle, sécurité sanguine et PTME (prévention mère-enfant) bloquent la transmission."}, {"type": "multi", "q": "Cochez les trois grandes phases de l'évolution d'une infection à VIH non traitée :", "opts": ["Primo-infection (multiplication du virus, apparition des anticorps)", "Phase asymptomatique (longue période sans symptômes apparents mais contagieuse)", "Phase SIDA (effondrement des LT4 et maladies opportunistes)", "Guérison spontanée en 3 jours"], "ans": [0, 1, 2], "exp": "Sans ARV, le virus détruit lentement les LT4 jusqu'au stade SIDA."}, {"type": "tf", "q": "On peut attraper le VIH en mangeant dans le même bol qu'une personne séropositive.", "ans": false, "exp": "Faux. Le VIH ne se transmet ni par la salive, ni par les aliments."}, {"type": "tf", "q": "Une personne séropositive sans symptômes peut tout de même transmettre le virus.", "ans": true, "exp": "Vrai. Le virus est présent dans le sang et les sécrétions sexuelles dès la contamination."}, {"type": "tf", "q": "Il n'existe pas encore de vaccin efficace contre le VIH.", "ans": true, "exp": "Vrai. D'où l'importance capitale de la prévention et du dépistage."}, {"type": "tf", "q": "Une personne vivant avec le VIH doit être rejetée et isolée de la classe.", "ans": false, "exp": "Faux. La solidarité, le respect et la non-discrimination sont essentiels ; la vie scolaire ne présente aucun risque."}, {"type": "short", "q": "Quelles cellules immunitaires le VIH détruit-il en priorité ?", "keywords": ["lt4", "t4", "lymphocytes t4"], "model": "Les lymphocytes T4 (LT4)."}, {"type": "short", "q": "Comment appelle-t-on les médicaments qui bloquent la multiplication du VIH ?", "keywords": ["arv", "antirétroviraux", "antiretroviraux"], "model": "Les antirétroviraux (ARV)."}, {"type": "short", "q": "Quel examen permet de savoir si l'on est porteur du VIH ?", "keywords": ["dépistage", "depistage", "test"], "model": "Le test de dépistage."}, {"type": "essay", "q": "Expliquez comment le VIH finit par rendre l'organisme vulnérable aux maladies opportunistes.", "model": "Le VIH infecte et détruit progressivement les lymphocytes T4 qui sont les coordinateurs de la réponse immunitaire. Quand le nombre de LT4 s'effondre, les lymphocytes B et T8 ne sont plus activés : l'organisme devient immunodéficient et ne peut plus se défendre contre des microbes habituels (maladies opportunistes)."}, {"type": "essay", "q": "Citez les trois voies de transmission du VIH et associez à chacune un moyen précis de prévention.", "model": "1) Voie sexuelle : abstinence, fidélité ou port du préservatif. 2) Voie sanguine : matériel de soins et rasoirs stériles à usage unique, contrôle du sang transfusé. 3) Voie mère-enfant : dépistage prénatal et traitement ARV de la mère."}, {"type": "essay", "q": "Pourquoi la solidarité envers les personnes vivant avec le VIH est-elle à la fois juste sur le plan humain et utile sur le plan médical ?", "model": "Sur le plan humain, le VIH ne se transmet pas par les contacts quotidiens (salutations, classe, repas). Lutter contre la stigmatisation encourage le dépistage volontaire et la prise régulière des ARV, ce qui réduit aussi la transmission."}]}, {"id": 12, "theme": "Thème 4 : Géologie", "title": "Leçon 12 : La tectonique des plaques", "duration": "08 heures", "objectives": ["Présenter les arguments de la dérive des continents (Wegener) et des plaques lithosphériques", "Identifier les types de limites de plaques (divergence, convergence, coulissage)", "Expliquer le moteur des plaques (convection) et ses conséquences (volcans, séismes, montagnes)"], "questions": [{"type": "single", "q": "Quel scientifique a proposé en 1912 la théorie de la « dérive des continents » (ancien supercontinent la Pangée) ?", "opts": ["Louis Pasteur", "Alfred Wegener", "Gregor Mendel", "Charles Darwin"], "ans": 1, "exp": "Wegener a montré que les continents étaient jadis réunis en un bloc unique, la Pangée."}, {"type": "single", "q": "Comment appelle-t-on les grands morceaux rigides qui découpent la surface de la Terre et se déplacent sur l'asthénosphère ?", "opts": ["Les strates", "Les plaques lithosphériques (tectoniques)", "Les courbes de niveau", "Les cratères"], "ans": 1, "exp": "La lithosphère est découpée en une douzaine de plaques rigides mobiles."}, {"type": "single", "q": "Que se passe-t-il au niveau d'une DORSALE OCÉANIQUE (zone de divergence entre deux plaques) ?", "opts": ["Deux plaques s'écartent et du magma monte former une nouvelle croûte océanique", "Deux continents entrent en collision", "Une plaque disparaît dans le manteau", "Les plaques restent immobiles"], "ans": 0, "exp": "Les dorsales sont des zones d'expansion océanique (accrétion)."}, {"type": "single", "q": "Comment appelle-t-on la zone de convergence où une plaque océanique plus dense plonge sous une autre plaque dans le manteau ?", "opts": ["Une dorsale", "Une zone de subduction", "Une faille transformante", "Un bassin sédimentaire"], "ans": 1, "exp": "La subduction crée de profondes fosses océaniques, des séismes profonds et un volcanisme explosif."}, {"type": "single", "q": "Que produit la COLLISION entre deux plaques continentales (ex. : Inde et Asie pour l'Himalaya) ?", "opts": ["Un océan neuf", "La formation d'une grande chaîne de montagnes", "La disparition de l'atmosphère", "Un marais salant"], "ans": 1, "exp": "Les deux croûtes continentales de même densité se plissent et s'élèvent en chaînes de montagnes."}, {"type": "single", "q": "Quel est le moteur principal du déplacement des plaques lithosphériques ?", "opts": ["Le vent à la surface", "Les courants de convection thermique dans le manteau terrestre (chaleur interne)", "Les vagues océaniques", "La rotation des arbres"], "ans": 1, "exp": "La chaleur interne du globe crée des mouvements lents de convection dans le manteau qui entraînent les plaques."}, {"type": "multi", "q": "Cochez les arguments utilisés par Wegener pour soutenir la dérive des continents :", "opts": ["Emboîtement géométrique des côtes (ex. : Afrique de l'Ouest et Amérique du Sud)", "Présence de fossiles identiques de part et d'autre de l'Atlantique (ex. : Mésosaure)", "Continuité des structures géologiques et chaînes de montagnes anciennes", "Images satellites prises en 1912"], "ans": [0, 1, 2], "exp": "Wegener s'appuyait sur arguments morphologiques, paléontologiques, géologiques et climatiques."}, {"type": "multi", "q": "Cochez les trois grands types de frontières entre plaques tectoniques :", "opts": ["Zones de divergence (dorsales océaniques)", "Zones de convergence (subduction et collision)", "Failles transformantes (coulissage)", "Zones d'érosion éolienne"], "ans": [0, 1, 2], "exp": "Les plaques s'écartent, se rapprochent ou coulissent les unes contre les autres."}, {"type": "multi", "q": "Quelles manifestations géologiques se concentrent particulièrement aux frontières des plaques ?", "opts": ["Les séismes (tremblements de terre)", "Le volcanisme actif", "La formation des chaînes de montagnes et des fosses océaniques", "Les marais salants"], "ans": [0, 1, 2], "exp": "Séismes, volcans et reliefs majeurs soulignent les limites des plaques."}, {"type": "multi", "q": "Quelles preuves modernes confirment la mobilité actuelle des plaques ?", "opts": ["Mesures GPS montrant des déplacements de quelques centimètres par an", "Âge croissant des basaltes du fond océanique en s'éloignant de la dorsale", "Répartition des séismes et volcans le long des limites de plaques", "Présence de nuages"], "ans": [0, 1, 2], "exp": "GPS et datation des fonds océaniques mesurent directement l'expansion et la convergence."}, {"type": "tf", "q": "Les plaques lithosphériques se déplacent très vite, de plusieurs kilomètres par jour.", "ans": false, "exp": "Faux. Elles se déplacent très lentement, de l'ordre de quelques centimètres par an."}, {"type": "tf", "q": "Le Sénégal est situé sur la plaque africaine.", "ans": true, "exp": "Vrai. La plaque africaine s'écarte de la plaque sud-américaine au niveau de la dorsale médio-atlantique."}, {"type": "tf", "q": "Au niveau d'une fosse océanique, une plaque océanique s'enfonce dans le manteau : c'est la subduction.", "ans": true, "exp": "Vrai. C'est là que la lithosphère océanique ancienne est recyclée."}, {"type": "tf", "q": "L'océan Atlantique rétrécit chaque année entre l'Afrique et l'Amérique du Sud.", "ans": false, "exp": "Faux. Grâce à la dorsale médio-atlantique (divergence), l'océan Atlantique s'élargit de quelques cm par an."}, {"type": "short", "q": "Quel nom Wegener donnait-il au supercontinent unique d'autrefois ?", "keywords": ["pangée", "pangee"], "model": "La Pangée."}, {"type": "short", "q": "Comment appelle-t-on l'enfoncement d'une plaque océanique sous une autre plaque ?", "keywords": ["subduction"], "model": "La subduction."}, {"type": "short", "q": "Quel phénomène thermique dans le manteau sert de moteur au mouvement des plaques ?", "keywords": ["convection"], "model": "Les courants de convection."}, {"type": "essay", "q": "Expliquez pourquoi l'océan Atlantique entre Dakar et le Brésil s'élargit lentement chaque année.", "model": "Au milieu de l'Atlantique se trouve une dorsale océanique (zone de divergence). Du magma remonte continuellement et forme de la nouvelle croûte océanique basaltique, repoussant la plaque africaine et la plaque sud-américaine de quelques centimètres par an."}, {"type": "essay", "q": "Expliquez pourquoi on trouve sur les côtes du Sénégal et du Brésil les mêmes roches anciennes et les mêmes fossiles d'animaux terrestres incapables de traverser l'océan.", "model": "Il y a environ 200 millions d'années, l'Afrique et l'Amérique du Sud étaient soudées au sein de la Pangée. Ces animaux vivaient sur cette terre continue avant que l'ouverture de l'Atlantique ne sépare les deux continents."}, {"type": "essay", "q": "Distinguez les deux types de convergence de plaques (subduction et collision) et leurs reliefs associés.", "model": "En subduction, une plaque océanique dense plonge sous une plaque continentale ou océanique, créant une fosse océanique et des volcans explosifs. En collision, deux plaques continentales s'affrontent et se plissent pour former une haute chaîne de montagnes."}]}, {"id": 13, "theme": "Thème 4 : Géologie", "title": "Leçon 13 : Formation des roches métamorphiques et cycle des roches", "duration": "08 heures", "objectives": ["Définir le métamorphisme et identifier les caractères des roches métamorphiques (foliation, schistosité)", "Expliquer les facteurs du métamorphisme (pression, température) et ses types (contact, régional)", "Représenter et expliquer le cycle des roches"], "questions": [{"type": "single", "q": "Qu'est-ce qu'une roche métamorphique (ex. : schiste, gneiss, marbre) ?", "opts": ["Une roche formée par évaporation de mer", "Une roche préexistante (sédimentaire ou magmatique) transformée à l'ÉTAT SOLIDE sous l'effet de la température et/ou de la pression", "Une roche issue d'une coulée de lave liquide", "Du sable meuble"], "ans": 1, "exp": "Le métamorphisme transforme minéraux et texture sans fusion totale de la roche."}, {"type": "single", "q": "Quels sont les deux principaux facteurs du métamorphisme ?", "opts": ["Le vent et la pluie", "L'augmentation de la température et/ou de la pression", "La lumière et la chlorophylle", "Le bruit et l'humidité"], "ans": 1, "exp": "Chaleur et pression en profondeur recristallisent les minéraux à l'état solide."}, {"type": "single", "q": "Comment appelle-t-on le débit en feuillets réguliers (aspect feuilleté) caractéristique de nombreuses roches métamorphiques comme le schiste ?", "opts": ["La porosité", "La schistosité / foliation", "La texture vitreuse", "La sédimentation"], "ans": 1, "exp": "Sous l'effet de la pression orientée, les minéraux s'alignent en feuillets parallèles."}, {"type": "single", "q": "Quelle roche métamorphique très dure utilisée en sculpture et construction provient du métamorphisme d'un calcaire ?", "opts": ["Le basalte", "Le marbre", "Le grès", "Le sel"], "ans": 1, "exp": "Calcaire (sédimentaire) + chaleur/pression → Marbre (métamorphique)."}, {"type": "single", "q": "Comment appelle-t-on le métamorphisme localisé autour d'une intrusion de magma chaud qui « cuit » les roches voisines ?", "opts": ["Le métamorphisme général (régional)", "Le métamorphisme de contact", "La diagenèse", "L'érosion"], "ans": 1, "exp": "Le métamorphisme de contact est dû surtout à la forte chaleur du magma sur les roches encaissantes."}, {"type": "single", "q": "Que devient une roche métamorphique si la température et la pression continuent d'augmenter jusqu'à la fusion complète ?", "opts": ["Un sol fertile", "Un magma (qui pourra donner une nouvelle roche magmatique)", "Du sable de plage", "Un fossile"], "ans": 1, "exp": "La fusion totale boucle le cycle des roches en redonnant du magma."}, {"type": "multi", "q": "Cochez les roches MÉTAMORPHIQUES :", "opts": ["Le schiste / micaschiste", "Le gneiss", "Le marbre", "Le granite"], "ans": [0, 1, 2], "exp": "Schiste, gneiss et marbre sont métamorphiques ; le granite est magmatique plutonique."}, {"type": "multi", "q": "Cochez les caractères généraux observables sur un gneiss ou un micaschiste :", "opts": ["Orientation des minéraux en lits ou feuillets (foliation/schistosité)", "Présence de cristaux néoformés (grenats, micas...)", "Absence quasi totale de fossiles intacts", "Texture vitreuse noire"], "ans": [0, 1, 2], "exp": "Foliation, nouveaux minéraux et déformation/disparition des fossiles caractérisent ces roches."}, {"type": "multi", "q": "Cochez les deux grands types de métamorphisme :", "opts": ["Le métamorphisme général ou régional (lié aux chaînes de montagnes et subduction : haute pression + haute température)", "Le métamorphisme de contact (lié à la chaleur d'un magma intrusif)", "Le métamorphisme aérien", "Le métamorphisme marin froid"], "ans": [0, 1], "exp": "Métamorphisme régional (grandes étendues) et métamorphisme de contact (auréole autour d'un pluton)."}, {"type": "multi", "q": "Quelles sont les trois grandes familles de roches reliées dans le « cycle des roches » ?", "opts": ["Roches magmatiques", "Roches sédimentaires", "Roches métamorphiques", "Roches synthétiques plastiques"], "ans": [0, 1, 2], "exp": "Toute roche peut se transformer en une autre au cours des temps géologiques."}, {"type": "tf", "q": "Pendant le métamorphisme, la roche fond entièrement pour devenir liquide.", "ans": false, "exp": "Faux. Le métamorphisme se produit à l'état solide (si la roche fond, on passe au magmatisme)."}, {"type": "tf", "q": "Le gneiss présente une alternance de lits clairs (quartz, feldspath) et de lits sombres (micas) appelée foliation.", "ans": true, "exp": "Vrai. C'est un caractère typique d'un métamorphisme intense."}, {"type": "tf", "q": "Le métamorphisme régional se produit notamment lors de la formation des chaînes de montagnes (collision).", "ans": true, "exp": "Vrai. Les roches enfouies subissent de fortes pressions et températures."}, {"type": "tf", "q": "Le cycle des roches signifie qu'une roche sédimentaire ne peut jamais devenir métamorphique.", "ans": false, "exp": "Faux. Enfouie en profondeur, une roche sédimentaire (argile, calcaire) devient métamorphique (schiste, marbre)."}, {"type": "short", "q": "Comment appelle-t-on la transformation à l'état solide d'une roche sous l'effet de la température et de la pression ?", "keywords": ["métamorphisme", "metamorphisme"], "model": "Le métamorphisme."}, {"type": "short", "q": "Quelle roche métamorphique provient de la transformation d'un calcaire ?", "keywords": ["marbre"], "model": "Le marbre."}, {"type": "short", "q": "Comment nomme-t-on l'alignement en feuillets ou lits des minéraux dans un gneiss ou un schiste ?", "keywords": ["foliation", "schistosité", "schistosite"], "model": "La foliation (ou la schistosité)."}, {"type": "essay", "q": "Expliquez la différence entre le métamorphisme de contact et le métamorphisme régional (facteur dominant et contexte géologique).", "model": "Le métamorphisme de contact se produit localement autour d'un magma chaud qui remonte : la température est le facteur dominant. Le métamorphisme régional touche de vastes zones lors de la collision ou subduction : pression et température augmentent ensemble avec l'enfouissement."}, {"type": "essay", "q": "Décrivez le cycle des roches en montrant comment on peut passer d'un granite à un grès, puis à une roche métamorphique, et revenir au magma.", "model": "1) Le granite en surface subit l'érosion et donne du sable qui, par diagenèse, forme du grès (roche sédimentaire). 2) Enfoui en profondeur, le grès subit pression et chaleur et devient une roche métamorphique (quartzite). 3) Si la température dépasse le point de fusion, la roche fond en magma, qui formera une nouvelle roche magmatique."}, {"type": "essay", "q": "Pourquoi compare-t-on parfois la transformation d'une argile en schiste ou en brique à l'action du métamorphisme ?", "model": "Comme dans un four de potier où l'argile sèche durcit et change de propriétés à l'état solide sous l'effet de la chaleur sans fondre, le métamorphisme recristallise les minéraux de l'argile en schiste puis en gneiss sous l'effet de la chaleur et de la pression."}]}, {"id": 14, "theme": "Thème 4 : Géologie", "title": "Leçon 14 : La chronologie en géologie", "duration": "04 heures", "objectives": ["Appliquer les principes de chronologie relative (superposition, recoupement, identité paléontologique)", "Distinguer datation relative et datation absolue (radioactivité)", "Connaître le découpage des temps géologiques (ères)"], "questions": [{"type": "single", "q": "Que permet la « datation relative » en géologie ?", "opts": ["Donner l'âge exact en millions d'années", "Classer des roches ou des événements géologiques du plus ancien au plus récent (les uns par rapport aux autres)", "Mesurer la température d'un volcan", "Prévoir la météo"], "ans": 1, "exp": "La chronologie relative établit un ordre chronologique (avant / après) sans chiffre absolu."}, {"type": "single", "q": "Selon le principe de SUPERPOSITION, dans une série de couches sédimentaires non bouleversées :", "opts": ["La couche du haut est toujours la plus ancienne", "Toute couche située au-dessus d'une autre est plus récente que celle qu'elle recouvre", "Toutes les couches ont le même âge", "Les couches se forment du haut vers le bas"], "ans": 1, "exp": "Les sédiments se déposent les uns sur les autres : la base est plus ancienne, le sommet est plus récent."}, {"type": "single", "q": "Selon le principe de RECOUPEMENT, si une faille ou un filon de basalte traverse plusieurs couches sédimentaires :", "opts": ["La faille ou le filon est plus RÉCENT que toutes les couches qu'il traverse", "La faille est plus ancienne que les couches traversées", "Les couches sont apparues après la faille", "On ne peut rien dire"], "ans": 0, "exp": "Pour qu'une structure en recoupe une autre, il faut que la structure recoupée existe déjà : le recoupant est plus récent."}, {"type": "single", "q": "Qu'est-ce qu'un « bon fossile stratigraphique » utilisé par le principe d'identité paléontologique ?", "opts": ["Un fossile ayant vécu très longtemps sur une toute petite île", "Une espèce ayant vécu pendant une durée brève à l'échelle géologique, mais avec une large répartition géographique", "Un caillou sans trace de vie", "Une espèce encore vivante depuis 500 millions d'années"], "ans": 1, "exp": "Une durée d'existence courte et une large répartition (ex. : ammonites, trilobites) datent précisément les strates."}, {"type": "single", "q": "Quelle méthode permet la « datation absolue » (donner un âge chiffré en millions d'années) d'une roche magmatique ou métamorphique ?", "opts": ["Le principe de superposition", "La radiochronologie (mesure de la désintégration d'éléments radioactifs comme l'uranium ou le carbone 14)", "La couleur de la roche", "Le poids du caillou"], "ans": 1, "exp": "Les isotopes radioactifs servent d'horloges géologiques pour mesurer l'âge absolu."}, {"type": "single", "q": "Dans quel ordre chronologique (du plus ancien au plus récent) se succèdent les grandes ères géologiques après le Précambrien ?", "opts": ["Cénozoïque → Mésozoïque → Paléozoïque", "Paléozoïque (Ère primaire) → Mésozoïque (Ère secondaire) → Cénozoïque (Ères tertiaire et quaternaire)", "Mésozoïque → Paléozoïque → Cénozoïque", "Quaternaire → Primaire → Secondaire"], "ans": 1, "exp": "Du plus ancien au plus récent : Précambrien → Paléozoïque (I) → Mésozoïque (II) → Cénozoïque (III/IV)."}, {"type": "multi", "q": "Cochez les principes fondamentaux de la chronologie RELATIVE :", "opts": ["Principe de superposition", "Principe de continuité", "Principe de recoupement", "Principe d'identité paléontologique (fossiles stratigraphiques)"], "ans": [0, 1, 2, 3], "exp": "Ces quatre principes permettent de reconstituer l'histoire géologique d'une région."}, {"type": "multi", "q": "Cochez les critères d'un bon fossile stratigraphique :", "opts": ["Évolution rapide (courte durée de vie de l'espèce)", "Large répartition géographique", "Grande abondance et conservation facile", "Durée de vie de 400 millions d'années sans changement"], "ans": [0, 1, 2], "exp": "Les espèces panchroniques (qui durent trop longtemps) ne permettent pas de dater finement."}, {"type": "multi", "q": "Cochez les événements marquants du découpage des temps géologiques :", "opts": ["Les limites entre ères correspondent souvent à de grandes crises biologiques (extinctions massives)", "Disparition des trilobites à la fin du Paléozoïque", "Disparition des dinosaures (non aviens) et ammonites à la fin du Mésozoïque", "Apparition du genre Homo au Cénozoïque (Quaternaire)"], "ans": [0, 1, 2, 3], "exp": "Les grandes crises biologiques servent de repères pour découper les ères géologiques."}, {"type": "multi", "q": "Quelles affirmations distinguent datation relative et datation absolue ?", "opts": ["La datation relative classe par ordre d'ancienneté sans chiffre d'âge", "La datation absolue donne un âge numérique en années (ou millions d'années)", "Les deux méthodes sont complémentaires", "La datation absolue utilise uniquement les fossiles"], "ans": [0, 1, 2], "exp": "La datation absolue s'appuie sur la radioactivité des minéraux ; les fossiles servent à la datation relative."}, {"type": "tf", "q": "Dans une coupe géologique, si une faille décale les couches A, B et C mais est recouverte par une couche horizontale D intacte, la faille est plus récente que D.", "ans": false, "exp": "Faux. La faille a recoupé A, B, C avant le dépôt de D qui la recouvre : la faille est donc plus ancienne que D."}, {"type": "tf", "q": "Selon le principe d'identité paléontologique, deux couches éloignées contenant les mêmes fossiles stratigraphiques ont le même âge.", "ans": true, "exp": "Vrai. C'est ainsi qu'on corrèle les couches d'un continent à l'autre."}, {"type": "tf", "q": "Les dinosaures et les ammonites caractérisent l'ère Mésozoïque (Ère secondaire).", "ans": true, "exp": "Vrai. Ils disparaissent à la crise Crétacé-Tertiaire (66 Ma)."}, {"type": "tf", "q": "Le principe de superposition s'applique sans précaution même si les couches ont été totalement retournées par un plissement.", "ans": false, "exp": "Faux. Il s'applique aux séries non renversées (non bouleversées)."}, {"type": "short", "q": "Quel principe dit que la couche supérieure est plus récente que la couche inférieure ?", "keywords": ["superposition"], "model": "Le principe de superposition."}, {"type": "short", "q": "Quel principe permet de dater une faille ou une intrusion par rapport aux couches qu'elle traverse ?", "keywords": ["recoupement"], "model": "Le principe de recoupement."}, {"type": "short", "q": "Comment appelle-t-on les fossiles qui permettent de dater précisément une strate ?", "keywords": ["stratigraphique", "stratigraphiques"], "model": "Les fossiles stratigraphiques."}, {"type": "essay", "q": "On observe de bas en haut trois couches sédimentaires horizontales : calcaire C1, grès C2, argile C3. Une cheminée volcanique V traverse C1 et C2, puis s'étale en coulée sur C2 avant d'être recouverte par C3. Classez C1, C2, C3 et V du plus ancien au plus récent en justifiant.", "model": "Ordre du plus ancien au plus récent : C1 → C2 → V → C3. Justification : Par superposition, C1 est sous C2 (donc C1 est plus ancien que C2). Par recoupement, V traverse C1 et C2 donc V est plus récent que C2. Par superposition, C3 recouvre V et C2, donc C3 est la plus récente."}, {"type": "essay", "q": "Expliquez la différence entre « datation relative » et « datation absolue » en précisant les outils utilisés par chacune.", "model": "La datation relative ordonne les événements du plus ancien au plus récent sans donner d'âge chiffré ; elle utilise les principes géométriques (superposition, recoupement, continuité) et les fossiles stratigraphiques. La datation absolue attribue un âge chiffré (en Ma) grâce à la radiochronologie (désintégration d'isotopes radioactifs)."}, {"type": "essay", "q": "Pourquoi le trilobite ou l'ammonite sont-ils d'excellents fossiles stratigraphiques alors que certains coquillages existant depuis 300 millions d'années ne le sont pas ?", "model": "Un bon fossile stratigraphique doit avoir existé pendant une période géologique courte et sur une vaste surface géographique, permettant de dater finement la couche. Un coquillage qui traverse 300 Ma sans évoluer est présent dans trop d'époques différentes pour donner un âge précis."}]}];
+const STORAGE_KEY = 'svt3e_diaw_v1';
+const DEFAULT_CLASS = '3ème A';
+const DEFAULT_PHONE = '00221776849061';
+
+const state = {
+  view: 'home',
+  lessonId: 1,
+  answers: {},
+  submitted: {},
+  essayGrades: {},
+  student: { name: '', cls: DEFAULT_CLASS, date: new Date().toISOString().slice(0, 10), phone: DEFAULT_PHONE }
+};
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.answers) state.answers = parsed.answers;
+      if (parsed.submitted) state.submitted = parsed.submitted;
+      if (parsed.essayGrades) state.essayGrades = parsed.essayGrades;
+      if (parsed.student) {
+        state.student = Object.assign(state.student, parsed.student);
+        if (!state.student.phone) state.student.phone = DEFAULT_PHONE;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      submitted: state.submitted,
+      essayGrades: state.essayGrades,
+      student: state.student
+    }));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+function normalizeText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+function isQuestionCorrect(q, userVal) {
+  if (q.type === 'single') return userVal === q.ans;
+  if (q.type === 'tf') return userVal === q.ans;
+  if (q.type === 'multi') {
+    if (!Array.isArray(userVal) || userVal.length === 0) return false;
+    const a = [...userVal].sort((x, y) => x - y);
+    const b = [...q.ans].sort((x, y) => x - y);
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+  if (q.type === 'short') {
+    const norm = normalizeText(userVal);
+    if (!norm) return false;
+    return q.keywords.some(k => norm.includes(normalizeText(k)));
+  }
+  return null;
+}
+
+function computeLessonScore(lessonId) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  const ans = state.answers[lessonId] || {};
+  const eg = state.essayGrades[lessonId] || {};
+  let objScore = 0;
+  let essayScore = 0;
+  lesson.questions.forEach((q, idx) => {
+    if (q.type === 'essay') {
+      essayScore += (typeof eg[idx] === 'number' ? eg[idx] : 0);
+    } else {
+      if (isQuestionCorrect(q, ans[idx])) objScore += 1;
+    }
+  });
+  return { objScore, essayScore, total: objScore + essayScore };
+}
+
+function getAppreciation(score) {
+  if (score >= 16) return 'Très bien — Maîtrise solide du programme';
+  if (score >= 13) return 'Bien — Bon travail, quelques points à affiner';
+  if (score >= 10) return 'Assez bien — Résultat satisfaisant, poursuivez vos révisions';
+  return 'À consolider — Relisez le cours et le corrigé détaillé';
+}
+
+function esc(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderSidebar() {
+  const container = document.getElementById('sidebarList');
+  const themes = [...new Set(LESSONS.map(l => l.theme))];
+  let html = '';
+  themes.forEach(theme => {
+    html += `<div class="theme-group"><div class="theme-label">${esc(theme)}</div>`;
+    LESSONS.filter(l => l.theme === theme).forEach(l => {
+      const active = state.view !== 'home' && state.lessonId === l.id ? 'active' : '';
+      const done = state.submitted[l.id];
+      const sc = computeLessonScore(l.id).total;
+      const badge = done
+        ? `<span class="badge badge-done">${sc}/20</span>`
+        : `<span class="badge badge-todo">20 Q</span>`;
+      html += `<button type="button" class="lesson-nav-btn ${active}" data-lesson="${l.id}">
+        <span>L${l.id}. ${esc(l.title.replace(/^Leçon \d+\s*:\s*/, ''))}</span>
+        ${badge}
+      </button>`;
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('.lesson-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lessonId = Number(btn.dataset.lesson);
+      state.view = 'quiz';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+function renderHome() {
+  const completedCount = LESSONS.filter(l => state.submitted[l.id]).length;
+  const totalQ = LESSONS.length * 20;
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Vue d'ensemble — Programme officiel SVT 3ème</span>
+      <h2>14 Questionnaires séparés (${totalQ} questions au total)</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.92rem;">
+        Chaque leçon dispose de son propre questionnaire de <strong>20 questions mixtes</strong> (QCM à choix unique, choix multiples, Vrai/Faux, réponses courtes et réponses rédigées), avec correction automatique et envoi du compte rendu sur WhatsApp.
+        Progression actuelle : <strong>${completedCount} / 14 leçons validées</strong>.
+      </p>
+    </div>
+    <div class="home-grid">
+  `;
+  LESSONS.forEach(l => {
+    const done = state.submitted[l.id];
+    const sc = computeLessonScore(l.id).total;
+    html += `
+      <div class="lesson-card">
+        <div>
+          <div style="font-size:0.74rem;font-weight:700;color:var(--primary);text-transform:uppercase;">${esc(l.theme)}</div>
+          <h3>${esc(l.title)}</h3>
+          <p>Durée officielle : ${esc(l.duration)} • 20 questions</p>
+          <p style="margin-top:6px;">${done ? `<strong>Score : ${sc} / 20</strong>` : 'Statut : À faire'}</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary" data-open-quiz="${l.id}" style="flex:1;justify-content:center;">Ouvrir</button>
+          <button type="button" class="btn btn-outline" data-open-key="${l.id}">Corrigé</button>
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.querySelectorAll('[data-open-quiz]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openQuiz); state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+  document.querySelectorAll('[data-open-key]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openKey); state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+}
+
+function typeLabel(t) {
+  if (t === 'single') return 'QCM • Choix unique';
+  if (t === 'multi') return 'QCM • Choix multiples';
+  if (t === 'tf') return 'Vrai ou Faux';
+  if (t === 'short') return 'Réponse courte';
+  return 'Réponse rédigée';
+}
+
+function formatUserAnswer(q, val) {
+  if (val === undefined || val === null || val === '' || (Array.isArray(val) && val.length === 0)) return 'Aucune réponse';
+  if (q.type === 'single') return q.opts[val] || 'Aucune réponse';
+  if (q.type === 'multi') return val.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return val === true ? 'Vrai' : 'Faux';
+  return String(val);
+}
+
+function formatCorrectAnswer(q) {
+  if (q.type === 'single') return q.opts[q.ans];
+  if (q.type === 'multi') return q.ans.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return q.ans ? 'Vrai' : 'Faux';
+  return q.model;
+}
+
+function buildReportText(lesson) {
+  const sc = computeLessonScore(lesson.id);
+  const ans = state.answers[lesson.id] || {};
+  const lines = [
+    '=== COMPTE RENDU SVT 3ÈME (CEM KEUR MADARO) ===',
+    `Élève : ${state.student.name || 'Non renseigné'}`,
+    `Classe : ${state.student.cls}`,
+    `Matière : SVT 3ème (Prof. M. Diaw)`,
+    `Leçon : ${lesson.title}`,
+    `Date : ${state.student.date}`,
+    `Note : ${sc.total} / 20 (Objectif : ${sc.objScore}/17, Rédaction : ${sc.essayScore}/3)`,
+    `Appréciation : ${getAppreciation(sc.total)}`,
+    '',
+    '--- DÉTAIL DES RÉPONSES ---'
+  ];
+  lesson.questions.forEach((q, idx) => {
+    const u = formatUserAnswer(q, ans[idx]);
+    const c = formatCorrectAnswer(q);
+    if (q.type === 'essay') {
+      const g = (state.essayGrades[lesson.id] || {})[idx] || 0;
+      lines.push(`Q${idx+1} [Rédigée - ${g}/1 pt] : ${u}`);
+    } else {
+      const ok = isQuestionCorrect(q, ans[idx]);
+      lines.push(`Q${idx+1} [${ok ? 'JUSTE 1pt' : 'FAUX 0pt'}] : Réponse = ${u}${ok ? '' : ' | Attendu = ' + c}`);
+    }
+  });
+  return lines.join('\n');
+}
+
+function renderQuiz() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  const ans = state.answers[lesson.id] || {};
+  const isSub = !!state.submitted[lesson.id];
+  const answeredCount = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const pct = Math.round((answeredCount / 20) * 100);
+
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">${esc(lesson.theme)} • Durée : ${esc(lesson.duration)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <ul class="obj-list">${lesson.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+    </div>
+    <div class="progress-meta">
+      <span>Progression : <strong>${answeredCount} / 20</strong> questions renseignées</span>
+      <span>Barème : <strong>20 points</strong> (1 pt / question)</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+
+  if (isSub) {
+    const sc = computeLessonScore(lesson.id);
+    const report = buildReportText(lesson);
+    const phoneDigits = (state.student.phone || '').replace(/\D/g, '').replace(/^00/, '');
+    const waUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(report)}`;
+    html += `
+      <div class="score-panel">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--primary-dark);text-transform:uppercase;">Résultat du questionnaire</div>
+        <div class="score-big">${sc.total} / 20</div>
+        <div style="margin:4px 0 8px;font-weight:600;">${esc(getAppreciation(sc.total))}</div>
+        <div style="font-size:0.86rem;color:var(--muted);">Questions auto-corrigées (Q1–Q17) : <strong>${sc.objScore} / 17</strong> • Questions rédigées (Q18–Q20, auto-évaluées ci-dessous) : <strong>${sc.essayScore} / 3</strong></div>
+        <div class="report-box" id="reportPreview">${esc(report)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a class="btn btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener">Envoyer mes résultats sur WhatsApp</a>
+          <button type="button" class="btn btn-secondary" id="btnCopyReport">Copier le compte rendu</button>
+          <button type="button" class="btn btn-outline" id="btnResetLesson">Refaire ce questionnaire</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">Note : Le bouton WhatsApp prépare votre message ; vous devez ensuite appuyer sur « Envoyer » dans WhatsApp.</p>
+      </div>
+    `;
+  }
+
+  lesson.questions.forEach((q, idx) => {
+    const val = ans[idx];
+    let cardCls = 'q-card';
+    let ok = null;
+    if (isSub && q.type !== 'essay') {
+      ok = isQuestionCorrect(q, val);
+      cardCls += ok ? ' correct' : ' wrong';
+    }
+    html += `<div class="${cardCls}" data-qidx="${idx}">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} / 20 (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>`;
+
+    if (q.type === 'single') {
+      q.opts.forEach((opt, oi) => {
+        const checked = val === oi ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'multi') {
+      const arr = Array.isArray(val) ? val : [];
+      q.opts.forEach((opt, oi) => {
+        const checked = arr.includes(oi) ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="checkbox" data-multi="${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'tf') {
+      [true, false].forEach(b => {
+        const checked = val === b ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${b}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${b ? 'Vrai' : 'Faux'}</span>
+        </label>`;
+      });
+    } else if (q.type === 'short') {
+      html += `<input type="text" class="short-input" data-short="${idx}" value="${esc(val || '')}" placeholder="Saisissez votre réponse courte ici..." ${isSub ? 'disabled' : ''}>`;
+    } else {
+      html += `<textarea class="essay-input" data-essay="${idx}" placeholder="Rédigez votre réponse complète et justifiée ici..." ${isSub ? 'disabled' : ''}>${esc(val || '')}</textarea>`;
+    }
+
+    if (isSub) {
+      if (q.type === 'essay') {
+        const eg = (state.essayGrades[lesson.id] || {})[idx] ?? 0;
+        html += `<div class="feedback-box">
+          <strong>Réponse attendue :</strong> ${esc(q.model)}
+          <div class="self-grade-row">
+            <span>Auto-évaluation (ou note du professeur) :</span>
+            ${[0, 0.5, 1].map(pt => `<button type="button" class="mini-btn ${eg === pt ? 'selected' : ''}" data-egrade="${idx}" data-pt="${pt}">${pt} pt</button>`).join('')}
+          </div>
+        </div>`;
+      } else {
+        html += `<div class="feedback-box ${ok ? '' : 'bad'}">
+          <strong>${ok ? 'Bonne réponse (+1 pt)' : 'Réponse incorrecte (0 pt)'}</strong> — Attendu : <em>${esc(formatCorrectAnswer(q))}</em><br>
+          <span>${esc(q.exp)}</span>
+        </div>`;
+      }
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-secondary" id="btnFooterPrev" ${lesson.id <= 1 ? 'disabled' : ''}>← Leçon précédente</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      ${!isSub ? `<button type="button" class="btn btn-primary" id="btnSubmitQuiz">Valider et corriger (${answeredCount}/20)</button>` : `<button type="button" class="btn btn-outline" id="btnGoKey">Voir le Corrigé complet</button>`}
+    </div>
+    <button type="button" class="btn btn-secondary" id="btnFooterNext" ${lesson.id >= LESSONS.length ? 'disabled' : ''}>Leçon suivante →</button>
+  </div>`;
+
+  document.getElementById('mainContent').innerHTML = html;
+
+  if (!isSub) {
+    lesson.questions.forEach((q, idx) => {
+      if (q.type === 'single' || q.type === 'tf') {
+        document.querySelectorAll(`input[name="q_${lesson.id}_${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            state.answers[lesson.id][idx] = q.type === 'tf' ? (inp.value === 'true') : Number(inp.value);
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'multi') {
+        document.querySelectorAll(`input[data-multi="${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            const checked = [...document.querySelectorAll(`input[data-multi="${idx}"]:checked`)].map(c => Number(c.value));
+            state.answers[lesson.id][idx] = checked;
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'short') {
+        const el = document.querySelector(`input[data-short="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      } else {
+        const el = document.querySelector(`textarea[data-essay="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      }
+    });
+  } else {
+    document.querySelectorAll('[data-egrade]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.egrade);
+        const pt = Number(btn.dataset.pt);
+        if (!state.essayGrades[lesson.id]) state.essayGrades[lesson.id] = {};
+        state.essayGrades[lesson.id][qIdx] = pt;
+        saveState();
+        renderAll();
+      });
+    });
+    const copyBtn = document.getElementById('btnCopyReport');
+    if (copyBtn) copyBtn.addEventListener('click', () => {
+      const txt = buildReportText(lesson);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Compte rendu copié !')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    });
+    const resetBtn = document.getElementById('btnResetLesson');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      delete state.submitted[lesson.id];
+      delete state.answers[lesson.id];
+      delete state.essayGrades[lesson.id];
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const subBtn = document.getElementById('btnSubmitQuiz');
+  if (subBtn) subBtn.addEventListener('click', () => {
+    state.submitted[lesson.id] = true;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  const goKey = document.getElementById('btnGoKey');
+  if (goKey) goKey.addEventListener('click', () => { state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.getElementById('btnFooterPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+  document.getElementById('btnFooterNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+}
+
+function updateProgressOnly(lesson) {
+  const ans = state.answers[lesson.id] || {};
+  const count = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const fill = document.querySelector('.progress-fill');
+  if (fill) fill.style.width = `${Math.round((count / 20) * 100)}%`;
+  const meta = document.querySelector('.progress-meta span strong');
+  if (meta) meta.textContent = `${count} / 20`;
+  const sub = document.getElementById('btnSubmitQuiz');
+  if (sub) sub.textContent = `Valider et corriger (${count}/20)`;
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('Compte rendu copié !'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function renderKey() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Corrigé détaillé &amp; Barème • ${esc(lesson.theme)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">Barème total : <strong>20 points</strong> (1 point par question) • Conforme au GP et au GU SVT 3ème.</p>
+    </div>
+  `;
+  lesson.questions.forEach((q, idx) => {
+    html += `<div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>
+      <div class="feedback-box">
+        <strong>Réponse attendue :</strong> ${esc(formatCorrectAnswer(q))}<br>
+        ${q.exp ? `<span>${esc(q.exp)}</span>` : ''}
+      </div>
+    </div>`;
+  });
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-primary" id="btnBackToQuiz">← Retour au questionnaire</button>
+  </div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.getElementById('btnBackToQuiz').addEventListener('click', () => { state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+}
+
+function renderAll() {
+  renderSidebar();
+  if (state.view === 'home') renderHome();
+  else if (state.view === 'key') renderKey();
+  else renderQuiz();
+  document.getElementById('btnPrev').disabled = (state.view === 'home' || state.lessonId <= 1);
+  document.getElementById('btnNext').disabled = (state.view === 'home' || state.lessonId >= LESSONS.length);
+  document.getElementById('btnKey').disabled = (state.view === 'home');
+}
+
+loadSaved();
+
+document.getElementById('stuName').value = state.student.name;
+document.getElementById('stuClass').value = state.student.cls;
+document.getElementById('stuDate').value = state.student.date;
+document.getElementById('profPhone').value = state.student.phone;
+
+['stuName', 'stuClass', 'stuDate', 'profPhone'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => {
+    if (id === 'stuName') state.student.name = e.target.value;
+    if (id === 'stuClass') state.student.cls = e.target.value;
+    if (id === 'stuDate') state.student.date = e.target.value;
+    if (id === 'profPhone') state.student.phone = e.target.value;
+    saveState();
+  });
+});
+
+document.getElementById('btnHome').addEventListener('click', () => { state.view = 'home'; renderAll(); });
+document.getElementById('btnPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); } });
+document.getElementById('btnNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); } });
+document.getElementById('btnKey').addEventListener('click', () => {
+  state.view = state.view === 'key' ? 'quiz' : 'key';
+  renderAll();
+});
+
+renderAll();
+</script>
+</body>
+</html>

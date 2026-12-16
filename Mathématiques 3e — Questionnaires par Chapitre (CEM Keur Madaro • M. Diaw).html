@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathématiques 3e — Questionnaires par Chapitre (CEM Keur Madaro • M. Diaw)</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #b45309;
+    --accent-light: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe3ef;
+    --danger: #b91c1c;
+    --danger-light: #fee2e2;
+    --success: #15803d;
+    --success-light: #dcfce7;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header.inst-header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .inst-top {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  .inst-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 4px 0 2px;
+  }
+  .inst-sub {
+    font-size: 0.9rem;
+    opacity: 0.95;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, transform 0.1s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-light:hover { background: rgba(255,255,255,0.26); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-whatsapp { background: #16a34a; color: #fff; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .layout {
+    max-width: 1240px;
+    margin: 20px auto;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { order: 2; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+  .sidebar h2 {
+    font-size: 1rem;
+    margin: 0 0 12px;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .theme-group { margin-bottom: 14px; }
+  .theme-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 10px 0 6px;
+    letter-spacing: 0.03em;
+  }
+  .lesson-nav-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson-nav-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+  .lesson-nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-done { background: var(--success-light); color: var(--success); }
+  .lesson-nav-btn.active .badge-done { background: #fff; color: var(--primary-dark); }
+  .badge-todo { background: #e2e8f0; color: #475569; }
+  .lesson-nav-btn.active .badge-todo { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .student-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field-group input, .field-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .lesson-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lesson-card h3 { margin: 4px 0; font-size: 0.98rem; color: var(--primary-dark); }
+  .lesson-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+  .lesson-header {
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .lesson-header .theme-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .lesson-header h2 { margin: 4px 0 6px; font-size: 1.25rem; }
+  .obj-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .progress-wrap {
+    margin: 12px 0 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .q-card.correct { border-color: #86efac; background: #f0fdf4; }
+  .q-card.wrong { border-color: #fca5a5; background: #fef2f2; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-num { font-weight: 700; color: var(--primary-dark); font-size: 0.92rem; }
+  .q-type {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .q-text { font-weight: 600; margin-bottom: 10px; font-size: 0.96rem; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    background: var(--surface-alt);
+    font-size: 0.92rem;
+  }
+  .opt-label:hover { border-color: var(--primary); background: var(--primary-light); }
+  .opt-label input { margin-top: 3px; accent-color: var(--primary); }
+  .short-input, .essay-input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .essay-input { min-height: 78px; resize: vertical; }
+
+  .feedback-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+  }
+  .feedback-box.bad { border-left-color: var(--danger); }
+
+  .score-panel {
+    background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .score-big {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+  .report-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.84rem;
+    white-space: pre-wrap;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 10px 0;
+  }
+  .self-grade-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.84rem;
+  }
+  .mini-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+  .mini-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .actions-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<header class="inst-header">
+  <div class="header-inner">
+    <div>
+      <div class="inst-top">République du Sénégal • IA Thiès • IEF Thiès Département • CEM Keur Madaro</div>
+      <div class="inst-title">Mathématiques 3e — Questionnaires séparés par chapitre</div>
+      <div class="inst-sub">Professeur : Monsieur Diaw • Programme officiel (GP &amp; GU) • 13 chapitres × 20 questions</div>
+    </div>
+    <div class="nav-bar">
+      <button type="button" class="btn btn-light" id="btnHome">Accueil</button>
+      <button type="button" class="btn btn-light" id="btnPrev">Précédent</button>
+      <button type="button" class="btn btn-light" id="btnNext">Suivant</button>
+      <button type="button" class="btn btn-light" id="btnKey">Corrigé</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar card">
+    <h2>Programme Maths 3e (13 Chapitres)</h2>
+    <div id="sidebarList"></div>
+  </aside>
+
+  <main>
+    <section class="card" style="margin-bottom:16px;">
+      <div class="student-bar">
+        <div class="field-group">
+          <label for="stuName">Nom et Prénom de l'élève</label>
+          <input type="text" id="stuName" placeholder="Ex. : Moussa Ndiaye">
+        </div>
+        <div class="field-group">
+          <label for="stuClass">Classe</label>
+          <select id="stuClass">
+            <option value="3e A">3e A</option>
+<option value="3e B">3e B</option>
+<option value="3e C">3e C</option>
+<option value="3e D">3e D</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="stuDate">Date</label>
+          <input type="date" id="stuDate">
+        </div>
+        <div class="field-group">
+          <label for="profPhone">WhatsApp du Professeur</label>
+          <input type="tel" id="profPhone" placeholder="00221776849061">
+        </div>
+      </div>
+    </section>
+
+    <section id="mainContent" class="card"></section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const LESSONS = [{"id": 1, "theme": "Activités numériques", "title": "Chapitre 1 : Racine carrée", "duration": "6h", "objectives": ["Définir la racine carrée √a d'un nombre positif a et connaître l'ensemble ℝ.", "Appliquer les propriétés : √(a × b) = √a × √b, √(a/b) = √a / √b, √(a²) = |a|.", "Simplifier des expressions contenant des radicaux et rendre rationnel un dénominateur."], "questions": [{"type": "single", "q": "Pour a ≥ 0, comment définit-on √a ?", "opts": ["Le nombre négatif dont le carré est a", "Le nombre positif dont le carré est a", "La moitié de a", "Le carré de a"], "ans": 1, "exp": "Par définition, √a ≥ 0 et (√a)² = a."}, {"type": "single", "q": "Que vaut √81 ?", "opts": ["8", "9", "−9", "40,5"], "ans": 1, "exp": "9² = 81 et 9 ≥ 0, donc √81 = 9."}, {"type": "single", "q": "Écris √50 sous la forme a√b (avec b le plus petit possible) :", "opts": ["2√5", "5√2", "25√2", "10√5"], "ans": 1, "exp": "√50 = √(25 × 2) = √25 × √2 = 5√2."}, {"type": "single", "q": "Que vaut √((−7)²) ?", "opts": ["−7", "7", "49", "−49"], "ans": 1, "exp": "√(a²) = |a|, donc √((−7)²) = |−7| = 7."}, {"type": "single", "q": "Simplifie 3√2 + 5√2 − 2√2 :", "opts": ["6√2", "6√6", "10√2", "6"], "ans": 0, "exp": "(3 + 5 − 2)√2 = 6√2."}, {"type": "single", "q": "Comment rend-on rationnel le dénominateur de 6 / √3 ?", "opts": ["6√3", "2√3", "3√3", "2"], "ans": 1, "exp": "(6 × √3) / (√3 × √3) = 6√3 / 3 = 2√3."}, {"type": "multi", "q": "Quelles égalités sont vraies pour tous a ≥ 0 et b > 0 ?", "opts": ["√(a × b) = √a × √b", "√(a / b) = √a / √b", "√(a + b) = √a + √b", "(√a)² = a"], "ans": [0, 1, 3], "exp": "En général, √(a + b) ≠ √a + √b (ex. √(9 + 16) = 5 ≠ 3 + 4)."}, {"type": "multi", "q": "Quelles expressions sont égales à 6√3 ?", "opts": ["√108", "2√27", "3√12", "√18"], "ans": [0, 1, 2], "exp": "√108 = √(36×3) = 6√3 ; 2√27 = 2×3√3 = 6√3 ; 3√12 = 3×2√3 = 6√3."}, {"type": "multi", "q": "Quelles sont les solutions de l'équation x² = 12 ?", "opts": ["2√3", "−2√3", "√12", "6"], "ans": [0, 1, 2], "exp": "√12 = 2√3 et −√12 = −2√3 sont les deux solutions."}, {"type": "multi", "q": "Quelle est l'expression conjuguée de (√5 − 2) ?", "opts": ["√5 + 2", "2 + √5", "√5 − 2", "−√5 − 2"], "ans": [0, 1], "exp": "(√5 − 2)(√5 + 2) = 5 − 4 = 1."}, {"type": "tf", "q": "√(−9) existe dans l'ensemble ℝ.", "ans": false, "exp": "Faux : la racine carrée d'un nombre strictement négatif n'existe pas dans ℝ."}, {"type": "tf", "q": "√(a²) = a pour tout réel a.", "ans": false, "exp": "Faux : √(a²) = |a| ; si a = −3, √((−3)²) = 3 ≠ −3."}, {"type": "tf", "q": "(√7 − √3)(√7 + √3) = 4.", "ans": true, "exp": "Vrai : (√7)² − (√3)² = 7 − 3 = 4."}, {"type": "tf", "q": "Tout nombre réel positif possède une racine carrée.", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Simplifie : √75.", "keywords": ["5√3", "5racine(3)", "5 sqrt(3)"], "model": "5√3", "exp": "√75 = √(25 × 3) = 5√3."}, {"type": "short", "q": "Calcule : (2√5)².", "keywords": ["20"], "model": "20", "exp": "2² × (√5)² = 4 × 5 = 20."}, {"type": "short", "q": "Écris sans radical au dénominateur : 10 / √5.", "keywords": ["2√5"], "model": "2√5", "exp": "10√5 / 5 = 2√5."}, {"type": "essay", "q": "Écris sous la forme a√b (avec b entier minimal) : A = 3√12 − 2√27 + √75.", "model": "3√12 = 3×2√3 = 6√3 ; 2√27 = 2×3√3 = 6√3 ; √75 = 5√3. Donc A = 6√3 − 6√3 + 5√3 = 5√3."}, {"type": "essay", "q": "Rends rationnel le dénominateur de B = 4 / (√6 − √2).", "model": "On multiplie numérateur et dénominateur par l'expression conjuguée (√6 + √2) : B = 4(√6 + √2) / ((√6)² − (√2)²) = 4(√6 + √2) / (6 − 2) = 4(√6 + √2) / 4 = √6 + √2."}, {"type": "essay", "q": "Compare 3√5 et 4√3 en justifiant par leurs carrés.", "model": "(3√5)² = 9 × 5 = 45 et (4√3)² = 16 × 3 = 48. Comme 45 < 48 et que les deux nombres sont positifs, on a 3√5 < 4√3."}]}, {"id": 2, "theme": "Activités numériques", "title": "Chapitre 2 : Équations et inéquations à une inconnue", "duration": "6h", "objectives": ["Résoudre dans ℝ des équations du 1er degré, des équations produits (A·B = 0) et des équations du type |ax + b| = c.", "Résoudre dans ℝ des inéquations du 1er degré et des systèmes d'inéquations.", "Écrire l'ensemble des solutions sous forme d'intervalle."], "questions": [{"type": "single", "q": "Comment s'écrit l'ensemble des réels x tels que −2 ≤ x < 5 sous forme d'intervalle ?", "opts": ["[−2 ; 5]", "[−2 ; 5[", "]−2 ; 5]", "]−2 ; 5["], "ans": 1, "exp": "−2 est inclus (crochet fermé) et 5 est exclu (crochet ouvert) : [−2 ; 5[."}, {"type": "single", "q": "Résous dans ℝ : x² = 7 :", "opts": ["x = 7", "x = √7 ou x = −√7", "x = 49", "Aucune solution"], "ans": 1, "exp": "Un carré égal à 7 > 0 admet deux solutions opposées : √7 et −√7."}, {"type": "single", "q": "Résous dans ℝ : |x − 3| = 5 :", "opts": ["x = 8 uniquement", "x = 8 ou x = −2", "x = −8 ou x = 2", "x = 2 uniquement"], "ans": 1, "exp": "x − 3 = 5 donne x = 8 ; x − 3 = −5 donne x = −2."}, {"type": "single", "q": "Résous dans ℝ : 4 − 2x ≥ 10 :", "opts": ["x ≥ −3", "x ≤ −3", "x ≥ 3", "x ≤ 3"], "ans": 1, "exp": "−2x ≥ 6 ⇒ x ≤ −3, soit S = ]−∞ ; −3]."}, {"type": "single", "q": "Quelle est l'intersection des intervalles [−1 ; 4] et [2 ; 7] ?", "opts": ["[−1 ; 7]", "[2 ; 4]", "]2 ; 4[", "∅"], "ans": 1, "exp": "Les nombres communs aux deux intervalles sont compris entre 2 et 4 : [2 ; 4]."}, {"type": "single", "q": "L'équation |2x + 1| = −3 admet :", "opts": ["Une solution", "Deux solutions", "Aucune solution (S = ∅)", "Une infinité de solutions"], "ans": 2, "exp": "Une valeur absolue ne peut jamais être négative : S = ∅."}, {"type": "multi", "q": "Quelles équations ont pour ensemble de solutions S = {−3 ; 3} ?", "opts": ["x² = 9", "|x| = 3", "(x − 3)(x + 3) = 0", "x + 3 = 0"], "ans": [0, 1, 2], "exp": "x + 3 = 0 n'a qu'une solution (−3)."}, {"type": "multi", "q": "Soit l'inéquation (2x − 4) / 3 > 2 :", "opts": ["2x − 4 > 6", "2x > 10", "x > 5", "S = ]5 ; +∞["], "ans": [0, 1, 2, 3], "exp": "Toutes les étapes mènent à S = ]5 ; +∞[."}, {"type": "multi", "q": "Concernant les intervalles dans ℝ :", "opts": ["x ≤ 4 correspond à ]−∞ ; 4]", "x > −1 correspond à ]−1 ; +∞[", "Les crochets de +∞ et −∞ sont toujours ouverts", "5 ∈ [2 ; 5["], "ans": [0, 1, 2], "exp": "5 ∉ [2 ; 5[ car le crochet en 5 est ouvert."}, {"type": "multi", "q": "Quelles valeurs vérifient |x + 2| ≤ 3 ?", "opts": ["−5", "0", "1", "2"], "ans": [0, 1, 2], "exp": "−3 ≤ x + 2 ≤ 3 ⇔ −5 ≤ x ≤ 1 ; donc 2 est exclu."}, {"type": "tf", "q": "L'équation (x − 2)² = 0 admet une seule solution : x = 2.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Si a > 0, l'équation x² = −a n'a aucune solution dans ℝ.", "ans": true, "exp": "Vrai : un carré est toujours ≥ 0 dans ℝ."}, {"type": "tf", "q": "[1 ; 3] ∪ [2 ; 5] = [2 ; 3].", "ans": false, "exp": "Faux : c'est l'intersection qui vaut [2 ; 3] ; l'union vaut [1 ; 5]."}, {"type": "tf", "q": "|2x − 4| = 0 équivaut à x = 2.", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Écris sous forme d'intervalle l'ensemble des solutions de −3 < x ≤ 7.", "keywords": ["]-3 ; 7]", "]−3 ; 7]", "]-3;7]"], "model": "]−3 ; 7]", "exp": "Ouvert en −3, fermé en 7."}, {"type": "short", "q": "Résous dans ℝ : |x − 1| = 4.", "keywords": ["5 et -3", "-3 et 5", "{-3 ; 5}", "−3 et 5"], "model": "{−3 ; 5}", "exp": "x − 1 = 4 ⇒ x = 5 ; x − 1 = −4 ⇒ x = −3."}, {"type": "short", "q": "Résous dans ℝ : (3x − 6)(x + 5) = 0.", "keywords": ["2 et -5", "-5 et 2", "{-5 ; 2}", "−5 et 2"], "model": "{−5 ; 2}", "exp": "3x − 6 = 0 ⇒ x = 2 ; x + 5 = 0 ⇒ x = −5."}, {"type": "essay", "q": "Résous dans ℝ l'équation : (2x − 1)² − 9 = 0.", "model": "On factorise : (2x − 1 − 3)(2x − 1 + 3) = 0 ⇒ (2x − 4)(2x + 2) = 0. Donc 2x − 4 = 0 (x = 2) ou 2x + 2 = 0 (x = −1). S = {−1 ; 2}."}, {"type": "essay", "q": "Résous dans ℝ le système d'inéquations et donne la solution sous forme d'intervalle : { 3x + 1 ≥ −5 ; 2x − 3 < 5 }.", "model": "1re : 3x ≥ −6 ⇒ x ≥ −2, soit [−2 ; +∞[. 2e : 2x < 8 ⇒ x < 4, soit ]−∞ ; 4[. Intersection : S = [−2 ; 4[."}, {"type": "essay", "q": "Résous l'inéquation : |x − 2| ≤ 3, puis donne la liste des entiers relatifs solutions.", "model": "−3 ≤ x − 2 ≤ 3 ⇒ −1 ≤ x ≤ 5. S = [−1 ; 5]. Les entiers relatifs solutions sont : −1, 0, 1, 2, 3, 4 et 5."}]}, {"id": 3, "theme": "Activités numériques", "title": "Chapitre 3 : Équations et systèmes d'équations à deux inconnues", "duration": "8h", "objectives": ["Trouver des couples solutions d'une équation du type ax + by + c = 0.", "Résoudre un système de deux équations du 1er degré à deux inconnues (substitution, comparaison, addition/combinaison).", "Interpréter graphiquement un système et résoudre des problèmes concrets."], "questions": [{"type": "single", "q": "Le couple (2 ; −1) est-il solution de l'équation 3x + 2y − 4 = 0 ?", "opts": ["Non", "Oui, car 3(2) + 2(−1) − 4 = 0", "Oui, car 2 − 1 = 1", "Impossible"], "ans": 1, "exp": "6 − 2 − 4 = 0 : le couple (2 ; −1) vérifie l'équation."}, {"type": "single", "q": "Combien de couples solutions possède une seule équation ax + by + c = 0 (avec a ≠ 0 ou b ≠ 0) ?", "opts": ["Aucun", "Un seul", "Deux", "Une infinité (représentés par une droite)"], "ans": 3, "exp": "Une équation de droite possède une infinité de couples solutions."}, {"type": "single", "q": "Résous le système { x + y = 10 ; x − y = 4 } :", "opts": ["(7 ; 3)", "(3 ; 7)", "(6 ; 4)", "(8 ; 2)"], "ans": 0, "exp": "En additionnant : 2x = 14 ⇒ x = 7, puis y = 10 − 7 = 3."}, {"type": "single", "q": "Graphiquement, la solution unique d'un système de deux équations correspond :", "opts": ["À l'origine O", "Au point d'intersection des deux droites associées", "À deux droites parallèles", "À l'axe des abscisses"], "ans": 1, "exp": "Le couple (x ; y) commun aux deux équations est le point d'intersection des deux droites."}, {"type": "single", "q": "Si les deux droites associées à un système sont strictement parallèles, alors le système :", "opts": ["Admet une solution unique", "N'admet aucune solution (S = ∅)", "Admet une infinité de solutions", "A pour solution (0 ; 0)"], "ans": 1, "exp": "Deux droites strictement parallèles n'ont aucun point commun."}, {"type": "single", "q": "Dans la méthode de substitution, pour { y = 2x + 1 ; 3x + y = 11 }, on obtient :", "opts": ["3x + 2x + 1 = 11 ⇒ x = 2, y = 5", "x = 5, y = 2", "x = 1, y = 3", "x = 3, y = 7"], "ans": 0, "exp": "5x = 10 ⇒ x = 2 et y = 2(2) + 1 = 5."}, {"type": "multi", "q": "Quelles méthodes permettent de résoudre algébriquement un système de deux équations à deux inconnues ?", "opts": ["Méthode de substitution", "Méthode de combinaison (addition)", "Méthode de comparaison", "Méthode de Pythagore"], "ans": [0, 1, 2], "exp": "Substitution, comparaison et addition/combinaison sont les trois méthodes algébriques au programme."}, {"type": "multi", "q": "Pour l'équation 2x − y − 6 = 0, quels couples sont solutions ?", "opts": ["(3 ; 0)", "(0 ; −6)", "(4 ; 2)", "(1 ; 4)"], "ans": [0, 1, 2], "exp": "Pour (1 ; 4) : 2(1) − 4 − 6 = −8 ≠ 0."}, {"type": "multi", "q": "Soit le système { 2x + y = 7 ; x + y = 4 } :", "opts": ["En soustrayant les deux équations, on trouve x = 3", "En remplaçant x = 3, on trouve y = 1", "Le couple solution est (3 ; 1)", "Le couple solution est (1 ; 3)"], "ans": [0, 1, 2], "exp": "L'ordre du couple est toujours (x ; y) = (3 ; 1)."}, {"type": "multi", "q": "Si deux équations d'un système donnent des droites confondues (ex. x + y = 2 et 2x + 2y = 4), alors :", "opts": ["Les coefficients sont proportionnels", "Le système a une infinité de solutions", "Le système n'a aucune solution", "Tout point de la droite est solution"], "ans": [0, 1, 3], "exp": "Les deux équations traduisent la même droite."}, {"type": "tf", "q": "Le couple (1 ; 2) et le couple (2 ; 1) représentent la même solution d'un système.", "ans": false, "exp": "Faux : l'ordre compte, c'est (x ; y)."}, {"type": "tf", "q": "Dans le plan muni d'un repère, l'ensemble des solutions de ax + by + c = 0 est une droite.", "ans": true, "exp": "Vrai (si a et b ne sont pas tous deux nuls)."}, {"type": "tf", "q": "La méthode d'addition consiste à éliminer une inconnue en multipliant les équations par des nombres convenables avant d'additionner.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Un système de deux équations du 1er degré à deux inconnues a toujours exactement une solution.", "ans": false, "exp": "Faux : il peut avoir 0 solution (droites parallèles) ou une infinité (droites confondues)."}, {"type": "short", "q": "Résous : { x + y = 15 ; x − y = 1 }.", "keywords": ["(8 ; 7)", "(8, 7)", "x=8, y=7"], "model": "(8 ; 7)", "exp": "2x = 16 ⇒ x = 8 et y = 7."}, {"type": "short", "q": "Dans 2x + 3y − 12 = 0, quelle est la valeur de y si x = 3 ?", "keywords": ["2", "y = 2"], "model": "2", "exp": "6 + 3y − 12 = 0 ⇒ 3y = 6 ⇒ y = 2."}, {"type": "short", "q": "Dans 3x − y = 5, exprime y en fonction de x.", "keywords": ["y = 3x - 5", "y = 3x − 5", "3x - 5"], "model": "y = 3x − 5", "exp": "3x − 5 = y."}, {"type": "essay", "q": "Résous par la méthode de combinaison (addition) : { 2x + 3y = 13 ; 5x − 3y = 1 }.", "model": "En additionnant membre à membre : (2x + 5x) + (3y − 3y) = 13 + 1 ⇒ 7x = 14 ⇒ x = 2. En remplaçant dans la 1re : 2(2) + 3y = 13 ⇒ 3y = 9 ⇒ y = 3. S = {(2 ; 3)}."}, {"type": "essay", "q": "Résous par substitution : { x − 2y = 1 ; 3x + y = 17 }.", "model": "De la 1re : x = 2y + 1. On remplace dans la 2e : 3(2y + 1) + y = 17 ⇒ 6y + 3 + y = 17 ⇒ 7y = 14 ⇒ y = 2. Puis x = 2(2) + 1 = 5. S = {(5 ; 2)}."}, {"type": "essay", "q": "Dans une boutique à Thiès, 2 cahiers et 3 stylos coûtent 1 150 F. 4 cahiers et 1 stylo coûtent 1 300 F. Trouve le prix d'un cahier et celui d'un stylo.", "model": "Soit x le prix d'un cahier et y celui d'un stylo : { 2x + 3y = 1 150 ; 4x + y = 1 300 }. De la 2e, y = 1 300 − 4x. On remplace : 2x + 3(1 300 − 4x) = 1 150 ⇒ 2x + 3 900 − 12x = 1 150 ⇒ −10x = −2 750 ⇒ x = 275 F. Et y = 1 300 − 4(275) = 200 F. Un cahier coûte 275 F et un stylo 200 F."}]}, {"id": 4, "theme": "Activités numériques", "title": "Chapitre 4 : Inéquations et systèmes d'inéquations à deux inconnues", "duration": "4h", "objectives": ["Vérifier si un couple (x ; y) est solution d'une inéquation ax + by + c < 0 (ou ≤, >, ≥).", "Représenter graphiquement l'ensemble des solutions d'une inéquation (demi-plan).", "Résoudre graphiquement un système d'inéquations à deux inconnues."], "questions": [{"type": "single", "q": "Graphiquement, l'ensemble des solutions de ax + by + c > 0 est :", "opts": ["Une droite", "Un demi-plan ouvert (frontière exclue)", "Un segment", "Un point"], "ans": 1, "exp": "La droite ax + by + c = 0 partage le plan en deux demi-plans ; avec >, la frontière est exclue."}, {"type": "single", "q": "Le couple (2 ; 1) est-il solution de x + 2y − 5 < 0 ?", "opts": ["Non", "Oui, car 2 + 2(1) − 5 = −1 < 0", "Oui, car 2 > 1", "Impossible"], "ans": 1, "exp": "2 + 2 − 5 = −1 < 0 : le couple vérifie l'inéquation."}, {"type": "single", "q": "Pour savoir quel demi-plan hachurer (ou garder) pour x − y + 2 ≥ 0, on teste souvent :", "opts": ["Un point hors de la droite, par exemple O(0 ; 0)", "Un point de la droite", "Deux points de la droite", "La pente uniquement"], "ans": 0, "exp": "En testant O(0 ; 0) : 0 − 0 + 2 = 2 ≥ 0, donc le demi-plan contenant O est solution."}, {"type": "single", "q": "Dans un système de deux inéquations à deux inconnues, l'ensemble des solutions graphiques est :", "opts": ["L'union des deux demi-plans", "L'intersection des deux demi-plans solutions", "La droite frontière", "Toujours vide"], "ans": 1, "exp": "Un couple doit vérifier simultanément toutes les inéquations du système."}, {"type": "single", "q": "Quel couple est solution du système { x ≥ 0 ; y ≥ 0 ; x + y ≤ 4 } ?", "opts": ["(−1 ; 2)", "(3 ; 2)", "(2 ; 1)", "(5 ; 0)"], "ans": 2, "exp": "Pour (2 ; 1) : 2 ≥ 0, 1 ≥ 0 et 2 + 1 = 3 ≤ 4."}, {"type": "single", "q": "La droite frontière de y ≤ 2x − 1 est :", "opts": ["Exclue des solutions (pointillés)", "Incluse dans les solutions (trait plein)", "Parallèle à l'axe des abscisses", "Verticale"], "ans": 1, "exp": "L'inégalité est large (≤), donc les points de la droite frontière sont solutions."}, {"type": "multi", "q": "Soit l'inéquation 2x + y − 4 ≤ 0. Quels couples sont solutions ?", "opts": ["(0 ; 0)", "(2 ; 0)", "(1 ; 1)", "(3 ; 0)"], "ans": [0, 1, 2], "exp": "Pour (3 ; 0) : 2(3) + 0 − 4 = 2 > 0 (faux)."}, {"type": "multi", "q": "Pour résoudre graphiquement un système d'inéquations :", "opts": ["On trace la droite frontière de chaque inéquation", "On choisit un point test (ex. O) hors de la droite pour identifier le bon demi-plan", "On hachure souvent la partie qui ne convient pas pour laisser en clair la zone solution", "On ne trace aucune droite"], "ans": [0, 1, 2], "exp": "Hachurer la zone non solution permet de lire clairement l'intersection non hachurée."}, {"type": "multi", "q": "Soit la zone définie par x ≥ 1 et y ≤ 3. Quels points y appartiennent ?", "opts": ["A(1 ; 3)", "B(4 ; 0)", "C(0 ; 2)", "D(2 ; 5)"], "ans": [0, 1], "exp": "C a x = 0 < 1 ; D a y = 5 > 3."}, {"type": "multi", "q": "Quels points appartiennent au demi-plan ouvert y > x ?", "opts": ["(1 ; 3)", "(0 ; 2)", "(3 ; 3)", "(4 ; 1)"], "ans": [0, 1], "exp": "(3 ; 3) est sur la droite frontière (exclue) ; pour (4 ; 1), 1 > 4 est faux."}, {"type": "tf", "q": "Une inéquation du 1er degré à deux inconnues admet en général une infinité de couples solutions.", "ans": true, "exp": "Vrai : tout un demi-plan."}, {"type": "tf", "q": "Le point O(0 ; 0) est toujours solution de x + y − 3 > 0.", "ans": false, "exp": "Faux : 0 + 0 − 3 = −3 n'est pas > 0."}, {"type": "tf", "q": "Si l'inégalité est stricte (< ou >), la droite frontière ne fait pas partie des solutions.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Le couple (2 ; 2) est solution de x + y ≥ 4.", "ans": true, "exp": "Vrai : 2 + 2 = 4 ≥ 4."}, {"type": "short", "q": "Le couple (3 ; −1) vérifie-t-il 2x + y > 4 ?", "keywords": ["oui"], "model": "Oui", "exp": "2(3) + (−1) = 6 − 1 = 5 > 4."}, {"type": "short", "q": "Quelle est l'équation de la droite frontière de 3x − 2y + 6 < 0 ?", "keywords": ["3x - 2y + 6 = 0", "3x − 2y + 6 = 0"], "model": "3x − 2y + 6 = 0", "exp": "On remplace le signe d'inégalité par =."}, {"type": "short", "q": "Trouve un couple d'entiers positifs non nuls solution de x + y < 3.", "keywords": ["(1 ; 1)", "(1, 1)"], "model": "(1 ; 1)", "exp": "1 + 1 = 2 < 3."}, {"type": "essay", "q": "Explique étape par étape comment représenter graphiquement les solutions de 2x − y + 2 ≥ 0.", "model": "1. Tracer la droite (D) d'équation 2x − y + 2 = 0 (en trait plein car ≥) passant par (0 ; 2) et (−1 ; 0). 2. Tester O(0 ; 0) : 2(0) − 0 + 2 = 2 ≥ 0 (vrai). 3. Le demi-plan solution est celui contenant O(0 ; 0) (avec la droite)."}, {"type": "essay", "q": "Un artisan fabrique x chaises et y tables. Chaque chaise demande 2 h de travail, chaque table 5 h, et il dispose au maximum de 40 h. Traduis cette contrainte par une inéquation et vérifie si (10 ; 4) convient.", "model": "Inéquation : 2x + 5y ≤ 40 (avec x ≥ 0, y ≥ 0). Pour (10 ; 4) : 2(10) + 5(4) = 20 + 20 = 40 ≤ 40, donc oui, cela convient."}, {"type": "essay", "q": "Vérifie quels points parmi A(1 ; 2), B(3 ; 1) et C(0 ; 5) sont solutions du système { x + y ≤ 4 ; x − y ≥ 0 }.", "model": "A(1 ; 2) : 1+2=3 ≤ 4 (vrai), 1−2=−1 ≥ 0 (faux) → non. B(3 ; 1) : 3+1=4 ≤ 4 (vrai), 3−1=2 ≥ 0 (vrai) → oui. C(0 ; 5) : 0+5=5 ≤ 4 (faux) → non. Seul B est solution."}]}, {"id": 5, "theme": "Activités numériques", "title": "Chapitre 5 : Statistique", "duration": "8h", "objectives": ["Regrouper des données en classes d'égale amplitude et dresser le tableau des effectifs et fréquences cumulés (croissants/décroissants).", "Construire et exploiter un histogramme, un polygone des effectifs ou des effectifs cumulés.", "Déterminer les paramètres de position : mode / classe modale, moyenne, médiane."], "questions": [{"type": "single", "q": "Comment appelle-t-on la valeur qui partage une série statistique ordonnée en deux groupes de même effectif ?", "opts": ["La moyenne", "Le mode", "La médiane", "L'étendue"], "ans": 2, "exp": "La médiane sépare la série ordonnée en deux moitiés (au moins 50 % ≤ Me et au moins 50 % ≥ Me)."}, {"type": "single", "q": "Quelle est la médiane de la série : 7 ; 9 ; 12 ; 15 ; 18 ?", "opts": ["9", "12", "12,2", "15"], "ans": 1, "exp": "Il y a 5 valeurs ordonnées : la valeur centrale (3e rang) est 12."}, {"type": "single", "q": "Quelle est la médiane de la série : 4 ; 6 ; 10 ; 14 ?", "opts": ["6", "8", "10", "8,5"], "ans": 1, "exp": "Effectif pair (4 valeurs) : moyenne des deux valeurs centrales (6 + 10) ÷ 2 = 8."}, {"type": "single", "q": "Dans une série regroupée en classes, comment appelle-t-on la classe qui a le plus grand effectif ?", "opts": ["La classe médiane", "La classe modale", "Le centre de classe", "L'amplitude"], "ans": 1, "exp": "La classe modale est la classe de plus grand effectif."}, {"type": "single", "q": "Quel est le centre de la classe [10 ; 14[ ?", "opts": ["4", "12", "10", "14"], "ans": 1, "exp": "Centre = (10 + 14) ÷ 2 = 12 (amplitude = 14 − 10 = 4)."}, {"type": "single", "q": "L'effectif cumulé croissant d'une valeur est :", "opts": ["La somme des effectifs des valeurs inférieures ou égales à cette valeur", "L'effectif divisé par N", "La différence entre max et min", "Toujours décroissant"], "ans": 0, "exp": "On cumule les effectifs en partant de la plus petite valeur."}, {"type": "multi", "q": "Pour une série de notes en classes [0 ; 5[, [5 ; 10[, [10 ; 15[, [15 ; 20] :", "opts": ["L'amplitude de chaque classe est 5", "Les centres de classes sont 2,5 ; 7,5 ; 12,5 ; 17,5", "La moyenne se calcule avec les centres de classes", "On représente les effectifs par un histogramme"], "ans": [0, 1, 2, 3], "exp": "Toutes ces règles s'appliquent aux séries continues regroupées en classes."}, {"type": "multi", "q": "On donne les effectifs cumulés croissants (ECC) d'une série de 40 élèves. La médiane correspond :", "opts": ["Au 20e / 21e élève", "À 50 % de l'effectif total", "Au point d'ordonnée N/2 = 20 sur le polygone des ECC", "À la plus grande valeur"], "ans": [0, 1, 2], "exp": "La médiane se lit à N/2 = 20 (ou 50 % en fréquences cumulées)."}, {"type": "multi", "q": "Quels sont des paramètres de position ?", "opts": ["La moyenne", "La médiane", "Le mode", "L'effectif total"], "ans": [0, 1, 2], "exp": "Moyenne, médiane et mode sont les paramètres de position."}, {"type": "multi", "q": "Pour la série : 8 (eff. 3) ; 10 (eff. 5) ; 14 (eff. 2) :", "opts": ["L'effectif total est 10", "ECC(10) = 3 + 5 = 8", "Le mode est 10", "La moyenne est 10,2"], "ans": [0, 1, 2, 3], "exp": "(24 + 50 + 28) ÷ 10 = 102 ÷ 10 = 10,2."}, {"type": "tf", "q": "Le dernier effectif cumulé croissant est toujours égal à l'effectif total N.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Dans un histogramme à classes d'égale amplitude, la hauteur des rectangles est proportionnelle aux effectifs.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "La médiane d'une série est toujours égale à sa moyenne.", "ans": false, "exp": "Faux : ce sont deux paramètres différents."}, {"type": "tf", "q": "La fréquence cumulée croissante finale vaut 1 (ou 100 %).", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Trouve la médiane de : 15 ; 8 ; 11 ; 19 ; 10.", "keywords": ["11"], "model": "11", "exp": "On ordonne : 8 ; 10 ; 11 ; 15 ; 19 → valeur centrale = 11."}, {"type": "short", "q": "Calcule le centre de la classe [20 ; 30[.", "keywords": ["25"], "model": "25", "exp": "(20 + 30) ÷ 2 = 25."}, {"type": "short", "q": "Si l'effectif total est 60 et l'effectif cumulé croissant jusqu'à 12 est 45, combien d'individus ont une valeur strictement supérieure à 12 ?", "keywords": ["15"], "model": "15", "exp": "60 − 45 = 15."}, {"type": "essay", "q": "Voici les âges (en années) des 20 joueurs d'un club : [12 ; 14[ (effectif 4), [14 ; 16[ (effectif 10), [16 ; 18[ (effectif 6). Dresse le tableau des ECC et calcule la moyenne en utilisant les centres de classes.", "model": "Centres : 13 ; 15 ; 17. ECC : 4 ; 14 ; 20. Moyenne = (4×13 + 10×15 + 6×17) / 20 = (52 + 150 + 102) / 20 = 304 / 20 = 15,2 ans."}, {"type": "essay", "q": "À partir du même exemple ([12 ; 14[ : 4, [14 ; 16[ : 10, [16 ; 18[ : 6), quelle est la classe modale et quelle est la classe médiane ?", "model": "Classe modale : [14 ; 16[ (plus grand effectif = 10). Classe médiane : N/2 = 10e individu ; comme ECC(14) = 4 < 10 et ECC(16) = 14 ≥ 10, la médiane est dans [14 ; 16[."}, {"type": "essay", "q": "Explique comment déterminer graphiquement la médiane à l'aide du polygone des effectifs cumulés croissants (ou fréquences cumulées croissantes).", "model": "On repère sur l'axe vertical la valeur N/2 (ou 50 % pour les fréquences cumulées), on projette horizontalement sur le polygone des ECC, puis verticalement sur l'axe des abscisses pour lire la valeur approchée de la médiane."}]}, {"id": 6, "theme": "Activités numériques", "title": "Chapitre 6 : Applications affines et applications affines par intervalles", "duration": "6h", "objectives": ["Définir une application affine f(x) = ax + b et déterminer a et b à partir de deux valeurs.", "Représenter graphiquement une application affine (droite d'équation y = ax + b).", "Étudier le sens de variation selon le signe de a et découvrir les applications affines par intervalles."], "questions": [{"type": "single", "q": "Quelle est la forme générale d'une application affine f ?", "opts": ["f(x) = ax² + b", "f(x) = ax + b", "f(x) = a/x", "f(x) = √x"], "ans": 1, "exp": "f(x) = ax + b où a est le coefficient directeur (pente) et b l'ordonnée à l'origine."}, {"type": "single", "q": "Soit f(x) = 2x − 3. Que vaut l'ordonnée à l'origine ?", "opts": ["2", "−3", "3", "−1"], "ans": 1, "exp": "b = f(0) = −3."}, {"type": "single", "q": "Si f est affine et f(x) = −4x + 5, alors f est :", "opts": ["Croissante sur ℝ", "Décroissante sur ℝ", "Constante", "Linéaire"], "ans": 1, "exp": "Le coefficient directeur a = −4 < 0, donc f est décroissante."}, {"type": "single", "q": "Comment calcule-t-on le coefficient directeur a connaissant f(x₁) et f(x₂) (x₁ ≠ x₂) ?", "opts": ["(x₂ − x₁) / (f(x₂) − f(x₁))", "(f(x₂) − f(x₁)) / (x₂ − x₁)", "f(x₂) + f(x₁)", "f(0)"], "ans": 1, "exp": "Taux d'accroissement : a = [f(x₂) − f(x₁)] / (x₂ − x₁)."}, {"type": "single", "q": "L'application f(x) = |x − 2| est un exemple :", "opts": ["D'application linéaire", "D'application affine par intervalles", "D'application constante", "D'application toujours décroissante"], "ans": 1, "exp": "Pour x ≥ 2, f(x) = x − 2 ; pour x ≤ 2, f(x) = −x + 2 : elle est affine sur chaque intervalle."}, {"type": "single", "q": "Si f(1) = 5 et f(3) = 11 pour une application affine f, que vaut a ?", "opts": ["2", "3", "6", "4"], "ans": 1, "exp": "a = (11 − 5) / (3 − 1) = 6 / 2 = 3."}, {"type": "multi", "q": "Soit f(x) = 3x − 6 :", "opts": ["La droite représentative coupe l'axe des ordonnées en (0 ; −6)", "La droite coupe l'axe des abscisses en (2 ; 0)", "f est strictement croissante car a = 3 > 0", "f(1) = 3"], "ans": [0, 1, 2], "exp": "f(1) = 3(1) − 6 = −3."}, {"type": "multi", "q": "Quelles applications sont des applications affines ?", "opts": ["f(x) = −2x + 7", "g(x) = 5x (cas particulier b = 0 : linéaire)", "h(x) = 4 (cas particulier a = 0 : constante)", "k(x) = x² + 1"], "ans": [0, 1, 2], "exp": "k(x) = x² + 1 n'est pas du 1er degré."}, {"type": "multi", "q": "Concernant la représentation graphique de f(x) = ax + b :", "opts": ["C'est une droite", "a indique la pente (coefficient directeur)", "Si a₁ = a₂, les deux droites sont parallèles", "Elle passe toujours par O(0 ; 0)"], "ans": [0, 1, 2], "exp": "Elle ne passe par O(0 ; 0) que si b = 0."}, {"type": "multi", "q": "Soit g(x) = |x| + 1 :", "opts": ["Pour x ≥ 0, g(x) = x + 1", "Pour x ≤ 0, g(x) = −x + 1", "g(0) = 1", "g est linéaire"], "ans": [0, 1, 2], "exp": "g est affine par intervalles, pas linéaire."}, {"type": "tf", "q": "Toute application linéaire est une application affine particulière (avec b = 0).", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Si f(x) = −5x + 2, alors f(−1) > f(3).", "ans": true, "exp": "Vrai : a = −5 < 0 donc f est décroissante (f(−1) = 7 > f(3) = −13)."}, {"type": "tf", "q": "La droite d'équation y = 4 est parallèle à l'axe des ordonnées.", "ans": false, "exp": "Faux : y = 4 est parallèle à l'axe des abscisses."}, {"type": "tf", "q": "Pour déterminer une application affine, il suffit de connaître deux nombres et leurs images.", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Soit f(x) = 2x + 5. Calcule l'antécédent de 13.", "keywords": ["4"], "model": "4", "exp": "2x + 5 = 13 ⇒ 2x = 8 ⇒ x = 4."}, {"type": "short", "q": "Si f(x) = −3x + 7, quelle est l'ordonnée à l'origine ?", "keywords": ["7"], "model": "7", "exp": "b = f(0) = 7."}, {"type": "short", "q": "Détermine le coefficient directeur a si f(2) = 1 et f(5) = 10.", "keywords": ["3"], "model": "3", "exp": "a = (10 − 1) / (5 − 2) = 9 / 3 = 3."}, {"type": "essay", "q": "Détermine l'application affine f telle que f(−1) = 5 et f(2) = −4.", "model": "a = [f(2) − f(−1)] / (2 − (−1)) = (−4 − 5) / 3 = −9 / 3 = −3. Donc f(x) = −3x + b. Comme f(2) = −4 : −3(2) + b = −4 ⇒ b = 2. Ainsi f(x) = −3x + 2."}, {"type": "essay", "q": "Écris l'application f(x) = |2x − 6| sans barre de valeur absolue selon les intervalles de ℝ.", "model": "2x − 6 ≥ 0 ⇔ x ≥ 3. Donc sur [3 ; +∞[, f(x) = 2x − 6 ; sur ]−∞ ; 3], f(x) = −2x + 6."}, {"type": "essay", "q": "Un taxi à Thiès facture 500 F de prise en charge fixe plus 250 F par kilomètre parcouru. Exprime le prix P(x) pour x km, puis calcule le prix pour 8 km et la distance parcourue pour 3 000 F.", "model": "P(x) = 250x + 500. Pour x = 8 km : P(8) = 250×8 + 500 = 2 500 F. Pour 3 000 F : 250x + 500 = 3 000 ⇒ 250x = 2 500 ⇒ x = 10 km."}]}, {"id": 7, "theme": "Activités géométriques", "title": "Chapitre 7 : Théorème de Thalès", "duration": "6h", "objectives": ["Appliquer le théorème de Thalès dans les deux configurations (emboîtée et papillon).", "Appliquer la réciproque du théorème de Thalès pour démontrer le parallélisme de deux droites.", "Utiliser la contraposée de Thalès et partager un segment dans un rapport donné."], "questions": [{"type": "single", "q": "Les droites (BM) et (CN) sont sécantes en A, et (BC) ∥ (MN). D'après Thalès, on a :", "opts": ["AM/AB = AN/AC = MN/BC", "AM/AC = AN/AB", "AB/AC = MN/BC", "AM + AN = BC"], "ans": 0, "exp": "Les longueurs des deux triangles ABC et AMN sont proportionnelles."}, {"type": "single", "q": "Dans la configuration de Thalès, si AM = 4, AB = 10, AN = 6 et (MN) ∥ (BC), combien mesure AC ?", "opts": ["12", "15", "24", "8"], "ans": 1, "exp": "4/10 = 6/AC ⇒ AC = (10 × 6) / 4 = 15."}, {"type": "single", "q": "À quoi sert la réciproque du théorème de Thalès ?", "opts": ["À calculer une longueur", "À démontrer que deux droites sont parallèles", "À démontrer qu'un triangle est rectangle", "À calculer un angle"], "ans": 1, "exp": "Si AM/AB = AN/AC et les points sont alignés dans le même ordre, alors (MN) ∥ (BC)."}, {"type": "single", "q": "Pour appliquer la réciproque de Thalès, en plus de l'égalité des deux rapports, il faut vérifier :", "opts": ["Un angle droit", "L'alignement des points dans le même ordre sur les deux sécantes", "Que les longueurs sont entières", "Le théorème de Pythagore"], "ans": 1, "exp": "L'ordre des points sur (AB) et (AC) doit être identique."}, {"type": "single", "q": "Si AM/AB ≠ AN/AC, que peut-on conclure d'après la contraposée de Thalès ?", "opts": ["(MN) ∥ (BC)", "Les droites (MN) et (BC) ne sont pas parallèles", "ABC est isocèle", "AM = AN"], "ans": 1, "exp": "Si les rapports ne sont pas égaux, les droites ne sont pas parallèles."}, {"type": "single", "q": "Dans une configuration papillon (A entre B et M, et A entre C et N) avec (BC) ∥ (MN), AB = 3, AM = 6, BC = 4. Que vaut MN ?", "opts": ["2", "8", "12", "6"], "ans": 1, "exp": "AB/AM = BC/MN ⇒ 3/6 = 4/MN ⇒ MN = 8."}, {"type": "multi", "q": "Lesquelles de ces égalités découlent de (MN) ∥ (BC) (sécantes en A) ?", "opts": ["AM/AB = AN/AC", "AM/AB = MN/BC", "AB/AM = AC/AN", "AM/MB = AN/NC"], "ans": [0, 1, 2, 3], "exp": "Toutes ces égalités de rapports sont vraies dans la configuration de Thalès."}, {"type": "multi", "q": "Dans quels cas (MN) et (BC) sont-elles parallèles (A, M, B et A, N, C alignés dans le même ordre) ?", "opts": ["AM = 2, AB = 6, AN = 3, AC = 9", "AM = 4, AB = 6, AN = 6, AC = 9", "AM = 3, AB = 5, AN = 4, AC = 7", "AM = 5, AB = 15, AN = 4, AC = 12"], "ans": [0, 1, 3], "exp": "2/6 = 3/9 = 1/3 ; 4/6 = 6/9 = 2/3 ; 5/15 = 4/12 = 1/3. Mais 3/5 ≠ 4/7."}, {"type": "multi", "q": "Le théorème de Thalès s'applique :", "opts": ["Dans un triangle avec une droite parallèle à un côté", "Dans une configuration papillon (deux droites sécantes coupées par deux parallèles)", "Même sans droites parallèles", "Pour calculer une longueur manquante"], "ans": [0, 1, 3], "exp": "Le parallélisme des deux droites est indispensable pour le théorème direct."}, {"type": "multi", "q": "Si un agrandissement a un rapport k = 3 (côtés multipliés par 3) :", "opts": ["Les longueurs sont multipliées par 3", "Les angles sont conservés", "Les aires sont multipliées par 9 (3²)", "Les aires sont multipliées par 3"], "ans": [0, 1, 2], "exp": "Les aires sont multipliées par k² = 9."}, {"type": "tf", "q": "Le théorème de Thalès permet de calculer des longueurs quand deux droites sont parallèles.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Si AM/AB = AN/AC mais que M ∈ [AB] et N est de l'autre côté de A par rapport à C, alors (MN) ∥ (BC).", "ans": false, "exp": "Faux : les points ne sont pas dans le même ordre."}, {"type": "tf", "q": "La configuration papillon est une configuration de Thalès.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Si deux droites ne sont pas parallèles, les rapports de Thalès ne sont pas égaux.", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Dans ABC, M ∈ [AB], N ∈ [AC], (MN) ∥ (BC). AM = 5, AB = 15, BC = 18. Calcule MN.", "keywords": ["6"], "model": "6", "exp": "5/15 = MN/18 ⇒ MN = 18/3 = 6."}, {"type": "short", "q": "On a A, M, B et A, N, C alignés dans cet ordre : AM = 4, AB = 10, AN = 6, AC = 15. (MN) et (BC) sont-elles parallèles ?", "keywords": ["oui"], "model": "Oui", "exp": "4/10 = 0,4 et 6/15 = 0,4 : les rapports sont égaux et les points dans le même ordre."}, {"type": "short", "q": "Si l'on multiplie les dimensions d'un triangle par 2, par combien son aire est-elle multipliée ?", "keywords": ["4"], "model": "4", "exp": "2² = 4."}, {"type": "essay", "q": "Les droites (BM) et (CN) se coupent en A (configuration papillon : A entre B et M, A entre C et N). On donne (BC) ∥ (MN), AB = 4 cm, AM = 10 cm, AC = 6 cm et MN = 12,5 cm. Calcule AN et BC.", "model": "D'après Thalès : AB/AM = AC/AN = BC/MN, soit 4/10 = 6/AN = BC/12,5. Donc AN = (10 × 6)/4 = 15 cm et BC = (4 × 12,5)/10 = 5 cm."}, {"type": "essay", "q": "Soit un triangle ABC tel que AB = 7,5 cm et AC = 9 cm. On place M ∈ [AB] avec AM = 5 cm et N ∈ [AC] avec AN = 6 cm. Démontre que (MN) ∥ (BC).", "model": "Les points A, M, B et A, N, C sont alignés dans le même ordre. On calcule AM/AB = 5/7,5 = 2/3 et AN/AC = 6/9 = 2/3. Comme AM/AB = AN/AC, d'après la réciproque du théorème de Thalès, (MN) ∥ (BC)."}, {"type": "essay", "q": "Explique comment partager géométriquement un segment [AB] en 3 segments de même longueur sans utiliser les graduations de la règle.", "model": "1. Tracer une demi-droite [Ax) non alignée avec (AB). 2. Au compas, porter 3 segments égaux consécutifs AE₁ = E₁E₂ = E₂E₃ sur [Ax). 3. Tracer (E₃B), puis les parallèles à (E₃B) passant par E₁ et E₂ : d'après Thalès, elles coupent [AB] en trois parties égales."}]}, {"id": 8, "theme": "Activités géométriques", "title": "Chapitre 8 : Angles inscrits et angles au centre", "duration": "5h", "objectives": ["Identifier un angle inscrit et un angle au centre interceptant le même arc.", "Appliquer la relation : angle au centre = 2 × angle inscrit.", "Utiliser la propriété : deux angles inscrits interceptant le même arc ont la même mesure."], "questions": [{"type": "single", "q": "Un angle inscrit dans un cercle a son sommet :", "opts": ["Au centre du cercle", "Sur le cercle, et ses côtés coupent le cercle", "À l'extérieur du cercle", "À l'intérieur hors du centre"], "ans": 1, "exp": "Le sommet d'un angle inscrit appartient au cercle."}, {"type": "single", "q": "Un angle au centre a son sommet :", "opts": ["Sur le cercle", "Au centre du cercle", "Sur une corde", "À l'extérieur"], "ans": 1, "exp": "Le sommet d'un angle au centre est le centre O du cercle."}, {"type": "single", "q": "Si un angle au centre ∠AOB et un angle inscrit ∠AMB interceptent le même arc AB, alors :", "opts": ["∠AOB = ∠AMB", "∠AOB = 2 × ∠AMB", "∠AMB = 2 × ∠AOB", "∠AOB + ∠AMB = 180°"], "ans": 1, "exp": "L'angle au centre mesure le double de l'angle inscrit associé."}, {"type": "single", "q": "Deux angles inscrits qui interceptent le même arc de cercle :", "opts": ["Sont supplémentaires", "Ont la même mesure", "Sont complémentaires", "Mesurent toujours 90°"], "ans": 1, "exp": "Ils valent tous deux la moitié du même angle au centre, donc ils sont égaux."}, {"type": "single", "q": "Un angle au centre ∠AOB mesure 110°. Combien mesure un angle inscrit ∠AMB interceptant le même petit arc AB ?", "opts": ["110°", "220°", "55°", "70°"], "ans": 2, "exp": "110° ÷ 2 = 55°."}, {"type": "single", "q": "Un angle inscrit ∠AMB mesure 42°. Combien mesure l'angle au centre ∠AOB interceptant le même arc ?", "opts": ["21°", "42°", "84°", "138°"], "ans": 2, "exp": "2 × 42° = 84°."}, {"type": "multi", "q": "Soit [AB] un diamètre d'un cercle de centre O et M un point du cercle (distinct de A et B) :", "opts": ["L'angle au centre ∠AOB est un angle plat (180°)", "L'angle inscrit ∠AMB mesure 90°", "Le triangle AMB est rectangle en M", "∠AMB = 45°"], "ans": [0, 1, 2], "exp": "180° ÷ 2 = 90° : on retrouve la propriété du triangle rectangle inscrit dans un demi-cercle."}, {"type": "multi", "q": "A, B, M, N sont quatre points d'un cercle de centre O tels que M et N sont du même côté de (AB). Si ∠AMB = 38° :", "opts": ["∠ANB = 38°", "∠AOB = 76°", "∠ANB = 76°", "∠AMB et ∠ANB interceptent le même arc AB"], "ans": [0, 1, 3], "exp": "∠ANB = ∠AMB = 38° et ∠AOB = 2 × 38° = 76°."}, {"type": "multi", "q": "Quelles égalités caractérisent un angle inscrit ∠AMB interceptant l'arc AB ?", "opts": ["A, M, B appartiennent au cercle", "M ≠ A et M ≠ B", "∠AMB = (1/2) ∠AOB (si même arc)", "O est le sommet de ∠AMB"], "ans": [0, 1, 2], "exp": "Le sommet est M, pas O."}, {"type": "multi", "q": "Dans un quadrilatère ABCD inscrit dans un cercle :", "opts": ["Les angles opposés sont supplémentaires (∠A + ∠C = 180°)", "Les angles opposés sont égaux", "∠B + ∠D = 180°", "Les 4 côtés sont égaux"], "ans": [0, 2], "exp": "Les angles opposés interceptent deux arcs complémentaires formant le cercle entier (360° ÷ 2 = 180°)."}, {"type": "tf", "q": "Deux angles inscrits interceptant le même arc ont la même mesure.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "L'angle inscrit mesure le double de l'angle au centre qui intercepte le même arc.", "ans": false, "exp": "Faux : c'est l'angle au centre qui mesure le double de l'angle inscrit."}, {"type": "tf", "q": "Tout angle inscrit interceptant un demi-cercle (diamètre) est un angle droit.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Un angle dont le sommet est à l'intérieur du cercle (mais pas au centre) est un angle inscrit.", "ans": false, "exp": "Faux : son sommet doit être sur le cercle."}, {"type": "short", "q": "Si l'angle au centre ∠EOF = 130°, combien mesure l'angle inscrit ∠EGF interceptant le même petit arc EF ?", "keywords": ["65", "65°"], "model": "65°", "exp": "130° ÷ 2 = 65°."}, {"type": "short", "q": "A, B, C, D sont sur un cercle. ∠ADB = 47° (C et D du même côté de AB). Combien mesure ∠ACB ?", "keywords": ["47", "47°"], "model": "47°", "exp": "∠ACB et ∠ADB interceptent le même arc AB."}, {"type": "short", "q": "Un triangle ABC est équilatéral inscrit dans un cercle de centre O. Combien mesure l'angle au centre ∠AOB ?", "keywords": ["120", "120°"], "model": "120°", "exp": "∠ACB = 60°, donc ∠AOB = 2 × 60° = 120°."}, {"type": "essay", "q": "Soit un cercle de centre O, [AB] une corde telle que ∠AOB = 100°, et M un point du grand arc AB. Calcule ∠AMB, puis les angles ∠OAB et ∠OBA du triangle OAB.", "model": "∠AMB = ∠AOB ÷ 2 = 50°. Le triangle OAB est isocèle en O (OA = OB = rayon), donc ∠OAB = ∠OBA = (180° − 100°) ÷ 2 = 40°."}, {"type": "essay", "q": "A, B, C, D sont quatre points dans cet ordre sur un cercle de centre O. On donne ∠ABC = 105°. Calcule ∠ADC en justifiant à l'aide des angles au centre.", "model": "Les deux angles inscrits ∠ABC et ∠ADC interceptent les deux arcs complémentaires AC dont la somme des angles au centre fait 360°. Donc ∠ABC + ∠ADC = 360° ÷ 2 = 180°, d'où ∠ADC = 180° − 105° = 75°."}, {"type": "essay", "q": "Soit [AB] un diamètre d'un cercle de centre O, et M un point du cercle tel que ∠MAB = 32°. Calcule ∠AMB et ∠ABM.", "model": "M est sur le cercle de diamètre [AB], donc ∠AMB = 90° (triangle rectangle en M). Par suite, ∠ABM = 90° − 32° = 58°."}]}, {"id": 9, "theme": "Activités géométriques", "title": "Chapitre 9 : Relations trigonométriques dans un triangle rectangle", "duration": "6h", "objectives": ["Définir cosinus, sinus et tangente d'un angle aigu dans un triangle rectangle.", "Connaître les formules cos²α + sin²α = 1, tan α = sin α / cos α et les valeurs remarquables (30°, 45°, 60°).", "Calculer des longueurs et des angles dans un triangle rectangle."], "questions": [{"type": "single", "q": "Dans un triangle rectangle, que vaut cos(α) ?", "opts": ["Côté opposé / Hypoténuse", "Côté adjacent / Hypoténuse", "Côté opposé / Côté adjacent", "Hypoténuse / Côté adjacent"], "ans": 1, "exp": "CAH : Cosinus = Adjacent / Hypoténuse."}, {"type": "single", "q": "Dans un triangle rectangle, que vaut sin(α) ?", "opts": ["Côté opposé / Hypoténuse", "Côté adjacent / Hypoténuse", "Côté opposé / Côté adjacent", "Hypoténuse / Côté opposé"], "ans": 0, "exp": "SOH : Sinus = Opposé / Hypoténuse."}, {"type": "single", "q": "Dans un triangle rectangle, que vaut tan(α) ?", "opts": ["Côté opposé / Hypoténuse", "Côté adjacent / Hypoténuse", "Côté opposé / Côté adjacent", "Côté adjacent / Côté opposé"], "ans": 2, "exp": "TOA : Tangente = Opposé / Adjacent."}, {"type": "single", "q": "Pour tout angle aigu α, que vaut cos²α + sin²α ?", "opts": ["0", "1", "2", "tan α"], "ans": 1, "exp": "Relation fondamentale : cos²α + sin²α = 1."}, {"type": "single", "q": "Quelle est la valeur exacte de cos(60°) ?", "opts": ["√3 / 2", "√2 / 2", "1/2", "1"], "ans": 2, "exp": "cos(60°) = sin(30°) = 1/2."}, {"type": "single", "q": "Quelle est la valeur exacte de tan(45°) ?", "opts": ["0", "1/2", "1", "√3"], "ans": 2, "exp": "Dans un triangle rectangle isocèle (45°), opposé = adjacent donc tan(45°) = 1."}, {"type": "multi", "q": "Quelles valeurs remarquables sont exactes ?", "opts": ["sin(30°) = 1/2", "cos(45°) = √2 / 2", "sin(60°) = √3 / 2", "tan(60°) = 1/2"], "ans": [0, 1, 2], "exp": "tan(60°) = √3."}, {"type": "multi", "q": "Soit ABC rectangle en A. Pour l'angle aigu ∠B :", "opts": ["sin(B) = AC / BC", "cos(B) = AB / BC", "tan(B) = AC / AB", "sin(B) = cos(C)"], "ans": [0, 1, 2, 3], "exp": "∠B et ∠C étant complémentaires, sin(B) = cos(C) = AC / BC."}, {"type": "multi", "q": "Pour tout angle aigu α :", "opts": ["0 < cos(α) < 1", "0 < sin(α) < 1", "tan(α) = sin(α) / cos(α)", "cos(α) peut valoir 1,5"], "ans": [0, 1, 2], "exp": "Le cosinus et le sinus d'un angle aigu sont toujours compris entre 0 et 1."}, {"type": "multi", "q": "Si sin(α) = 3/5 (angle aigu), alors :", "opts": ["cos²(α) = 1 − 9/25 = 16/25", "cos(α) = 4/5", "tan(α) = 3/4", "cos(α) = 2/5"], "ans": [0, 1, 2], "exp": "cos(α) = √(16/25) = 4/5 et tan(α) = (3/5)/(4/5) = 3/4."}, {"type": "tf", "q": "Si deux angles α et β sont complémentaires (α + β = 90°), alors sin(α) = cos(β).", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Dans un triangle rectangle, la tangente d'un angle aigu est toujours inférieure à 1.", "ans": false, "exp": "Faux : par exemple tan(60°) = √3 ≈ 1,732 > 1."}, {"type": "tf", "q": "cos(30°) = √3 / 2.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "sin(45°) = cos(45°) = √2 / 2.", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Calcule cos(α) si α est aigu et sin(α) = 0,6.", "keywords": ["0,8", "0.8", "4/5"], "model": "0,8", "exp": "cos²α = 1 − 0,36 = 0,64 ⇒ cos α = 0,8."}, {"type": "short", "q": "Dans ABC rectangle en A, AB = 6 cm et ∠B = 60°. Calcule BC.", "keywords": ["12", "12 cm"], "model": "12 cm", "exp": "cos(60°) = AB/BC ⇒ 1/2 = 6/BC ⇒ BC = 12 cm."}, {"type": "short", "q": "Calcule tan(α) si sin(α) = 5/13 et cos(α) = 12/13.", "keywords": ["5/12"], "model": "5/12", "exp": "tan(α) = (5/13) ÷ (12/13) = 5/12."}, {"type": "essay", "q": "Soit ABC rectangle en A tel que BC = 10 cm et ∠B = 30°. Calcule les valeurs exactes de AC et AB.", "model": "sin(30°) = AC/BC ⇒ 1/2 = AC/10 ⇒ AC = 5 cm. cos(30°) = AB/BC ⇒ √3/2 = AB/10 ⇒ AB = 5√3 cm."}, {"type": "essay", "q": "Un angle aigu α vérifie cos(α) = 5/13. Calcule sin(α) et tan(α).", "model": "sin²(α) = 1 − cos²(α) = 1 − 25/169 = 144/169. Comme α est aigu (sin α > 0), sin(α) = 12/13. Puis tan(α) = sin(α)/cos(α) = (12/13)/(5/13) = 12/5."}, {"type": "essay", "q": "Une échelle de 6 m forme un angle de 60° avec le sol horizontal. À quelle hauteur du mur arrive-t-elle (valeur exacte) ?", "model": "sin(60°) = h / 6 ⇒ h = 6 × (√3 / 2) = 3√3 m (environ 5,20 m)."}]}, {"id": 10, "theme": "Activités géométriques", "title": "Chapitre 10 : Géométrie dans l'espace (Pyramide et Cône de révolution)", "duration": "6h", "objectives": ["Décrire une pyramide et un cône de révolution.", "Calculer l'aire latérale, l'aire totale et le volume d'une pyramide et d'un cône : V = (A_base × h) / 3.", "Étudier la section par un plan parallèle à la base (coefficient de réduction k, k², k³)."], "questions": [{"type": "single", "q": "Quelle est la formule du volume V d'une pyramide ou d'un cône de révolution ?", "opts": ["V = A_base × h", "V = (A_base × h) ÷ 3", "V = (A_base × h) ÷ 2", "V = 2 × π × r × h"], "ans": 1, "exp": "Le volume vaut un tiers du produit de l'aire de la base par la hauteur."}, {"type": "single", "q": "Les faces latérales d'une pyramide sont toujours :", "opts": ["Des rectangles", "Des triangles ayant un sommet commun (le sommet de la pyramide)", "Des trapèzes", "Des carrés"], "ans": 1, "exp": "Chaque face latérale est un triangle."}, {"type": "single", "q": "Quelle est la formule de l'aire latérale d'un cône de révolution de rayon r et de génératrice g (apothème) ?", "opts": ["π × r²", "π × r × g", "2 × π × r × g", "(π × r² × g) ÷ 3"], "ans": 1, "exp": "A_lat = π × r × g."}, {"type": "single", "q": "On coupe une pyramide par un plan parallèle à sa base avec un coefficient de réduction k = 1/2. Par combien est multiplié le volume de la petite pyramide ?", "opts": ["1/2", "1/4", "1/8", "1/6"], "ans": 2, "exp": "Les volumes sont multipliés par k³ = (1/2)³ = 1/8."}, {"type": "single", "q": "Dans l'exemple précédent (k = 1/2), par combien est multipliée l'aire de la base ?", "opts": ["1/2", "1/4", "1/8", "2"], "ans": 1, "exp": "Les aires sont multipliées par k² = (1/2)² = 1/4."}, {"type": "single", "q": "Calcule le volume d'une pyramide à base carrée de côté 6 cm et de hauteur 5 cm :", "opts": ["180 cm³", "60 cm³", "90 cm³", "30 cm³"], "ans": 1, "exp": "A_base = 6² = 36 cm² ; V = (36 × 5) ÷ 3 = 60 cm³."}, {"type": "multi", "q": "Concernant un cône de révolution de hauteur h, rayon r et génératrice g :", "opts": ["h² + r² = g² (théorème de Pythagore)", "V = (π × r² × h) ÷ 3", "A_latérale = π × r × g", "A_totale = π × r × (g + r)"], "ans": [0, 1, 2, 3], "exp": "Toutes ces relations sont fondamentales pour le cône de révolution."}, {"type": "multi", "q": "Une pyramide régulière à base carrée possède :", "opts": ["Une base carrée", "4 faces latérales qui sont des triangles isocèles superposables", "Une hauteur qui passe par le centre du carré de base", "6 faces au total"], "ans": [0, 1, 2], "exp": "1 base + 4 faces latérales = 5 faces au total."}, {"type": "multi", "q": "La section d'un cône de révolution par un plan parallèle à sa base est :", "opts": ["Un disque", "Une réduction du disque de base", "Un triangle", "De rayon r' = k × r"], "ans": [0, 1, 3], "exp": "La section parallèle à la base d'un cône est un cercle/disque réduit."}, {"type": "multi", "q": "Un cône a pour rayon r = 3 cm et hauteur h = 4 cm :", "opts": ["Sa génératrice vaut g = 5 cm (car 3² + 4² = 5²)", "Son volume vaut 12π cm³", "Son aire latérale vaut 15π cm²", "Son volume vaut 36π cm³"], "ans": [0, 1, 2], "exp": "V = (π × 9 × 4) ÷ 3 = 12π cm³ ; A_lat = π × 3 × 5 = 15π cm²."}, {"type": "tf", "q": "La section d'une pyramide par un plan parallèle à sa base est un polygone de même nature que la base.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Si on multiplie les longueurs par k = 1/3, le volume est divisé par 9.", "ans": false, "exp": "Faux : (1/3)³ = 1/27, donc le volume est divisé par 27."}, {"type": "tf", "q": "Un tétraèdre est une pyramide dont la base est un triangle.", "ans": true, "exp": "Vrai (4 faces triangulaires)."}, {"type": "tf", "q": "La génératrice d'un cône de révolution est plus courte que sa hauteur.", "ans": false, "exp": "Faux : g est l'hypoténuse du triangle rectangle (g² = h² + r²), donc g > h."}, {"type": "short", "q": "Calcule le volume d'un cône de rayon 3 cm et de hauteur 7 cm (en fonction de π).", "keywords": ["21π", "21π cm³", "21 pi"], "model": "21π cm³", "exp": "V = (π × 3² × 7) ÷ 3 = 21π cm³."}, {"type": "short", "q": "Une pyramide de volume 240 cm³ est réduite à l'échelle k = 1/2. Quel est le volume de la pyramide réduite ?", "keywords": ["30", "30 cm3", "30 cm³"], "model": "30 cm³", "exp": "240 × (1/2)³ = 240 ÷ 8 = 30 cm³."}, {"type": "short", "q": "Dans un cône, r = 6 cm et h = 8 cm. Calcule la génératrice g.", "keywords": ["10", "10 cm"], "model": "10 cm", "exp": "g² = 6² + 8² = 100 ⇒ g = 10 cm."}, {"type": "essay", "q": "Une pyramide régulière SABCD a pour base un carré ABCD de côté 6 cm et une hauteur SO = 9 cm. Calcule son volume, puis le volume de la pyramide réduite obtenue en coupant à mi-hauteur (SO' = 4,5 cm).", "model": "A_base = 6² = 36 cm². V = (36 × 9) / 3 = 108 cm³. À mi-hauteur, k = 4,5/9 = 1/2. Donc V' = 108 × (1/2)³ = 108 / 8 = 13,5 cm³."}, {"type": "essay", "q": "Un cône de révolution a un rayon de 5 cm et une hauteur de 12 cm. Calcule sa génératrice g, son aire latérale exacte et son volume exact.", "model": "g² = 5² + 12² = 25 + 144 = 169 ⇒ g = 13 cm. A_lat = π × 5 × 13 = 65π cm². V = (π × 25 × 12) / 3 = 100π cm³."}, {"type": "essay", "q": "On coupe un cône de volume 540 cm³ par un plan parallèle à sa base au tiers de sa hauteur à partir du sommet (k = 1/3). Calcule le volume du tronc de cône restant.", "model": "Volume du petit cône : V' = 540 × (1/3)³ = 540 / 27 = 20 cm³. Volume du tronc de cône = V − V' = 540 − 20 = 520 cm³."}]}, {"id": 11, "theme": "Activités géométriques", "title": "Chapitre 11 : Vecteurs", "duration": "5h", "objectives": ["Maîtriser l'addition vectorielle (Chasles, règle du parallélogramme) et la multiplication d'un vecteur par un réel.", "Reconnaître deux vecteurs colinéaires et démontrer le parallélisme ou l'alignement.", "Traduire vectoriellement le milieu d'un segment et les configurations géométriques."], "questions": [{"type": "single", "q": "Deux vecteurs non nuls u⃗ et v⃗ sont colinéaires lorsque :", "opts": ["Ils ont la même longueur", "Il existe un réel k tel que v⃗ = k·u⃗", "Leur somme est nulle", "Ils sont perpendiculaires"], "ans": 1, "exp": "Deux vecteurs colinéaires ont la même direction : l'un est un multiple de l'autre."}, {"type": "single", "q": "Si AB⃗ = 3 CD⃗ (avec AB⃗ ≠ 0⃗), que peut-on dire des droites (AB) et (CD) ?", "opts": ["Elles sont perpendiculaires", "Elles sont parallèles", "Elles se coupent en un point unique", "Elles n'ont aucun lien"], "ans": 1, "exp": "Les vecteurs AB⃗ et CD⃗ sont colinéaires, donc les droites (AB) et (CD) sont parallèles."}, {"type": "single", "q": "Si AB⃗ = k · AC⃗, que peut-on conclure pour les points A, B et C ?", "opts": ["ABC est rectangle", "A, B et C sont alignés", "B est le milieu de [AC]", "A, B, C forment un triangle équilatéral"], "ans": 1, "exp": "Deux vecteurs colinéaires ayant un point commun A impliquent l'alignement de A, B et C."}, {"type": "single", "q": "Si I est le milieu de [AB], quelle égalité vectorielle est vraie pour tout point M ?", "opts": ["MA⃗ + MB⃗ = 2 MI⃗", "MA⃗ + MB⃗ = MI⃗", "MA⃗ − MB⃗ = 2 MI⃗", "AI⃗ + BI⃗ = AB⃗"], "ans": 0, "exp": "MA⃗ + MB⃗ = (MI⃗ + IA⃗) + (MI⃗ + IB⃗) = 2 MI⃗ + 0⃗ = 2 MI⃗."}, {"type": "single", "q": "Simplifie 2(u⃗ + v⃗) − (u⃗ − 3v⃗) :", "opts": ["u⃗ + 5v⃗", "u⃗ − v⃗", "3u⃗ + 5v⃗", "u⃗ + 2v⃗"], "ans": 0, "exp": "2u⃗ + 2v⃗ − u⃗ + 3v⃗ = u⃗ + 5v⃗."}, {"type": "single", "q": "Si AB⃗ = −2 AC⃗, où se situe le point A par rapport à B et C ?", "opts": ["A ∈ [BC]", "B ∈ [AC]", "C ∈ [AB]", "A n'est pas aligné avec B et C"], "ans": 0, "exp": "AB⃗ et AC⃗ sont colinéaires de sens contraires, donc A est entre B et C."}, {"type": "multi", "q": "Quelles conditions traduisent que I est le milieu de [AB] ?", "opts": ["AI⃗ = IB⃗", "IA⃗ + IB⃗ = 0⃗", "AB⃗ = 2 AI⃗", "AI⃗ = −BI⃗"], "ans": [0, 1, 2, 3], "exp": "Toutes ces quatre écritures vectorielles caractérisent le milieu I de [AB]."}, {"type": "multi", "q": "Soit ABC un triangle et I, J les milieux de [AB] et [AC]. Vectoriellement, on a :", "opts": ["IJ⃗ = (1/2) BC⃗", "BC⃗ = 2 IJ⃗", "IJ⃗ et BC⃗ sont colinéaires", "IJ⃗ = BC⃗"], "ans": [0, 1, 2], "exp": "IJ⃗ = IA⃗ + AJ⃗ = (1/2)BA⃗ + (1/2)AC⃗ = (1/2)BC⃗."}, {"type": "multi", "q": "Quels vecteurs sont colinéaires au vecteur u⃗ ?", "opts": ["−3 u⃗", "(1/2) u⃗", "0⃗ (le vecteur nul)", "u⃗ + v⃗ (avec v⃗ non colinéaire à u⃗)"], "ans": [0, 1, 2], "exp": "Le vecteur nul 0⃗ est colinéaire à tout vecteur."}, {"type": "multi", "q": "Si AD⃗ = AB⃗ + AC⃗, alors :", "opts": ["ABDC est un parallélogramme", "BD⃗ = AC⃗", "CD⃗ = AB⃗", "ABCD est un parallélogramme"], "ans": [0, 1, 2], "exp": "Attention à l'ordre des lettres : c'est ABDC (et non ABCD)."}, {"type": "tf", "q": "Deux vecteurs colinéaires ont toujours la même direction.", "ans": true, "exp": "Vrai (pour des vecteurs non nuls)."}, {"type": "tf", "q": "Si u⃗ = −3 v⃗, alors u⃗ et v⃗ ont le même sens.", "ans": false, "exp": "Faux : le coefficient −3 est négatif, donc ils ont des sens contraires."}, {"type": "tf", "q": "Pour tout vecteur u⃗, 0 × u⃗ = 0⃗.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Si AB⃗ = 2 CD⃗, alors la longueur AB vaut la moitié de CD.", "ans": false, "exp": "Faux : AB = 2 × CD."}, {"type": "short", "q": "Simplifie : 3 AB⃗ − 2 AB⃗ + BA⃗.", "keywords": ["0", "0⃗", "vecteur nul"], "model": "0⃗", "exp": "3 AB⃗ − 2 AB⃗ − AB⃗ = 0⃗."}, {"type": "short", "q": "Si MN⃗ = (1/3) PQ⃗, que valent les droites (MN) et (PQ) ?", "keywords": ["parallèles", "paralleles"], "model": "Parallèles", "exp": "Vecteurs colinéaires ⇒ droites parallèles."}, {"type": "short", "q": "Si AB⃗ = 3 AC⃗ et AC = 4 cm, combien mesure AB ?", "keywords": ["12", "12 cm"], "model": "12 cm", "exp": "AB = 3 × 4 = 12 cm."}, {"type": "essay", "q": "Soit ABCD un parallélogramme. Démontre que BA⃗ + BC⃗ = BD⃗ et simplifie AB⃗ + AD⃗ − AC⃗.", "model": "Comme ABCD est un parallélogramme, BA⃗ = CD⃗, donc BA⃗ + BC⃗ = BC⃗ + CD⃗ = BD⃗. De même, AB⃗ + AD⃗ = AC⃗, donc AB⃗ + AD⃗ − AC⃗ = AC⃗ − AC⃗ = 0⃗."}, {"type": "essay", "q": "Soient A, B, C trois points et M, N définis par AM⃗ = 2 AB⃗ et AN⃗ = 2 AC⃗. Démontre vectoriellement que MN⃗ = 2 BC⃗ et conclus.", "model": "MN⃗ = MA⃗ + AN⃗ = −2 AB⃗ + 2 AC⃗ = 2(BA⃗ + AC⃗) = 2 BC⃗. Donc (MN) ∥ (BC) et MN = 2 BC."}, {"type": "essay", "q": "On donne 2 MA⃗ + 3 MB⃗ = 0⃗. Exprime AM⃗ en fonction de AB⃗ et conclus sur la position de M.", "model": "2 MA⃗ + 3(MA⃗ + AB⃗) = 0⃗ ⇒ 5 MA⃗ + 3 AB⃗ = 0⃗ ⇒ 5 AM⃗ = 3 AB⃗ ⇒ AM⃗ = (3/5) AB⃗. M appartient au segment [AB] aux 3/5 à partir de A."}]}, {"id": 12, "theme": "Activités géométriques", "title": "Chapitre 12 : Repérage dans le plan", "duration": "6h", "objectives": ["Calculer les coordonnées d'un vecteur AB⃗, du milieu d'un segment et la distance AB dans un repère orthonormé.", "Utiliser les conditions de colinéarité (xy' − x'y = 0) et d'orthogonalité (xx' + yy' = 0).", "Déterminer l'équation réduite (y = ax + b) ou cartésienne (ax + by + c = 0) d'une droite."], "questions": [{"type": "single", "q": "Si A(x_A ; y_A) et B(x_B ; y_B), quelles sont les coordonnées du vecteur AB⃗ ?", "opts": ["(x_A − x_B ; y_A − y_B)", "(x_B − x_A ; y_B − y_A)", "(x_A + x_B ; y_A + y_B)", "((x_A+x_B)/2 ; (y_A+y_B)/2)"], "ans": 1, "exp": "Extrémité moins origine : AB⃗(x_B − x_A ; y_B − y_A)."}, {"type": "single", "q": "Dans un repère orthonormé, si u⃗(x ; y) et v⃗(x' ; y'), quelle est la condition de colinéarité ?", "opts": ["xx' + yy' = 0", "xy' − x'y = 0", "x + x' = y + y'", "x² + y² = 1"], "ans": 1, "exp": "Déterminant nul : xy' − x'y = 0."}, {"type": "single", "q": "Dans un repère orthonormé, quelle est la condition d'orthogonalité de deux vecteurs u⃗(x ; y) et v⃗(x' ; y') ?", "opts": ["xy' − x'y = 0", "xx' + yy' = 0", "x = y'", "xx' − yy' = 0"], "ans": 1, "exp": "Produit scalaire nul : xx' + yy' = 0."}, {"type": "single", "q": "Quelle est la distance AB dans un repère orthonormé pour A(1 ; 2) et B(4 ; 6) ?", "opts": ["4", "5", "7", "25"], "ans": 1, "exp": "AB⃗(3 ; 4) ; AB = √(3² + 4²) = √25 = 5."}, {"type": "single", "q": "Quel est le milieu I de [AB] pour A(−2 ; 5) et B(6 ; −1) ?", "opts": ["(4 ; 4)", "(2 ; 2)", "(−4 ; 3)", "(2 ; 3)"], "ans": 1, "exp": "I((−2+6)/2 ; (5−1)/2) = (2 ; 2)."}, {"type": "single", "q": "Les droites d'équations y = 2x + 3 et y = 2x − 5 sont :", "opts": ["Perpendiculaires", "Parallèles", "Sécantes en (0 ; 2)", "Confondues"], "ans": 1, "exp": "Elles ont le même coefficient directeur a = 2, donc elles sont parallèles."}, {"type": "multi", "q": "Deux droites d'équations y = a₁x + b₁ et y = a₂x + b₂ dans un repère orthonormé sont perpendiculaires si :", "opts": ["a₁ × a₂ = −1", "a₁ = a₂", "a₂ = −1 / a₁ (pour a₁ ≠ 0)", "b₁ = b₂"], "ans": [0, 2], "exp": "Produit des pentes = −1."}, {"type": "multi", "q": "Soit u⃗(2 ; −3). Quels vecteurs sont colinéaires à u⃗ ?", "opts": ["v⃗(4 ; −6)", "w⃗(−2 ; 3)", "t⃗(6 ; −9)", "z⃗(3 ; 2)"], "ans": [0, 1, 2], "exp": "z⃗(3 ; 2) est orthogonal à u⃗ car 2×3 + (−3)×2 = 0."}, {"type": "multi", "q": "Soit la droite (D) : 2x − y + 4 = 0 :", "opts": ["Son équation réduite est y = 2x + 4", "Son coefficient directeur est 2", "Un vecteur directeur est u⃗(1 ; 2)", "Le point A(1 ; 5) appartient à (D)"], "ans": [0, 1, 2], "exp": "Pour A(1 ; 5) : 2(1) − 5 + 4 = 1 ≠ 0."}, {"type": "multi", "q": "Dans un repère orthonormé, soient M(0 ; 3) et N(4 ; 0) :", "opts": ["MN⃗(4 ; −3)", "MN = 5", "Le milieu de [MN] est (2 ; 1,5)", "OMN est rectangle en O"], "ans": [0, 1, 2, 3], "exp": "√(4² + (−3)²) = 5 ; milieu (2 ; 1,5) ; axes perpendiculaires en O."}, {"type": "tf", "q": "Si AB⃗(−3 ; 4), alors la distance AB dans un repère orthonormé vaut 5.", "ans": true, "exp": "Vrai : √((−3)² + 4²) = √25 = 5."}, {"type": "tf", "q": "Deux vecteurs u⃗(3 ; 6) et v⃗(1 ; 2) sont orthogonaux.", "ans": false, "exp": "Faux : 3×2 − 1×6 = 0, ils sont colinéaires."}, {"type": "tf", "q": "Une droite d'équation x = 5 est parallèle à l'axe des ordonnées.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Si a × a' = −1, les droites y = ax + b et y = a'x + b' sont perpendiculaires dans un repère orthonormé.", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Calcule les coordonnées de AB⃗ avec A(2 ; −3) et B(5 ; 1).", "keywords": ["(3 ; 4)", "(3, 4)"], "model": "(3 ; 4)", "exp": "(5 − 2 ; 1 − (−3)) = (3 ; 4)."}, {"type": "short", "q": "Pour quelle valeur de m les vecteurs u⃗(2 ; 6) et v⃗(3 ; m) sont-ils colinéaires ?", "keywords": ["9"], "model": "9", "exp": "2m − 18 = 0 ⇒ m = 9."}, {"type": "short", "q": "Pour quelle valeur de m les vecteurs u⃗(4 ; 2) et v⃗(m ; −6) sont-ils orthogonaux ?", "keywords": ["3"], "model": "3", "exp": "4m + 2(−6) = 0 ⇒ 4m = 12 ⇒ m = 3."}, {"type": "essay", "q": "Dans un repère orthonormé, on donne A(1 ; 1), B(5 ; 3) et C(3 ; 7). Calcule AB², BC² et AC², puis déduis-en la nature du triangle ABC.", "model": "AB⃗(4 ; 2) ⇒ AB² = 16 + 4 = 20. BC⃗(−2 ; 4) ⇒ BC² = 4 + 16 = 20. AC⃗(2 ; 6) ⇒ AC² = 4 + 36 = 40. Comme AB = BC et AB² + BC² = 40 = AC², ABC est rectangle et isocèle en B."}, {"type": "essay", "q": "Détermine l'équation réduite de la droite (AB) passant par A(2 ; 5) et B(4 ; 9).", "model": "Coefficient directeur a = (9 − 5) / (4 − 2) = 4 / 2 = 2. y = 2x + b ; avec A(2 ; 5) : 5 = 2(2) + b ⇒ b = 1. Équation : y = 2x + 1."}, {"type": "essay", "q": "Détermine l'équation de la droite (Δ) passant par C(2 ; 1) et perpendiculaire à la droite (D) : y = (1/2)x − 3.", "model": "La pente de (D) est a = 1/2. Comme (Δ) ⊥ (D), sa pente a' vérifie (1/2)a' = −1 ⇒ a' = −2. y = −2x + b ; avec C(2 ; 1) : 1 = −2(2) + b ⇒ b = 5. Équation : y = −2x + 5."}]}, {"id": 13, "theme": "Activités géométriques", "title": "Chapitre 13 : Transformations du plan", "duration": "5h", "objectives": ["Reconnaître et construire les images par symétrie axiale, symétrie centrale, translation et rotation.", "Connaître la composée de deux symétries orthogonales d'axes parallèles (translation) ou sécants (rotation).", "Connaître la composée de deux translations ou de deux symétries centrales."], "questions": [{"type": "single", "q": "La composée de deux translations de vecteurs u⃗ et v⃗ est :", "opts": ["Une rotation", "Une translation de vecteur u⃗ + v⃗", "Une symétrie centrale", "Une symétrie axiale"], "ans": 1, "exp": "Enchaîner deux translations revient à effectuer la translation de vecteur somme u⃗ + v⃗."}, {"type": "single", "q": "La composée de deux symétries orthogonales par rapport à deux droites parallèles (d₁) et (d₂) est :", "opts": ["Une symétrie centrale", "Une translation", "Une rotation", "Une homothétie"], "ans": 1, "exp": "Deux réflexions d'axes parallèles équivalent à une translation de vecteur orthogonal aux axes et de longueur 2×distance."}, {"type": "single", "q": "La composée de deux symétries orthogonales par rapport à deux droites sécantes en O formant un angle α est :", "opts": ["Une translation", "Une rotation de centre O et d'angle 2α", "Une symétrie axiale", "L'identité toujours"], "ans": 1, "exp": "Deux réflexions d'axes sécants en O donnent une rotation de centre O et d'angle double (2α)."}, {"type": "single", "q": "La composée de deux symétries centrales de centres distincts O₁ et O₂ est :", "opts": ["Une symétrie centrale", "Une translation de vecteur 2 O₁O₂⃗", "Une rotation de 90°", "Une symétrie axiale"], "ans": 1, "exp": "S_O₂ ∘ S_O₁ est la translation de vecteur 2 O₁O₂⃗."}, {"type": "single", "q": "Si deux droites (d₁) et (d₂) sont perpendiculaires en O, la composée de leurs symétries orthogonales est :", "opts": ["Une translation", "La symétrie centrale de centre O (rotation de 180°)", "L'identité", "Une réflexion"], "ans": 1, "exp": "L'angle entre les axes est 90°, donc la rotation a pour angle 2 × 90° = 180° : c'est la symétrie centrale de centre O."}, {"type": "single", "q": "La composée de deux symétries centrales de même centre O est :", "opts": ["Une translation", "La transformation identité (chaque point reste lui-même)", "Une rotation de 90°", "Une symétrie axiale"], "ans": 1, "exp": "Faire deux demi-tours autour du même centre O ramène au point de départ."}, {"type": "multi", "q": "Quelles transformations du plan sont des isométries (conservent longueurs, angles et aires) ?", "opts": ["Symétrie orthogonale", "Symétrie centrale", "Translation", "Rotation"], "ans": [0, 1, 2, 3], "exp": "Toutes ces quatre transformations sont des isométries."}, {"type": "multi", "q": "Concernant la composée S_(d₂) ∘ S_(d₁) où (d₁) ∥ (d₂) et la distance entre (d₁) et (d₂) vaut 3 cm :", "opts": ["C'est une translation", "La direction du vecteur est perpendiculaire aux deux axes", "La longueur du vecteur de translation vaut 6 cm", "La longueur du vecteur vaut 3 cm"], "ans": [0, 1, 2], "exp": "La distance de translation est le double de l'écartement : 2 × 3 = 6 cm."}, {"type": "multi", "q": "Dans un repère, la translation de vecteur u⃗(a ; b) transforme M(x ; y) en M'(x' ; y') avec :", "opts": ["x' = x + a", "y' = y + b", "x' = x − a", "y' = y − b"], "ans": [0, 1], "exp": "MM'⃗ = u⃗ ⇒ (x' − x ; y' − y) = (a ; b) ⇒ x' = x + a et y' = y + b."}, {"type": "multi", "q": "Dans un repère, la symétrie centrale de centre O(0 ; 0) transforme M(x ; y) en :", "opts": ["M'(−x ; −y)", "L'image par rotation de centre O et d'angle 180°", "M'(y ; x)", "M'(x ; −y)"], "ans": [0, 1], "exp": "M'(x ; −y) est le symétrique par rapport à l'axe des abscisses."}, {"type": "tf", "q": "La translation conserve les longueurs, les angles et l'orientation des figures.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "La symétrie orthogonale conserve les longueurs et les aires.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Deux translations successives de vecteurs opposés u⃗ et −u⃗ donnent la transformation identité.", "ans": true, "exp": "Vrai : u⃗ + (−u⃗) = 0⃗."}, {"type": "tf", "q": "La composée de deux symétries orthogonales d'axes sécants est toujours une translation.", "ans": false, "exp": "Faux : c'est une rotation autour du point d'intersection."}, {"type": "short", "q": "Quel est le symétrique du point A(3 ; −5) par rapport à l'origine O(0 ; 0) ?", "keywords": ["(-3 ; 5)", "(−3 ; 5)", "(-3, 5)"], "model": "(−3 ; 5)", "exp": "On prend les opposés des deux coordonnées."}, {"type": "short", "q": "Quelle est l'image de B(2 ; 4) par la translation de vecteur u⃗(−5 ; 1) ?", "keywords": ["(-3 ; 5)", "(−3 ; 5)", "(-3, 5)"], "model": "(−3 ; 5)", "exp": "(2 − 5 ; 4 + 1) = (−3 ; 5)."}, {"type": "short", "q": "Deux droites (d₁) et (d₂) forment un angle de 35°. Quel est l'angle de la rotation obtenue en composant leurs symétries orthogonales ?", "keywords": ["70", "70°"], "model": "70°", "exp": "2 × 35° = 70°."}, {"type": "essay", "q": "Soient A(2 ; 3) et u⃗(4 ; −1), v⃗(−1 ; 5). Trouve les coordonnées de A₁ image de A par la translation de vecteur u⃗, puis A₂ image de A₁ par la translation de vecteur v⃗. Vérifie avec u⃗ + v⃗.", "model": "A₁(2+4 ; 3−1) = (6 ; 2). A₂(6−1 ; 2+5) = (5 ; 7). Or u⃗ + v⃗ = (3 ; 4), et (2+3 ; 3+4) = (5 ; 7) : on retrouve bien A₂."}, {"type": "essay", "q": "Dans un carré ABCD de centre O, quelle transformation permet de passer du triangle OAB au triangle OBC ? Et du triangle OAB au triangle OCD ?", "model": "Du triangle OAB à OBC : rotation de centre O et d'angle 90° (sens de A vers B vers C). De OAB à OCD : symétrie centrale de centre O (ou rotation de centre O et d'angle 180°)."}, {"type": "essay", "q": "Explique ce qu'on obtient en composant deux symétries centrales de centres A et B (avec A ≠ B), et donne le vecteur si AB = 4 cm.", "model": "On obtient une translation de vecteur 2 AB⃗ (si l'on applique d'abord la symétrie de centre A puis celle de centre B). La longueur du déplacement est 2 × 4 = 8 cm."}]}];
+const STORAGE_KEY = 'maths_3e_cem_keur_madaro_v1';
+const DEFAULT_CLASS = '3e A';
+const DEFAULT_PHONE = '00221776849061';
+
+const state = {
+  view: 'home',
+  lessonId: 1,
+  answers: {},
+  submitted: {},
+  essayGrades: {},
+  student: { name: '', cls: DEFAULT_CLASS, date: new Date().toISOString().slice(0, 10), phone: DEFAULT_PHONE }
+};
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.answers) state.answers = parsed.answers;
+      if (parsed.submitted) state.submitted = parsed.submitted;
+      if (parsed.essayGrades) state.essayGrades = parsed.essayGrades;
+      if (parsed.student) {
+        state.student = Object.assign(state.student, parsed.student);
+        if (!state.student.phone) state.student.phone = DEFAULT_PHONE;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      submitted: state.submitted,
+      essayGrades: state.essayGrades,
+      student: state.student
+    }));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+function normalizeText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isQuestionCorrect(q, userVal) {
+  if (q.type === 'single') return userVal === q.ans;
+  if (q.type === 'tf') return userVal === q.ans;
+  if (q.type === 'multi') {
+    if (!Array.isArray(userVal) || userVal.length === 0) return false;
+    const a = [...userVal].sort((x, y) => x - y);
+    const b = [...q.ans].sort((x, y) => x - y);
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+  if (q.type === 'short') {
+    const norm = normalizeText(userVal);
+    if (!norm) return false;
+    return q.keywords.some(k => norm.includes(normalizeText(k)));
+  }
+  return null;
+}
+
+function computeLessonScore(lessonId) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  const ans = state.answers[lessonId] || {};
+  const eg = state.essayGrades[lessonId] || {};
+  let objScore = 0;
+  let essayScore = 0;
+  lesson.questions.forEach((q, idx) => {
+    if (q.type === 'essay') {
+      essayScore += (typeof eg[idx] === 'number' ? eg[idx] : 0);
+    } else {
+      if (isQuestionCorrect(q, ans[idx])) objScore += 1;
+    }
+  });
+  return { objScore, essayScore, total: objScore + essayScore };
+}
+
+function getAppreciation(score) {
+  if (score >= 16) return 'Très bien — Maîtrise solide du chapitre';
+  if (score >= 13) return 'Bien — Bon travail, quelques points à affiner';
+  if (score >= 10) return 'Assez bien — Résultat satisfaisant, poursuivez vos exercices';
+  return 'À consolider — Relisez le cours et le corrigé détaillé';
+}
+
+function esc(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderSidebar() {
+  const container = document.getElementById('sidebarList');
+  const themes = [...new Set(LESSONS.map(l => l.theme))];
+  let html = '';
+  themes.forEach(theme => {
+    html += `<div class="theme-group"><div class="theme-label">${esc(theme)}</div>`;
+    LESSONS.filter(l => l.theme === theme).forEach(l => {
+      const active = state.view !== 'home' && state.lessonId === l.id ? 'active' : '';
+      const done = state.submitted[l.id];
+      const sc = computeLessonScore(l.id).total;
+      const badge = done
+        ? `<span class="badge badge-done">${sc}/20</span>`
+        : `<span class="badge badge-todo">20 Q</span>`;
+      html += `<button type="button" class="lesson-nav-btn ${active}" data-lesson="${l.id}">
+        <span>Ch${l.id}. ${esc(l.title.replace(/^Chapitre \d+\s*:\s*/, ''))}</span>
+        ${badge}
+      </button>`;
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('.lesson-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lessonId = Number(btn.dataset.lesson);
+      state.view = 'quiz';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+function renderHome() {
+  const completedCount = LESSONS.filter(l => state.submitted[l.id]).length;
+  const totalQ = LESSONS.length * 20;
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Vue d'ensemble — Programme officiel Mathématiques 3e</span>
+      <h2>13 Questionnaires séparés (${totalQ} questions au total)</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.92rem;">
+        Chaque chapitre dispose de son propre questionnaire de <strong>20 questions mixtes</strong> (QCM à choix unique, choix multiples, Vrai/Faux, réponses courtes et démonstrations/rédactions), avec correction automatique et envoi du compte rendu sur WhatsApp.
+        Progression actuelle : <strong>${completedCount} / 13 chapitres validés</strong>.
+      </p>
+    </div>
+    <div class="home-grid">
+  `;
+  LESSONS.forEach(l => {
+    const done = state.submitted[l.id];
+    const sc = computeLessonScore(l.id).total;
+    html += `
+      <div class="lesson-card">
+        <div>
+          <div style="font-size:0.74rem;font-weight:700;color:var(--primary);text-transform:uppercase;">${esc(l.theme)}</div>
+          <h3>${esc(l.title)}</h3>
+          <p>Durée indicative : ${esc(l.duration)} • 20 questions</p>
+          <p style="margin-top:6px;">${done ? `<strong>Score : ${sc} / 20</strong>` : 'Statut : À faire'}</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary" data-open-quiz="${l.id}" style="flex:1;justify-content:center;">Ouvrir</button>
+          <button type="button" class="btn btn-outline" data-open-key="${l.id}">Corrigé</button>
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.querySelectorAll('[data-open-quiz]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openQuiz); state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+  document.querySelectorAll('[data-open-key]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openKey); state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+}
+
+function typeLabel(t) {
+  if (t === 'single') return 'QCM • Choix unique';
+  if (t === 'multi') return 'QCM • Choix multiples';
+  if (t === 'tf') return 'Vrai ou Faux';
+  if (t === 'short') return 'Réponse courte';
+  return 'Réponse rédigée';
+}
+
+function formatUserAnswer(q, val) {
+  if (val === undefined || val === null || val === '' || (Array.isArray(val) && val.length === 0)) return 'Aucune réponse';
+  if (q.type === 'single') return q.opts[val] || 'Aucune réponse';
+  if (q.type === 'multi') return val.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return val === true ? 'Vrai' : 'Faux';
+  return String(val);
+}
+
+function formatCorrectAnswer(q) {
+  if (q.type === 'single') return q.opts[q.ans];
+  if (q.type === 'multi') return q.ans.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return q.ans ? 'Vrai' : 'Faux';
+  return q.model;
+}
+
+function buildReportText(lesson) {
+  const sc = computeLessonScore(lesson.id);
+  const ans = state.answers[lesson.id] || {};
+  const lines = [
+    '=== COMPTE RENDU MATHÉMATIQUES 3E (CEM KEUR MADARO) ===',
+    `Élève : ${state.student.name || 'Non renseigné'}`,
+    `Classe : ${state.student.cls}`,
+    `Matière : Mathématiques 3e (Prof. M. Diaw)`,
+    `Chapitre : ${lesson.title}`,
+    `Date : ${state.student.date}`,
+    `Note : ${sc.total} / 20 (Objectif : ${sc.objScore}/17, Rédaction : ${sc.essayScore}/3)`,
+    `Appréciation : ${getAppreciation(sc.total)}`,
+    '',
+    '--- DÉTAIL DES RÉPONSES ---'
+  ];
+  lesson.questions.forEach((q, idx) => {
+    const u = formatUserAnswer(q, ans[idx]);
+    const c = formatCorrectAnswer(q);
+    if (q.type === 'essay') {
+      const g = (state.essayGrades[lesson.id] || {})[idx] || 0;
+      lines.push(`Q${idx+1} [Rédigée - ${g}/1 pt] : ${u}`);
+    } else {
+      const ok = isQuestionCorrect(q, ans[idx]);
+      lines.push(`Q${idx+1} [${ok ? 'JUSTE 1pt' : 'FAUX 0pt'}] : Réponse = ${u}${ok ? '' : ' | Attendu = ' + c}`);
+    }
+  });
+  return lines.join('\n');
+}
+
+function renderQuiz() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  const ans = state.answers[lesson.id] || {};
+  const isSub = !!state.submitted[lesson.id];
+  const answeredCount = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const pct = Math.round((answeredCount / 20) * 100);
+
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">${esc(lesson.theme)} • Durée : ${esc(lesson.duration)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <ul class="obj-list">${lesson.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+    </div>
+    <div class="progress-meta">
+      <span>Progression : <strong>${answeredCount} / 20</strong> questions renseignées</span>
+      <span>Barème : <strong>20 points</strong> (1 pt / question)</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+
+  if (isSub) {
+    const sc = computeLessonScore(lesson.id);
+    const report = buildReportText(lesson);
+    const phoneDigits = (state.student.phone || '').replace(/\D/g, '').replace(/^00/, '');
+    const waUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(report)}`;
+    html += `
+      <div class="score-panel">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--primary-dark);text-transform:uppercase;">Résultat du questionnaire</div>
+        <div class="score-big">${sc.total} / 20</div>
+        <div style="margin:4px 0 8px;font-weight:600;">${esc(getAppreciation(sc.total))}</div>
+        <div style="font-size:0.86rem;color:var(--muted);">Questions auto-corrigées (Q1–Q17) : <strong>${sc.objScore} / 17</strong> • Questions rédigées (Q18–Q20, auto-évaluées ci-dessous) : <strong>${sc.essayScore} / 3</strong></div>
+        <div class="report-box" id="reportPreview">${esc(report)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a class="btn btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener">Envoyer mes résultats sur WhatsApp</a>
+          <button type="button" class="btn btn-secondary" id="btnCopyReport">Copier le compte rendu</button>
+          <button type="button" class="btn btn-outline" id="btnResetLesson">Refaire ce questionnaire</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">Note : Le bouton WhatsApp prépare votre message ; vous devez ensuite appuyer sur « Envoyer » dans WhatsApp.</p>
+      </div>
+    `;
+  }
+
+  lesson.questions.forEach((q, idx) => {
+    const val = ans[idx];
+    let cardCls = 'q-card';
+    let ok = null;
+    if (isSub && q.type !== 'essay') {
+      ok = isQuestionCorrect(q, val);
+      cardCls += ok ? ' correct' : ' wrong';
+    }
+    html += `<div class="${cardCls}" data-qidx="${idx}">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} / 20 (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>`;
+
+    if (q.type === 'single') {
+      q.opts.forEach((opt, oi) => {
+        const checked = val === oi ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'multi') {
+      const arr = Array.isArray(val) ? val : [];
+      q.opts.forEach((opt, oi) => {
+        const checked = arr.includes(oi) ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="checkbox" data-multi="${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'tf') {
+      [true, false].forEach(b => {
+        const checked = val === b ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${b}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${b ? 'Vrai' : 'Faux'}</span>
+        </label>`;
+      });
+    } else if (q.type === 'short') {
+      html += `<input type="text" class="short-input" data-short="${idx}" value="${esc(val || '')}" placeholder="Saisissez votre réponse courte ici..." ${isSub ? 'disabled' : ''}>`;
+    } else {
+      html += `<textarea class="essay-input" data-essay="${idx}" placeholder="Rédigez votre réponse complète et justifiée ici..." ${isSub ? 'disabled' : ''}>${esc(val || '')}</textarea>`;
+    }
+
+    if (isSub) {
+      if (q.type === 'essay') {
+        const eg = (state.essayGrades[lesson.id] || {})[idx] ?? 0;
+        html += `<div class="feedback-box">
+          <strong>Réponse attendue :</strong> ${esc(q.model)}
+          <div class="self-grade-row">
+            <span>Auto-évaluation (ou note du professeur) :</span>
+            ${[0, 0.5, 1].map(pt => `<button type="button" class="mini-btn ${eg === pt ? 'selected' : ''}" data-egrade="${idx}" data-pt="${pt}">${pt} pt</button>`).join('')}
+          </div>
+        </div>`;
+      } else {
+        html += `<div class="feedback-box ${ok ? '' : 'bad'}">
+          <strong>${ok ? 'Bonne réponse (+1 pt)' : 'Réponse incorrecte (0 pt)'}</strong> — Attendu : <em>${esc(formatCorrectAnswer(q))}</em><br>
+          <span>${esc(q.exp)}</span>
+        </div>`;
+      }
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-secondary" id="btnFooterPrev" ${lesson.id <= 1 ? 'disabled' : ''}>← Chapitre précédent</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      ${!isSub ? `<button type="button" class="btn btn-primary" id="btnSubmitQuiz">Valider et corriger (${answeredCount}/20)</button>` : `<button type="button" class="btn btn-outline" id="btnGoKey">Voir le Corrigé complet</button>`}
+    </div>
+    <button type="button" class="btn btn-secondary" id="btnFooterNext" ${lesson.id >= LESSONS.length ? 'disabled' : ''}>Chapitre suivant →</button>
+  </div>`;
+
+  document.getElementById('mainContent').innerHTML = html;
+
+  if (!isSub) {
+    lesson.questions.forEach((q, idx) => {
+      if (q.type === 'single' || q.type === 'tf') {
+        document.querySelectorAll(`input[name="q_${lesson.id}_${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            state.answers[lesson.id][idx] = q.type === 'tf' ? (inp.value === 'true') : Number(inp.value);
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'multi') {
+        document.querySelectorAll(`input[data-multi="${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            const checked = [...document.querySelectorAll(`input[data-multi="${idx}"]:checked`)].map(c => Number(c.value));
+            state.answers[lesson.id][idx] = checked;
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'short') {
+        const el = document.querySelector(`input[data-short="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      } else {
+        const el = document.querySelector(`textarea[data-essay="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      }
+    });
+  } else {
+    document.querySelectorAll('[data-egrade]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.egrade);
+        const pt = Number(btn.dataset.pt);
+        if (!state.essayGrades[lesson.id]) state.essayGrades[lesson.id] = {};
+        state.essayGrades[lesson.id][qIdx] = pt;
+        saveState();
+        renderAll();
+      });
+    });
+    const copyBtn = document.getElementById('btnCopyReport');
+    if (copyBtn) copyBtn.addEventListener('click', () => {
+      const txt = buildReportText(lesson);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Compte rendu copié !')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    });
+    const resetBtn = document.getElementById('btnResetLesson');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      delete state.submitted[lesson.id];
+      delete state.answers[lesson.id];
+      delete state.essayGrades[lesson.id];
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const subBtn = document.getElementById('btnSubmitQuiz');
+  if (subBtn) subBtn.addEventListener('click', () => {
+    state.submitted[lesson.id] = true;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  const goKey = document.getElementById('btnGoKey');
+  if (goKey) goKey.addEventListener('click', () => { state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.getElementById('btnFooterPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+  document.getElementById('btnFooterNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+}
+
+function updateProgressOnly(lesson) {
+  const ans = state.answers[lesson.id] || {};
+  const count = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const fill = document.querySelector('.progress-fill');
+  if (fill) fill.style.width = `${Math.round((count / 20) * 100)}%`;
+  const meta = document.querySelector('.progress-meta span strong');
+  if (meta) meta.textContent = `${count} / 20`;
+  const sub = document.getElementById('btnSubmitQuiz');
+  if (sub) sub.textContent = `Valider et corriger (${count}/20)`;
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('Compte rendu copié !'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function renderKey() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Corrigé détaillé &amp; Barème • ${esc(lesson.theme)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">Barème total : <strong>20 points</strong> (1 point par question) • Conforme au GP et au GU Mathématiques 3e.</p>
+    </div>
+  `;
+  lesson.questions.forEach((q, idx) => {
+    html += `<div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>
+      <div class="feedback-box">
+        <strong>Réponse attendue :</strong> ${esc(formatCorrectAnswer(q))}<br>
+        ${q.exp ? `<span>${esc(q.exp)}</span>` : ''}
+      </div>
+    </div>`;
+  });
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-primary" id="btnBackToQuiz">← Retour au questionnaire</button>
+  </div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.getElementById('btnBackToQuiz').addEventListener('click', () => { state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+}
+
+function renderAll() {
+  renderSidebar();
+  if (state.view === 'home') renderHome();
+  else if (state.view === 'key') renderKey();
+  else renderQuiz();
+  document.getElementById('btnPrev').disabled = (state.view === 'home' || state.lessonId <= 1);
+  document.getElementById('btnNext').disabled = (state.view === 'home' || state.lessonId >= LESSONS.length);
+  document.getElementById('btnKey').disabled = (state.view === 'home');
+}
+
+loadSaved();
+
+document.getElementById('stuName').value = state.student.name;
+document.getElementById('stuClass').value = state.student.cls;
+document.getElementById('stuDate').value = state.student.date;
+document.getElementById('profPhone').value = state.student.phone;
+
+['stuName', 'stuClass', 'stuDate', 'profPhone'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => {
+    if (id === 'stuName') state.student.name = e.target.value;
+    if (id === 'stuClass') state.student.cls = e.target.value;
+    if (id === 'stuDate') state.student.date = e.target.value;
+    if (id === 'profPhone') state.student.phone = e.target.value;
+    saveState();
+  });
+});
+
+document.getElementById('btnHome').addEventListener('click', () => { state.view = 'home'; renderAll(); });
+document.getElementById('btnPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); } });
+document.getElementById('btnNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); } });
+document.getElementById('btnKey').addEventListener('click', () => {
+  state.view = state.view === 'key' ? 'quiz' : 'key';
+  renderAll();
+});
+
+renderAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVT 4ème — Questionnaires par Leçon (CEM Keur Madaro • M. Diaw)</title>
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --surface: #ffffff;
+    --surface-alt: #f8faf9;
+    --primary: #146c43;
+    --primary-dark: #0d4d30;
+    --primary-light: #e6f4ec;
+    --accent: #b45309;
+    --accent-light: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dce5df;
+    --danger: #b91c1c;
+    --danger-light: #fee2e2;
+    --success: #15803d;
+    --success-light: #dcfce7;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header.inst-header {
+    background: linear-gradient(135deg, #0d4d30, #146c43);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .inst-top {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  .inst-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 4px 0 2px;
+  }
+  .inst-sub {
+    font-size: 0.9rem;
+    opacity: 0.95;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, transform 0.1s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-light:hover { background: rgba(255,255,255,0.26); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-whatsapp { background: #16a34a; color: #fff; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .layout {
+    max-width: 1240px;
+    margin: 20px auto;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { order: 2; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+  .sidebar h2 {
+    font-size: 1rem;
+    margin: 0 0 12px;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .theme-group { margin-bottom: 14px; }
+  .theme-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 10px 0 6px;
+    letter-spacing: 0.03em;
+  }
+  .lesson-nav-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson-nav-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+  .lesson-nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-done { background: var(--success-light); color: var(--success); }
+  .lesson-nav-btn.active .badge-done { background: #fff; color: var(--primary-dark); }
+  .badge-todo { background: #e2e8f0; color: #475569; }
+  .lesson-nav-btn.active .badge-todo { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .student-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field-group input, .field-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .lesson-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lesson-card h3 { margin: 4px 0; font-size: 0.98rem; color: var(--primary-dark); }
+  .lesson-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+  .lesson-header {
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .lesson-header .theme-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .lesson-header h2 { margin: 4px 0 6px; font-size: 1.25rem; }
+  .obj-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .progress-wrap {
+    margin: 12px 0 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .q-card.correct { border-color: #86efac; background: #f0fdf4; }
+  .q-card.wrong { border-color: #fca5a5; background: #fef2f2; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-num { font-weight: 700; color: var(--primary-dark); font-size: 0.92rem; }
+  .q-type {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .q-text { font-weight: 600; margin-bottom: 10px; font-size: 0.96rem; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    background: var(--surface-alt);
+    font-size: 0.92rem;
+  }
+  .opt-label:hover { border-color: var(--primary); background: var(--primary-light); }
+  .opt-label input { margin-top: 3px; accent-color: var(--primary); }
+  .short-input, .essay-input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .essay-input { min-height: 78px; resize: vertical; }
+
+  .feedback-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+  }
+  .feedback-box.bad { border-left-color: var(--danger); }
+
+  .score-panel {
+    background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+    border: 2px solid #86efac;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .score-big {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+  .report-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.84rem;
+    white-space: pre-wrap;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 10px 0;
+  }
+  .self-grade-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.84rem;
+  }
+  .mini-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+  .mini-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .actions-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<header class="inst-header">
+  <div class="header-inner">
+    <div>
+      <div class="inst-top">République du Sénégal • IA Thiès • IEF Thiès Département • CEM Keur Madaro</div>
+      <div class="inst-title">SVT 4ème — Questionnaires séparés par leçon</div>
+      <div class="inst-sub">Professeur : Monsieur Diaw • Programme officiel (GP &amp; GU) • 13 leçons × 20 questions</div>
+    </div>
+    <div class="nav-bar">
+      <button type="button" class="btn btn-light" id="btnHome">Accueil</button>
+      <button type="button" class="btn btn-light" id="btnPrev">Précédent</button>
+      <button type="button" class="btn btn-light" id="btnNext">Suivant</button>
+      <button type="button" class="btn btn-light" id="btnKey">Corrigé</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar card">
+    <h2>Programme SVT 4ème (13 Leçons)</h2>
+    <div id="sidebarList"></div>
+  </aside>
+
+  <main>
+    <section class="card" style="margin-bottom:16px;">
+      <div class="student-bar">
+        <div class="field-group">
+          <label for="stuName">Nom et Prénom de l'élève</label>
+          <input type="text" id="stuName" placeholder="Ex. : Aminata Diallo">
+        </div>
+        <div class="field-group">
+          <label for="stuClass">Classe</label>
+          <select id="stuClass">
+            <option value="4ème A">4ème A</option>
+<option value="4ème B">4ème B</option>
+<option value="4ème C">4ème C</option>
+<option value="4ème D">4ème D</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="stuDate">Date</label>
+          <input type="date" id="stuDate">
+        </div>
+        <div class="field-group">
+          <label for="profPhone">WhatsApp du Professeur</label>
+          <input type="tel" id="profPhone" placeholder="00221776849061">
+        </div>
+      </div>
+    </section>
+
+    <section id="mainContent" class="card"></section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const LESSONS = [{"id": 1, "theme": "Thème 1 : Environnement", "title": "Leçon 1 : Les ressources naturelles et leur gestion durable", "duration": "04 heures", "objectives": ["Définir la notion de ressource naturelle", "Classifier les ressources naturelles (renouvelables / non renouvelables)", "Proposer des modes de gestion durable des ressources naturelles"], "questions": [{"type": "single", "q": "Qu'est-ce qu'une ressource naturelle ?", "opts": ["Un objet fabriqué en usine", "Une richesse fournie par la nature que l'Homme utilise pour satisfaire ses besoins", "Un déchet plastique", "Uniquement l'argent"], "ans": 1, "exp": "Une ressource naturelle est un élément issu du milieu naturel exploité par l'Homme (eau, sol, forêt, minerais, énergies...)."}, {"type": "single", "q": "Laquelle de ces ressources est RENOUVELABLE si elle est bien gérée ?", "opts": ["Le pétrole", "Le fer", "L'énergie solaire et les forêts", "Les phosphates"], "ans": 2, "exp": "L'énergie solaire est inépuisable et les forêts se régénèrent si l'exploitation respecte leur renouvellement."}, {"type": "single", "q": "Parmi ces ressources, laquelle est NON RENOUVELABLE (épuisable à l'échelle humaine) ?", "opts": ["Le vent (énergie éolienne)", "Le gaz naturel et le pétrole", "L'eau de pluie", "Le soleil"], "ans": 1, "exp": "Les combustibles fossiles (pétrole, gaz, charbon) et les minerais mettent des millions d'années à se former."}, {"type": "single", "q": "Que signifie la « gestion durable » des ressources naturelles ?", "opts": ["Tout consommer le plus vite possible", "Exploiter les ressources pour répondre aux besoins actuels sans compromettre ceux des générations futures", "Interdire toute utilisation de l'eau", "Détruire les réserves naturelles"], "ans": 1, "exp": "La gestion durable concilie besoins présents, préservation des écosystèmes et avenir des générations futures."}, {"type": "single", "q": "Quelle ressource est indispensable à la vie et menacée par le gaspillage et la pollution ?", "opts": ["L'eau douce", "Le ciment", "Le plastique", "L'aluminium"], "ans": 0, "exp": "L'eau douce (nappes, fleuves) doit être économisée et protégée contre les pollutions."}, {"type": "single", "q": "Quel type d'énergie propre et renouvelable est particulièrement abondant au Sénégal ?", "opts": ["L'énergie solaire", "L'énergie nucléaire", "Le charbon de terre", "La glace polaire"], "ans": 0, "exp": "Le Sénégal bénéficie d'un fort ensoleillement favorable aux centrales et panneaux solaires."}, {"type": "multi", "q": "Cochez les ressources naturelles NON RENOUVELABLES :", "opts": ["Le pétrole", "Les phosphates", "Le fer et l'or", "L'énergie éolienne (vent)"], "ans": [0, 1, 2], "exp": "Pétrole, phosphates et minerais métalliques sont des stocks limités non renouvelables."}, {"type": "multi", "q": "Cochez les ressources naturelles RENOUVELABLES :", "opts": ["L'énergie solaire", "Le vent", "Les ressources halieutiques (poissons) gérées avec repos biologique", "Les forêts gérées par reboisement"], "ans": [0, 1, 2, 3], "exp": "Solaire, vent, poissons et forêts sont renouvelables sous réserve d'une gestion responsable."}, {"type": "multi", "q": "Cochez les pratiques qui favorisent la gestion durable des ressources :", "opts": ["Le repos biologique en pêche maritime", "Le reboisement et l'économie de bois de chauffe (foyers améliorés)", "L'irrigation au goutte-à-goutte pour économiser l'eau", "La coupe abusive de la mangrove"], "ans": [0, 1, 2], "exp": "Repos biologique, foyers améliorés et goutte-à-goutte préservent poissons, forêts et eau."}, {"type": "multi", "q": "Quelles menaces pèsent sur les ressources halieutiques (poissons) au Sénégal ?", "opts": ["La surpêche", "La capture de poissons juvéniles (mailles trop petites)", "La pollution marine", "Le respect des périodes de repos biologique"], "ans": [0, 1, 2], "exp": "Surpêche, filets non réglementaires et pollution réduisent les stocks de poissons."}, {"type": "tf", "q": "Une ressource renouvelable peut tout de même disparaître si elle est surexploitée (ex. : surpêche ou déforestation).", "ans": true, "exp": "Vrai. Si on prélève plus vite que la capacité de régénération, la ressource s'épuise."}, {"type": "tf", "q": "Le pétrole et le gaz naturel se reforment en quelques mois dans le sous-sol.", "ans": false, "exp": "Faux. Leur formation prend des millions d'années."}, {"type": "tf", "q": "L'utilisation de foyers améliorés ou du gaz domestique aide à réduire la déforestation.", "ans": true, "exp": "Vrai. Cela diminue la coupe d'arbres pour le charbon de bois."}, {"type": "tf", "q": "La gestion durable ne concerne que les pays riches.", "ans": false, "exp": "Faux. Elle concerne tous les pays et chaque citoyen."}, {"type": "short", "q": "Comment qualifie-t-on une ressource dont les stocks s'épuisent définitivement après exploitation (ex. : pétrole) ?", "keywords": ["non renouvelable", "épuisable"], "model": "Une ressource non renouvelable."}, {"type": "short", "q": "Citez deux énergies renouvelables exploitables au Sénégal.", "keywords": ["solaire", "éolienne", "vent", "soleil", "hydraulique", "biomasse"], "model": "L'énergie solaire et l'énergie éolienne."}, {"type": "short", "q": "Comment appelle-t-on la période d'arrêt de la pêche permettant aux poissons de se reproduire ?", "keywords": ["repos biologique", "biologique"], "model": "Le repos biologique."}, {"type": "essay", "q": "Expliquez la différence entre une ressource renouvelable et une ressource non renouvelable en donnant deux exemples pour chacune.", "model": "Une ressource renouvelable se régénère naturellement à l'échelle humaine (ex. : forêts, énergie solaire, poissons). Une ressource non renouvelable existe en quantité limitée et met des millions d'années à se former (ex. : pétrole, phosphates, or)."}, {"type": "essay", "q": "Sur la côte sénégalaise, les pêcheurs constatent une diminution des prises de poissons. Proposez trois mesures de gestion durable.", "model": "1) Instaurer et respecter le repos biologique pendant la reproduction. 2) Interdire les filets à petites mailles capturant les juvéniles. 3) Lutter contre la pêche illicite et la pollution côtière."}, {"type": "essay", "q": "Comment l'école et les élèves peuvent-ils contribuer à la gestion durable de l'eau et de l'énergie ?", "model": "Fermer les robinets après usage et réparer les fuites ; éteindre les lumières et ventilateurs en sortant des salles ; sensibiliser l'entourage à l'économie d'eau et d'électricité."}]}, {"id": 2, "theme": "Thème 2 : Fonctions de nutrition", "title": "Leçon 2 : La digestion et l'absorption intestinale chez l'espèce humaine", "duration": "10 heures", "objectives": ["Identifier les organes du tube digestif et les glandes digestives", "Expliquer la digestion mécanique et chimique (notion d'enzyme et conditions d'action)", "Expliquer le mécanisme et l'importance de l'absorption intestinale"], "questions": [{"type": "single", "q": "Quel est le trajet exact des aliments dans le tube digestif humain ?", "opts": ["Bouche → Œsophage → Estomac → Intestin grêle → Gros intestin → Anus", "Bouche → Estomac → Œsophage → Gros intestin → Intestin grêle", "Bouche → Trachée → Poumons → Estomac", "Estomac → Bouche → Intestin grêle → Anus"], "ans": 0, "exp": "Le tube digestif suit : bouche, œsophage, estomac, intestin grêle, gros intestin et anus."}, {"type": "single", "q": "Qu'est-ce qu'une enzyme digestive (ex. : amylase salivaire) ?", "opts": ["Un os de la mâchoire", "Une substance protéique présente dans les sucs digestifs qui accélère la transformation des aliments en nutriments", "Un microbe dangereux", "Une vitamine"], "ans": 1, "exp": "Les enzymes découpent chimiquement les grosses molécules alimentaires en petits nutriments solubles."}, {"type": "single", "q": "À quelle température optimale agit généralement une enzyme digestive humaine comme l'amylase salivaire ?", "opts": ["0 °C", "37 °C (température du corps)", "100 °C", "-10 °C"], "ans": 1, "exp": "À 37 °C l'activité enzymatique est maximale ; à 0 °C elle est bloquée et à 100 °C l'enzyme est détruite."}, {"type": "single", "q": "En quel nutriment simple l'amidon est-il transformé au terme de la digestion ?", "opts": ["En acides aminés", "En glucose", "En sels minéraux", "En dioxyde de carbone"], "ans": 1, "exp": "L'amidon (glucide complexe) est digéré en maltose puis en glucose."}, {"type": "single", "q": "En quels nutriments simples les protides sont-ils transformés lors de la digestion ?", "opts": ["En glucose", "En acides aminés", "En glycérol", "En eau iodée"], "ans": 1, "exp": "Les enzymes gastriques et pancréatiques transforment les protides en acides aminés."}, {"type": "single", "q": "À quel niveau du tube digestif se fait l'essentiel de l'absorption des nutriments dans le sang ?", "opts": ["Dans l'œsophage", "Dans l'intestin grêle (grâce aux villosités intestinales)", "Dans la bouche", "Dans le gros intestin uniquement"], "ans": 1, "exp": "La paroi interne de l'intestin grêle possède des millions de villosités très vascularisées qui absorbent les nutriments."}, {"type": "multi", "q": "Cochez les organes qui sont des GLANDES DIGESTIVES annexes (ne reçoivent pas directement les aliments mais sécrètent des sucs) :", "opts": ["Les glandes salivaires", "Le foie (qui produit la bile)", "Le pancréas (suc pancréatique)", "L'œsophage"], "ans": [0, 1, 2], "exp": "Glandes salivaires, foie et pancréas déversent leurs sécrétions dans le tube digestif."}, {"type": "multi", "q": "Cochez les transformations MÉCANIQUES de la digestion :", "opts": ["La mastication par les dents", "Le brassage des aliments par l'estomac", "La déglutition et le péristaltisme", "L'hydrolyse de l'amidon par l'amylase"], "ans": [0, 1, 2], "exp": "Mastication, brassage et mouvements musculaires sont mécaniques ; l'action des enzymes est chimique."}, {"type": "multi", "q": "Quelles caractéristiques de l'intestin grêle facilitent l'absorption intestinale ?", "opts": ["Très grande longueur (environ 6 à 7 mètres)", "Nombreux replis et millions de villosités augmentant la surface d'échange", "Paroi très fine", "Riche réseau de capillaires sanguins et chylifères"], "ans": [0, 1, 2, 3], "exp": "Grande surface, finesse de la paroi et forte vascularisation optimisent le passage dans le sang."}, {"type": "multi", "q": "Cochez les nutriments issus de la digestion qui passent dans le sang ou la lymphe :", "opts": ["Le glucose", "Les acides aminés", "Les acides gras et le glycérol", "L'eau, les sels minéraux et les vitamines"], "ans": [0, 1, 2, 3], "exp": "Eau, sels minéraux et vitamines sont déjà assimilables ; glucides, protides et lipides sont transformés en glucose, acides aminés, acides gras et glycérol."}, {"type": "tf", "q": "La bile produite par le foie contient des enzymes qui digèrent directement les protéines.", "ans": false, "exp": "Faux. La bile ne contient pas d'enzymes ; elle émulsionne les graisses pour faciliter l'action des lipases."}, {"type": "tf", "q": "Une enzyme est spécifique : l'amylase agit sur l'amidon mais pas sur les protéines.", "ans": true, "exp": "Vrai. Chaque enzyme agit sur un substrat précis."}, {"type": "tf", "q": "Bouillir de la salive à 100 °C détruit définitivement l'amylase salivaire.", "ans": true, "exp": "Vrai. La chaleur élevée dénature les enzymes."}, {"type": "tf", "q": "L'absorption intestinale correspond au rejet des déchets par l'anus.", "ans": false, "exp": "Faux. L'absorption est le passage des nutriments de l'intestin grêle vers le sang et la lymphe."}, {"type": "short", "q": "Comment appelle-t-on les petits replis en forme de doigts qui tapissent l'intérieur de l'intestin grêle ?", "keywords": ["villosité", "villosités"], "model": "Les villosités intestinales."}, {"type": "short", "q": "Quel nutriment final obtient-on après digestion complète des protéines ?", "keywords": ["acide aminé", "acides aminés", "acides amines"], "model": "Les acides aminés."}, {"type": "short", "q": "Quelle glande produit la bile qui émulsionne les lipides ?", "keywords": ["foie"], "model": "Le foie."}, {"type": "essay", "q": "Dans un tube à essai contenant de l'empois d'amidon + salive fraîche à 37 °C, l'amidon disparaît et du sucre réducteur apparaît. Dans un second tube avec de l'empois d'amidon + salive bouillie à 37 °C, l'amidon reste intact. Quelle conclusion tirez-vous ?", "model": "L'amylase salivaire transforme l'amidon en sucre à 37 °C, mais l'ébullition détruit l'enzyme et bloque la digestion chimique."}, {"type": "essay", "q": "Expliquez pourquoi une personne à qui l'on retire une grande partie de l'intestin grêle risque de maigrir même si elle mange bien.", "model": "L'intestin grêle est le lieu principal de l'absorption des nutriments vers le sang. Si sa surface (villosités) est réduite, les nutriments sont moins bien absorbés et ne nourrissent pas suffisamment l'organisme."}, {"type": "essay", "q": "Citez deux bonnes habitudes d'hygiène alimentaire qui facilitent la digestion.", "model": "1) Bien mâcher les aliments (mastication) pour faciliter l'action des enzymes. 2) Manger à heures régulières, éviter les excès de graisses et boire suffisamment d'eau."}]}, {"id": 3, "theme": "Thème 2 : Fonctions de nutrition", "title": "Leçon 3 : Le sang : composition et maladies du sang", "duration": "04 heures", "objectives": ["Identifier les composantes du sang (plasma, globules rouges, globules blancs, plaquettes)", "Expliquer le rôle de chaque constituant sanguin", "Identifier quelques maladies du sang (anémie, drépanocytose, leucémie, hémophilie)"], "questions": [{"type": "single", "q": "Quelle est la partie liquide jaunâtre du sang dans laquelle baignent les cellules sanguines ?", "opts": ["L'hémoglobine", "Le plasma", "La lymphe solide", "Les plaquettes"], "ans": 1, "exp": "Le plasma représente environ 55 % du volume sanguin et transporte nutriments, déchets et hormones."}, {"type": "single", "q": "Quel constituant du sang donne sa couleur rouge et transporte le dioxygène grâce à l'hémoglobine ?", "opts": ["Les globules blancs (leucocytes)", "Les globules rouges (hématies)", "Les plaquettes (thrombocytes)", "Le plasma"], "ans": 1, "exp": "Les globules rouges contiennent l'hémoglobine qui fixe et transporte le dioxygène."}, {"type": "single", "q": "Quel est le rôle principal des globules blancs (leucocytes) ?", "opts": ["Coaguler le sang", "Défendre l'organisme contre les microbes et infections", "Transporter le glucose", "Colorer la peau"], "ans": 1, "exp": "Les globules blancs assurent l'immunité (phagocytose, production d'anticorps)."}, {"type": "single", "q": "Quel constituant du sang intervient pour arrêter un saignement (coagulation) lors d'une blessure ?", "opts": ["Les globules rouges", "Les plaquettes sanguines", "L'urée", "Les acides aminés"], "ans": 1, "exp": "Les plaquettes forment un clou plaquettaire et déclenchent la coagulation."}, {"type": "single", "q": "Comment appelle-t-on la maladie caractérisée par une diminution du taux d'hémoglobine ou du nombre de globules rouges (fatigue, pâleur) ?", "opts": ["La drépanocytose uniquement", "L'anémie", "Le paludisme", "L'hypertension"], "ans": 1, "exp": "L'anémie (souvent liée à un manque de fer ou au paludisme) réduit le transport du dioxygène."}, {"type": "single", "q": "Quelle maladie héréditaire du sang fréquente en Afrique déforme les globules rouges en forme de faucille ?", "opts": ["L'hémophilie", "La drépanocytose (anémie falciforme)", "Le choléra", "La leucémie"], "ans": 1, "exp": "Dans la drépanocytose, une anomalie de l'hémoglobine déforme les hématies en croissant/faucille."}, {"type": "multi", "q": "Cochez les éléments figurés (cellules ou fragments cellulaires) du sang observables sur un frottis sanguin au microscope :", "opts": ["Les globules rouges (hématies, sans noyau chez l'Homme)", "Les globules blancs (leucocytes, avec noyau)", "Les plaquettes sanguines", "Les villosités intestinales"], "ans": [0, 1, 2], "exp": "Un frottis montre hématies anucléées, leucocytes nucléés et petites plaquettes."}, {"type": "multi", "q": "Cochez les maladies du sang étudiées en SVT 4e :", "opts": ["L'anémie", "La drépanocytose", "La leucémie", "L'hémophilie"], "ans": [0, 1, 2, 3], "exp": "Anémie, drépanocytose, leucémie (cancer des globules blancs) et hémophilie (défaut de coagulation) sont des maladies du sang."}, {"type": "multi", "q": "Quelles substances sont dissoutes et transportées par le plasma sanguin ?", "opts": ["Les nutriments (glucose, acides aminés, sels minéraux)", "Les déchets (urée, une partie du CO₂)", "L'eau", "Les os"], "ans": [0, 1, 2], "exp": "Le plasma transporte l'eau, les nutriments, les déchets, les protéines et les hormones."}, {"type": "multi", "q": "Quelles mesures aident à prévenir l'anémie nutritionnelle ?", "opts": ["Consommer des aliments riches en fer (viande, poisson, haricots, feuilles vertes)", "Traiter les parasitoses (paludisme, vers intestinaux)", "Faire un bilan sanguin en cas de fatigue persistante", "Ne jamais manger de légumes ni de protéines"], "ans": [0, 1, 2], "exp": "Alimentation riche en fer/vitamines et lutte contre les parasites préviennent l'anémie."}, {"type": "tf", "q": "Les globules rouges humains adultes possèdent un gros noyau.", "ans": false, "exp": "Faux. Les hématies des mammifères n'ont pas de noyau, ce qui laisse plus de place à l'hémoglobine."}, {"type": "tf", "q": "La sédimentation d'un sang rendu incoagulable sépare le plasma en haut et les cellules sanguines en bas.", "ans": true, "exp": "Vrai. On observe ~55 % de plasma clair en haut et ~45 % d'éléments figurés en bas."}, {"type": "tf", "q": "L'hémophilie est une maladie dans laquelle le sang coagule beaucoup trop vite.", "ans": false, "exp": "Faux. Chez l'hémophile, le sang coagule mal, provoquant des hémorragies prolongées."}, {"type": "tf", "q": "La drépanocytose est une maladie génétique héréditaire (non contagieuse).", "ans": true, "exp": "Vrai. Elle se transmet des parents aux enfants et ne s'attrape pas par contact."}, {"type": "short", "q": "Quelle protéine riche en fer contenue dans les globules rouges fixe le dioxygène ?", "keywords": ["hémoglobine", "hemoglobine"], "model": "L'hémoglobine."}, {"type": "short", "q": "Quel composant liquide du sang représente environ 55 % du volume sanguin ?", "keywords": ["plasma"], "model": "Le plasma."}, {"type": "short", "q": "Quelle maladie du sang se caractérise par une multiplication anormale des globules blancs ?", "keywords": ["leucémie", "leucemie"], "model": "La leucémie."}, {"type": "essay", "q": "Un élève souffrant d'anémie se sent très fatigué et essoufflé au moindre effort. Expliquez scientifiquement pourquoi.", "model": "L'anémie correspond à un manque de globules rouges ou d'hémoglobine. Le sang transporte donc moins de dioxygène vers les muscles et les organes, qui manquent d'énergie, provoquant fatigue et essoufflement."}, {"type": "essay", "q": "Expliquez pourquoi un malade drépanocytaire peut souffrir de crises douloureuses dans les os ou les articulations.", "model": "En cas de manque d'oxygène ou de déshydratation, ses globules rouges se déforment en faucille rigide. Ils circulent mal, bouchent les petits vaisseaux sanguins (capillaires) et privent les tissus d'oxygène, ce qui déclenche de fortes douleurs."}, {"type": "essay", "q": "Présentez dans une courte synthèse (4 lignes) les 4 constituants du sang et le rôle principal de chacun.", "model": "1) Le plasma transporte les nutriments et les déchets. 2) Les globules rouges transportent le dioxygène grâce à l'hémoglobine. 3) Les globules blancs défendent l'organisme contre les microbes. 4) Les plaquettes assurent la coagulation du sang lors d'une plaie."}]}, {"id": 4, "theme": "Thème 2 : Fonctions de nutrition", "title": "Leçon 4 : La circulation et le rôle du sang", "duration": "04 heures", "objectives": ["Identifier les organes de l'appareil circulatoire (cœur, artères, veines, capillaires)", "Décrire le fonctionnement du cœur et la double circulation (petite et grande)", "Expliquer le rôle du sang dans l'organisme"], "questions": [{"type": "single", "q": "Quel organe musculaire creux joue le rôle de pompe pour propulser le sang dans tout le corps ?", "opts": ["Le poumon", "Le cœur", "Le foie", "L'estomac"], "ans": 1, "exp": "Le cœur se contracte rythmiquement pour faire circuler le sang."}, {"type": "single", "q": "Comment appelle-t-on les vaisseaux sanguins qui conduisent le sang DU cœur VERS les organes ?", "opts": ["Les veines", "Les artères", "Les trachées", "Les bronches"], "ans": 1, "exp": "Les artères partent du cœur (ventricules) vers les organes ; les veines ramènent le sang au cœur."}, {"type": "single", "q": "Où s'effectuent les échanges de nutriments, de dioxygène et de déchets entre le sang et les cellules des organes ?", "opts": ["Dans les grosses artères uniquement", "Au niveau des capillaires sanguins (vaisseaux très fins à paroi mince)", "Dans l'œsophage", "Dans les oreillettes"], "ans": 1, "exp": "Les capillaires ont une paroi très fine permettant les échanges avec les tissus."}, {"type": "single", "q": "Dans quel sens circule le sang dans le cœur pour éviter tout reflux ?", "opts": ["Ventricule → Oreillette", "Oreillette → Ventricule → Artère (sens unique grâce aux valvules)", "Artère → Ventricule → Veine", "Dans les deux sens librement"], "ans": 1, "exp": "Les valvules cardiaques imposent un sens unique : veines → oreillettes → ventricules → artères."}, {"type": "single", "q": "Quel est le trajet de la « petite circulation » (circulation pulmonaire) ?", "opts": ["Cœur gauche → Organes → Cœur droit", "Cœur droit (ventricule droit) → Poumons (rechargement en O₂) → Cœur gauche (oreillette gauche)", "Cœur → Estomac → Cœur", "Reins → Foie → Cerveau"], "ans": 1, "exp": "La petite circulation envoie le sang pauvre en O₂ aux poumons pour se réoxygéner."}, {"type": "single", "q": "Quel est le rôle de la « grande circulation » (circulation générale) ?", "opts": ["Envoyer le sang riche en O₂ du cœur gauche vers tous les organes et ramener le sang chargé de CO₂ au cœur droit", "Uniquement rafraîchir le sang", "Digérer l'amidon", "Produire l'urine uniquement"], "ans": 0, "exp": "La grande circulation distribue O₂ et nutriments à tout le corps via l'aorte."}, {"type": "multi", "q": "Cochez les quatre cavités du cœur humain :", "opts": ["Oreillette droite", "Ventricule droit", "Oreillette gauche", "Ventricule gauche"], "ans": [0, 1, 2, 3], "exp": "Le cœur comprend deux oreillettes (en haut) et deux ventricules (en bas)."}, {"type": "multi", "q": "Cochez les trois grandes phases d'une révolution cardiaque (battement du cœur) :", "opts": ["Systole auriculaire (contraction des oreillettes)", "Systole ventriculaire (contraction des ventricules)", "Diastole générale (relâchement et remplissage)", "Digestion gastrique"], "ans": [0, 1, 2], "exp": "Un cycle cardiaque dure environ 0,8 s : systole auriculaire, systole ventriculaire, diastole."}, {"type": "multi", "q": "Cochez les caractéristiques des VEINES par rapport aux artères :", "opts": ["Ramènent le sang vers le cœur", "Paroi moins épaisse et moins élastique", "Possèdent souvent des valvules anti-reflux (surtout aux jambes)", "Envoient toujours le sang du cœur vers les poumons"], "ans": [0, 1, 2], "exp": "Les veines ramènent le sang au cœur sous faible pression et ont des valvules."}, {"type": "multi", "q": "Quels rôles essentiels assure la circulation sanguine ?", "opts": ["Transport du dioxygène des poumons aux organes", "Transport des nutriments de l'intestin grêle aux cellules", "Transport des déchets (CO₂, urée) vers les organes éliminateurs", "Défense immunitaire et maintien de la température corporelle"], "ans": [0, 1, 2, 3], "exp": "Le sang assure transport respiratoire, nutritif, excréteur, immunitaire et thermique."}, {"type": "tf", "q": "Le cœur droit et le cœur gauche communiquent directement chez l'adulte sain pour mélanger le sang.", "ans": false, "exp": "Faux. Une cloison étanche sépare le cœur droit (sang pauvre en O₂) du cœur gauche (sang riche en O₂)."}, {"type": "tf", "q": "La paroi du ventricule gauche est plus épaisse que celle du ventricule droit car il propulse le sang dans tout le corps.", "ans": true, "exp": "Vrai. La grande circulation demande une plus forte pression que la petite circulation."}, {"type": "tf", "q": "Toutes les artères transportent du sang riche en dioxygène.", "ans": false, "exp": "Faux. L'artère pulmonaire part du cœur droit et transporte du sang pauvre en O₂ vers les poumons."}, {"type": "tf", "q": "Le pouls correspond à l'onde de choc ressentie dans une artère à chaque contraction du cœur.", "ans": true, "exp": "Vrai. On le mesure facilement au poignet ou au cou."}, {"type": "short", "q": "Quelle grosse artère part du ventricule gauche pour distribuer le sang oxygéné à tout le corps ?", "keywords": ["aorte"], "model": "L'aorte."}, {"type": "short", "q": "Comment appelle-t-on les clapets du cœur qui empêchent le sang de revenir en arrière ?", "keywords": ["valvule", "valvules"], "model": "Les valvules."}, {"type": "short", "q": "Comment nomme-t-on la phase de repos/relâchement du muscle cardiaque ?", "keywords": ["diastole"], "model": "La diastole."}, {"type": "essay", "q": "Expliquez la différence entre une artère, une veine et un capillaire (sens du sang et structure).", "model": "L'artère conduit le sang du cœur vers les organes et a une paroi épaisse et élastique. La veine ramène le sang des organes vers le cœur et a une paroi plus mince (avec valvules). Le capillaire est un vaisseau microscopique à paroi très fine reliant artérioles et veinules où se font les échanges."}, {"type": "essay", "q": "Pourquoi l'homme possède-t-il une double circulation (petite et grande circulation) ?", "model": "La petite circulation permet au sang de passer par les poumons pour rejeter le CO₂ et se charger en O₂. La grande circulation permet ensuite d'envoyer ce sang oxygéné à haute pression vers tous les organes du corps, sans mélange entre sang oxygéné et sang désoxygéné."}, {"type": "essay", "q": "Lors d'un match de football, le rythme cardiaque d'un élève passe de 70 à 140 battements par minute. Expliquez l'utilité de cette accélération.", "model": "Les muscles en effort consomment beaucoup plus de dioxygène et de nutriments et produisent plus de CO₂. L'accélération du cœur augmente le débit sanguin pour approvisionner rapidement les muscles et évacuer les déchets."}]}, {"id": 5, "theme": "Thème 2 : Fonctions de nutrition", "title": "Leçon 5 : Pression artérielle et maladies cardiovasculaires", "duration": "04 heures", "objectives": ["Définir la pression artérielle et connaître ses valeurs normales", "Identifier les variations normales de la pression artérielle", "Expliquer les causes, conséquences et moyens de prévention des maladies cardiovasculaires"], "questions": [{"type": "single", "q": "Qu'est-ce que la pression artérielle (tension artérielle) ?", "opts": ["La quantité de sucre dans le sang", "La force exercée par le sang sur la paroi des artères", "La température du cœur", "Le nombre de globules blancs"], "ans": 1, "exp": "La pression artérielle mesure la pression du sang contre la paroi des artères."}, {"type": "single", "q": "Quel appareil médical utilise-t-on pour mesurer la pression artérielle ?", "opts": ["Un microscope", "Un tensiomètre (sphygmomanomètre)", "Un thermomètre", "Une éprouvette"], "ans": 1, "exp": "Le tensiomètre mesure la pression maximale (systolique) et minimale (diastolique)."}, {"type": "single", "q": "Quelles sont les valeurs normales moyennes de la pression artérielle chez un adulte au repos ?", "opts": ["Environ 12/8 cm de mercure (120/80 mmHg)", "25/15 cmHg", "4/2 cmHg", "0/0 cmHg"], "ans": 0, "exp": "Une tension normale au repos est d'environ 12/8 (120/80 mmHg)."}, {"type": "single", "q": "Comment appelle-t-on une élévation anormale et durable de la pression artérielle (ex. : ≥ 14/9 au repos) ?", "opts": ["L'hypotension", "L'hypertension artérielle (HTA)", "L'anémie", "La diarrhée"], "ans": 1, "exp": "L'hypertension artérielle fatigue le cœur et fragilise les vaisseaux sanguins."}, {"type": "single", "q": "Qu'est-ce que l'athérosclérose (artériosclérose) ?", "opts": ["Une maladie des poumons", "Le dépôt de plaques de graisses (cholestérol) sur la paroi interne des artères qui les rétrécit", "Une fracture du bras", "Une infection par un ver"], "ans": 1, "exp": "Les plaques d'athérome rétrécissent les artères et peuvent provoquer infarctus ou AVC."}, {"type": "single", "q": "Qu'est-ce qu'un infarctus du myocarde (crise cardiaque) ?", "opts": ["L'obstruction d'une artère coronaire privant une partie du muscle cardiaque d'oxygène", "Un rhume banal", "Une indigestion légère", "Une piqûre d'insecte"], "ans": 0, "exp": "Si une artère coronaire est bouchée par un caillot, le muscle cardiaque n'est plus irrigué."}, {"type": "multi", "q": "Cochez les facteurs qui font varier NORMALEMENT la pression artérielle au cours d'une journée :", "opts": ["L'effort physique (sport)", "Les émotions fortes ou le stress", "L'âge et le sommeil (baisse pendant le sommeil)", "La couleur du stylo"], "ans": [0, 1, 2], "exp": "Effort, stress, âge et repos modifient physiologiquement la tension."}, {"type": "multi", "q": "Cochez les principaux facteurs de RISQUE des maladies cardiovasculaires :", "opts": ["Consommation excessive de sel, de graisses saturées et de sucre", "Tabagisme et alcool", "Sédentarité (manque d'exercice physique)", "Pratique régulière du sport et alimentation équilibrée"], "ans": [0, 1, 2], "exp": "Tabac, excès de sel/graisses, stress chronique et sédentarité favorisent HTA et infarctus."}, {"type": "multi", "q": "Cochez les graves conséquences possibles d'une hypertension non traitée :", "opts": ["Accident vasculaire cérébral (AVC)", "Infarctus du myocarde (crise cardiaque)", "Insuffisance cardiaque ou rénale", "Amélioration de la vue"], "ans": [0, 1, 2], "exp": "L'HTA non contrôlée expose à l'AVC, l'infarctus et l'atteinte des reins."}, {"type": "multi", "q": "Cochez les règles d'hygiène de vie protégeant l'appareil cardiovasculaire :", "opts": ["Réduire la consommation de sel et de fritures/graisses animales", "Pratiquer une activité physique régulière", "Éviter le tabac et gérer le stress", "Manger très salé tous les soirs"], "ans": [0, 1, 2], "exp": "Activité physique, alimentation peu salée/peu grasse et absence de tabac protègent le cœur."}, {"type": "tf", "q": "Une pression artérielle de 12/8 signifie que la pression systolique est de 12 cmHg et la diastolique de 8 cmHg.", "ans": true, "exp": "Vrai. 12 correspond à la contraction ventriculaire et 8 au relâchement."}, {"type": "tf", "q": "Le tabac n'a aucun effet sur les artères et le cœur.", "ans": false, "exp": "Faux. La nicotine rétrécit les artères, augmente la tension et favorise les caillots."}, {"type": "tf", "q": "Pendant un effort physique, la pression artérielle augmente temporairement de façon normale.", "ans": true, "exp": "Vrai. Elle revient à la normale après la récupération."}, {"type": "tf", "q": "L'AVC (accident vasculaire cérébral) est dû à l'obstruction ou à la rupture d'un vaisseau sanguin dans le cerveau.", "ans": true, "exp": "Vrai. Il peut entraîner une paralysie ou la mort."}, {"type": "short", "q": "Quel appareil permet de mesurer la pression artérielle ?", "keywords": ["tensiomètre", "tensiometre"], "model": "Le tensiomètre."}, {"type": "short", "q": "Quelle substance minérale consommée en excès favorise l'hypertension artérielle ?", "keywords": ["sel", "sodium"], "model": "Le sel (chlorure de sodium)."}, {"type": "short", "q": "Quel sigle désigne l'obstruction ou la rupture d'un vaisseau dans le cerveau ?", "keywords": ["avc"], "model": "L'AVC (Accident Vasculaire Cérébral)."}, {"type": "essay", "q": "Expliquez comment le dépôt de graisses dans les artères (athérosclérose) peut provoquer une hypertension et un infarctus.", "model": "Les plaques de graisses rétrécissent le diamètre des artères et les rendent rigides, obligeant le cœur à pomper plus fort (hypertension). Si un caillot finit par boucher complètement une artère du cœur, le sang n'irrigue plus le muscle cardiaque, causant un infarctus."}, {"type": "essay", "q": "Un adulte a une tension mesurée à 17/10 au repos à plusieurs reprises. De quoi souffre-t-il et quels trois conseils d'hygiène de vie lui donnez-vous en plus de consulter un médecin ?", "model": "Il souffre d'hypertension artérielle. Conseils : 1) Diminuer fortement le sel et les graisses. 2) Pratiquer une activité physique modérée et régulière (marche). 3) Arrêter le tabac/alcool et suivre strictement le traitement médical."}, {"type": "essay", "q": "Pourquoi est-il important de pratiquer un sport régulier dès le collège pour la santé du cœur ?", "model": "L'exercice physique régulier muscle le cœur, améliore la souplesse des artères, aide à maintenir un poids normal et réduit les risques d'hypertension et de maladies cardiovasculaires."}]}, {"id": 6, "theme": "Thème 3 : Fonction de reproduction", "title": "Leçon 6 : La puberté et le rôle des organes génitaux", "duration": "04 heures", "objectives": ["Identifier les transformations morphologiques, physiologiques et psychologiques à la puberté", "Identifier les organes génitaux mâles et femelles et leur rôle (gamètes et hormones)", "Décrire les phases du cycle menstruel chez la femme"], "questions": [{"type": "single", "q": "Qu'est-ce que la puberté ?", "opts": ["La fin de la vie", "La période de transition de l'enfance à l'adolescence marquée par le fonctionnement des organes reproducteurs", "Une maladie infectieuse", "La digestion des graisses"], "ans": 1, "exp": "À la puberté, le corps devient capable de se reproduire et les caractères sexuels secondaires apparaissent."}, {"type": "single", "q": "Quel est le nom des cellules reproductrices (gamètes) produites par les testicules chez l'homme ?", "opts": ["Les ovules", "Les spermatozoïdes", "Les globules rouges", "Les spores"], "ans": 1, "exp": "Les testicules produisent les spermatozoïdes de façon continue à partir de la puberté."}, {"type": "single", "q": "Quel est le nom des glandes génitales femelles qui produisent les ovules et les hormones féminines ?", "opts": ["L'utérus", "Les ovaires", "Les trompes", "Le vagin"], "ans": 1, "exp": "Les ovaires produisent les ovules (gamètes femelles) et des hormones (œstrogènes, progestérone)."}, {"type": "single", "q": "Quelle est la durée moyenne d'un cycle menstruel régulier chez la femme ?", "opts": ["7 jours", "28 jours", "90 jours", "365 jours"], "ans": 1, "exp": "Un cycle dure en moyenne 28 jours (du 1er jour des règles au jour précédant les règles suivantes)."}, {"type": "single", "q": "Au cours d'un cycle de 28 jours, vers quel jour se produit généralement l'ovulation (libération d'un ovule par l'ovaire) ?", "opts": ["Le 1er jour", "Le 14e jour", "Le 28e jour", "Le 3e jour"], "ans": 1, "exp": "L'ovulation a lieu environ 14 jours avant la fin du cycle (donc vers J14 pour un cycle de 28 jours)."}, {"type": "single", "q": "À quoi correspondent les règles (menstruations) ?", "opts": ["À une blessure accidentelle", "À l'élimination de la couche superficielle de la muqueuse utérine (endomètre) en l'absence de fécondation", "À la libération d'un bébé", "À une maladie du sang"], "ans": 1, "exp": "S'il n'y a pas eu fécondation, la muqueuse utérine épaissie se détache et s'écoule par le vagin."}, {"type": "multi", "q": "Cochez les caractères sexuels secondaires qui apparaissent à la puberté chez le GARÇON :", "opts": ["Mue de la voix (voix plus grave)", "Pilosité (visage, aisselles, pubis)", "Développement musculaire et premières éjaculations", "Développement des seins et apparition des règles"], "ans": [0, 1, 2], "exp": "Voix grave, barbe/pilosité, carrure et éjaculations marquent la puberté masculine."}, {"type": "multi", "q": "Cochez les caractères sexuels secondaires et signes de la puberté chez la FILLE :", "opts": ["Développement des seins", "Élargissement du bassin", "Apparition de la pilosité (pubis, aisselles) et des premières règles", "Mue de la voix très grave"], "ans": [0, 1, 2], "exp": "Développement mammaire, bassin élargi, pilosité et ménarche (1ères règles) caractérisent la puberté féminine."}, {"type": "multi", "q": "Quels sont les deux rôles principaux des testicules et des ovaires ?", "opts": ["Produire les gamètes (spermatozoïdes ou ovules)", "Sécréter des hormones sexuelles (testostérone ; œstrogènes et progestérone)", "Digérer les protéines", "Filtrer l'urine"], "ans": [0, 1], "exp": "Les gonades ont une double fonction : production de gamètes et sécrétion hormonale."}, {"type": "multi", "q": "Cochez les deux grandes phases du cycle utérin / ovarien (cycle de 28 jours) :", "opts": ["Phase folliculaire (J1 à J14, incluant les règles de J1 à J5 et la maturation d'un follicule)", "Ovulation vers le 14e jour", "Phase lutéale (J14 à J28, préparation de l'utérus par le corps jaune)", "Phase de germination"], "ans": [0, 1, 2], "exp": "Phase pré-ovulatoire (folliculaire), ovulation (J14) et phase post-ovulatoire (lutéale) rythment le cycle."}, {"type": "tf", "q": "Les spermatozoïdes sont produits dans la prostate.", "ans": false, "exp": "Faux. Ils sont produits dans les testicules ; la prostate et les vésicules séminales produisent le liquide séminal."}, {"type": "tf", "q": "L'utérus est l'organe creux et musculeux où se développe le futur bébé pendant la grossesse.", "ans": true, "exp": "Vrai. Sa muqueuse se prépare à chaque cycle à accueillir un éventuel embryon."}, {"type": "tf", "q": "À la puberté, l'adolescent connaît aussi des changements psychologiques (besoin d'autonomie, émotions nouvelles).", "ans": true, "exp": "Vrai. La puberté est à la fois physique, physiologique et psychologique."}, {"type": "tf", "q": "La testostérone est l'hormone sexuelle produite par les ovaires.", "ans": false, "exp": "Faux. La testostérone est produite par les testicules."}, {"type": "short", "q": "Comment appelle-t-on l'expulsion d'un ovule par l'ovaire au milieu du cycle ?", "keywords": ["ovulation"], "model": "L'ovulation."}, {"type": "short", "q": "Dans quel organe femelle se forment les ovules ?", "keywords": ["ovaire", "ovaires"], "model": "Les ovaires."}, {"type": "short", "q": "Quelle hormone mâle est produite par les testicules ?", "keywords": ["testostérone", "testosterone"], "model": "La testostérone."}, {"type": "essay", "q": "Expliquez pourquoi une jeune fille doit respecter une hygiène corporelle rigoureuse pendant la période des règles.", "model": "Pendant les règles, l'écoulement de sang favorise le développement de microbes. Une toilette intime régulière à l'eau propre et le changement fréquent des protections hygiéniques préviennent les infections génitales et les mauvaises odeurs."}, {"type": "essay", "q": "Décrivez le double rôle des ovaires chez la femme.", "model": "1) Rôle exocrine : ils produisent et libèrent un ovule à chaque cycle (ovulation). 2) Rôle endocrine : ils sécrètent dans le sang les hormones sexuelles (œstrogènes et progestérone) qui déclenchent les caractères sexuels féminins et préparent l'utérus."}, {"type": "essay", "q": "Une jeune fille a eu le premier jour de ses règles le 3 mars. Son cycle dure 28 jours. À quelle date approximative aura lieu son ovulation ? Justifiez.", "model": "Le 1er jour des règles correspond au jour 1 du cycle. L'ovulation se produit vers le 14e jour, soit 3 + 13 = le 16 mars environ."}]}, {"id": 7, "theme": "Thème 3 : Fonction de reproduction", "title": "Leçon 7 : De la fécondation à l'accouchement", "duration": "06 heures", "objectives": ["Expliquer la fécondation et la formation de la cellule-œuf", "Expliquer la nidation et le développement de l'embryon puis du fœtus (rôle du placenta)", "Décrire les étapes de l'accouchement et l'importance de l'allaitement"], "questions": [{"type": "single", "q": "Où a lieu normalement la fécondation (rencontre entre le spermatozoïde et l'ovule) chez la femme ?", "opts": ["Dans l'estomac", "Dans le tiers supérieur de la trompe de Fallope", "Dans le vagin", "Dans l'ovaire uniquement"], "ans": 1, "exp": "Les spermatozoïdes remontent l'utérus jusque dans les trompes où l'un d'eux féconde l'ovule."}, {"type": "single", "q": "Comment appelle-t-on l'implantation de l'embryon dans la muqueuse épaisse de l'utérus environ 7 jours après la fécondation ?", "opts": ["L'ovulation", "La nidation", "La menstruation", "La parturition"], "ans": 1, "exp": "La nidation fixe l'embryon dans l'endomètre utérin et marque le début réel de la grossesse."}, {"type": "single", "q": "Quel organe d'échange relie le fœtus à la mère (via le cordon ombilical) pour lui apporter dioxygène et nutriments ?", "opts": ["L'ovaire", "Le placenta", "Le rein", "L'estomac"], "ans": 1, "exp": "Le placenta assure les échanges nutritifs et respiratoires entre le sang maternel et le sang fœtal sans mélange direct."}, {"type": "single", "q": "Quelle poche remplie de liquide protège le fœtus contre les chocs et les variations de température pendant la grossesse ?", "opts": ["La poche des eaux (liquide amniotique)", "La panse", "La vésicule biliaire", "L'aorte"], "ans": 0, "exp": "Le liquide amniotique amortit les chocs et permet les mouvements du fœtus."}, {"type": "single", "q": "Quelle est la durée normale d'une grossesse humaine ?", "opts": ["3 mois", "Environ 9 mois (38 à 40 semaines)", "18 mois", "21 jours"], "ans": 1, "exp": "La gestation humaine dure environ 9 mois."}, {"type": "single", "q": "Quelles sont les trois étapes de l'accouchement dans l'ordre chronologique ?", "opts": ["Expulsion du placenta → Naissance → Contractions", "Dilatation du col (et perte des eaux) → Expulsion du bébé → Délivrance (expulsion du placenta)", "Nidation → Fécondation → Ovulation", "Délivrance → Dilatation → Expulsion"], "ans": 1, "exp": "L'accouchement comprend : 1) dilatation du col, 2) expulsion du nouveau-né, 3) délivrance (placenta)."}, {"type": "multi", "q": "Cochez les substances qui traversent le placenta de la MÈRE vers le FŒTUS :", "opts": ["Dioxygène (O₂) et nutriments (glucose, acides aminés, sels minéraux)", "Certains anticorps protecteurs", "Malheureusement aussi : alcool, nicotine et certains virus/médicaments", "Les globules rouges maternels en bloc"], "ans": [0, 1, 2], "exp": "Le placenta laisse passer O₂, nutriments et anticorps, mais aussi des substances toxiques (alcool, drogues)."}, {"type": "multi", "q": "Cochez les signes habituels d'un début de grossesse :", "opts": ["Arrêt des règles (aménorrhée)", "Nausées matinales et fatigue", "Gonflement et sensibilité des seins", "Test de grossesse positif"], "ans": [0, 1, 2, 3], "exp": "L'absence de règles est le premier signe d'alerte, confirmé par un test et une consultation."}, {"type": "multi", "q": "Pourquoi le suivi prénatal (CPN) au poste de santé est-il indispensable pendant la grossesse ?", "opts": ["Surveiller la croissance du fœtus et la santé de la mère", "Dépister et traiter l'anémie, l'hypertension ou le paludisme", "Préparer un accouchement sécurisé en structure de santé", "Empêcher la respiration du bébé"], "ans": [0, 1, 2], "exp": "Les consultations prénatales réduisent fortement les risques pour la mère et l'enfant."}, {"type": "multi", "q": "Cochez les avantages de l'allaitement maternel exclusif durant les 6 premiers mois :", "opts": ["Aliment complet, chaud et toujours propre", "Contient des anticorps protégeant le bébé des infections", "Renforce le lien affectif mère-enfant", "Coûte très cher en lait industriel"], "ans": [0, 1, 2], "exp": "Le lait maternel est l'aliment idéal, gratuit et protecteur pour le nourrisson."}, {"type": "tf", "q": "Dans l'utérus, le sang de la mère et le sang du fœtus se mélangent directement.", "ans": false, "exp": "Faux. Ils sont séparés par la fine membrane du placenta à travers laquelle se font les échanges."}, {"type": "tf", "q": "On parle d'embryon durant les 2 premiers mois, puis de fœtus à partir du 3e mois lorsque les organes sont formés.", "ans": true, "exp": "Vrai. Le fœtus grandit et achève la maturation de ses organes jusqu'à la naissance."}, {"type": "tf", "q": "Une femme enceinte peut fumer et boire de l'alcool sans danger pour le fœtus.", "ans": false, "exp": "Faux. Alcool et tabac traversent le placenta et nuisent gravement au développement du fœtus."}, {"type": "tf", "q": "La délivrance correspond à l'expulsion du placenta après la naissance du bébé.", "ans": true, "exp": "Vrai. C'est la troisième et dernière phase de l'accouchement."}, {"type": "short", "q": "Comment appelle-t-on le lieu exact où l'ovule est fécondé par le spermatozoïde ?", "keywords": ["trompe", "trompes"], "model": "La trompe (de Fallope)."}, {"type": "short", "q": "Quel organe relie le fœtus au placenta ?", "keywords": ["cordon", "ombilical"], "model": "Le cordon ombilical."}, {"type": "short", "q": "Comment nomme-t-on l'implantation de l'embryon dans la paroi de l'utérus ?", "keywords": ["nidation"], "model": "La nidation."}, {"type": "essay", "q": "Expliquez le rôle du placenta durant la grossesse (apports et évacuation des déchets).", "model": "Le placenta est une surface d'échange riche en vaisseaux sanguins : il permet au dioxygène et aux nutriments (glucose, acides aminés, vitamines) de passer du sang de la mère vers le fœtus, et aux déchets du fœtus (CO₂, urée) de passer vers le sang maternel pour être éliminés."}, {"type": "essay", "q": "Résumez brièvement les trois étapes de l'accouchement.", "model": "1) Dilatation : contractions utérines régulières ouvrant le col de l'utérus et rupture de la poche des eaux. 2) Expulsion : poussées permettant la sortie du bébé par le vagin. 3) Délivrance : expulsion du placenta et des membranes environ 15 à 30 minutes après."}, {"type": "essay", "q": "Pourquoi déconseille-t-on fortement l'automédication et la consommation d'alcool à une femme enceinte ?", "model": "Parce que de nombreux médicaments et l'alcool traversent la barrière placentaire et peuvent provoquer des malformations, un retard de croissance ou des lésions du cerveau chez le fœtus."}]}, {"id": 8, "theme": "Thème 3 : Fonction de reproduction", "title": "Leçon 8 : Comment éviter la grossesse ?", "duration": "02 heures", "objectives": ["Expliquer le principe de l'abstinence et de la contraception", "Identifier les principales méthodes contraceptives (naturelles, mécaniques, chimiques/hormonales)", "Distinguer contraception et protection contre les IST"], "questions": [{"type": "single", "q": "Qu'est-ce que la contraception ?", "opts": ["Une méthode pour provoquer une grossesse", "L'ensemble des moyens utilisés pour éviter temporairement et de manière réversible une grossesse lors de rapports sexuels", "Une opération qui rend définitivement malade", "Un examen de sang"], "ans": 1, "exp": "La contraception empêche la fécondation ou la nidation de façon réversible."}, {"type": "single", "q": "Quelle est la seule méthode fiable à 100 % pour un(e) adolescent(e) d'éviter à la fois une grossesse précoce et les IST ?", "opts": ["Le retrait", "L'abstinence sexuelle", "Le calcul approximatif des jours", "Boire de l'eau glacée"], "ans": 1, "exp": "L'abstinence sexuelle (absence de rapports sexuels) protège à 100 % contre grossesses et IST."}, {"type": "single", "q": "Quelle méthode contraceptive mécanique protège AUSSI contre les Infections Sexuellement Transmissibles (IST / VIH) ?", "opts": ["La pilule contraceptive", "Le préservatif (masculin ou féminin)", "L'implant sous-cutané", "Le dispositif intra-utérin (stérilet)"], "ans": 1, "exp": "Le préservatif forme une barrière étanche bloquant spermatozoïdes et agents infectieux."}, {"type": "single", "q": "Comment agit principalement la pilule contraceptive ou l'implant hormonal ?", "opts": ["En bloquant l'ovulation et en épaississant la glaire cervicale", "En détruisant l'estomac", "En remplaçant le préservatif contre le VIH", "En augmentant le nombre d'ovules"], "ans": 0, "exp": "Les contraceptifs hormonaux empêchent l'ovulation."}, {"type": "single", "q": "Quel dispositif en forme de T placé dans l'utérus par un professionnel de santé empêche la fécondation ou la nidation ?", "opts": ["Le préservatif masculin", "Le stérilet (DIU : dispositif intra-utérin)", "La pilule du lendemain", "La courbe de température"], "ans": 1, "exp": "Le DIU (stérilet) est une méthode de longue durée posée par un médecin ou une sage-femme."}, {"type": "single", "q": "Pourquoi les méthodes « naturelles » (calendrier / Ogino, retrait) ont-elles un taux d'échec élevé chez les jeunes ?", "opts": ["Parce que les cycles menstruels sont souvent irréguliers et la date d'ovulation varie", "Parce qu'elles coûtent trop cher", "Parce qu'elles bloquent les règles", "Parce qu'elles protègent des IST"], "ans": 0, "exp": "L'ovulation peut se décaler sous l'effet du stress ou d'un cycle irrégulier."}, {"type": "multi", "q": "Cochez les méthodes contraceptives MÉCANIQUES (barrières) :", "opts": ["Le préservatif masculin", "Le préservatif féminin", "Le diaphragme", "La pilule orale"], "ans": [0, 1, 2], "exp": "Préservatifs et diaphragme forment une barrière physique empêchant la rencontre des gamètes."}, {"type": "multi", "q": "Cochez les méthodes contraceptives HORMONALES / CHIMIQUES :", "opts": ["La pilule contraceptive", "Les implants sous-cutanés et contraceptifs injectables", "Les spermicides", "L'abstinence"], "ans": [0, 1, 2], "exp": "Pilules, implants, injectables et spermicides utilisent des hormones ou substances chimiques."}, {"type": "multi", "q": "Quels avantages présente l'espacement des naissances (planification familiale) ?", "opts": ["Préserver la santé de la mère et réduire les risques liés aux grossesses rapprochées", "Assurer une meilleure nutrition et un meilleur suivi à chaque enfant", "Éviter les grossesses précoces chez les jeunes filles scolarisées", "Empêcher définitivement toute famille d'avoir des enfants"], "ans": [0, 1, 2], "exp": "La planification familiale protège la santé maternelle et infantile."}, {"type": "multi", "q": "Cochez les affirmations exactes sur la contraception :", "opts": ["Le préservatif est à usage unique", "La pilule ne protège pas contre le VIH/SIDA", "Un avis médical (sage-femme ou médecin) aide à choisir une méthode adaptée", "Les contraceptifs hormonaux protègent contre toutes les IST"], "ans": [0, 1, 2], "exp": "Seul le préservatif protège contre les IST ; pilule et implant ne protègent pas des infections."}, {"type": "tf", "q": "La pilule contraceptive protège contre le SIDA et les autres IST.", "ans": false, "exp": "Faux. Seul le préservatif assure une protection contre les IST."}, {"type": "tf", "q": "L'abstinence consiste à s'abstenir volontairement de rapports sexuels.", "ans": true, "exp": "Vrai. C'est la méthode la plus sûre pour les adolescents."}, {"type": "tf", "q": "Un préservatif masculin peut être lavé et réutilisé plusieurs fois.", "ans": false, "exp": "Faux. Un préservatif est strictement à usage unique."}, {"type": "tf", "q": "La contraception permet aux couples d'espacer les naissances selon leur choix.", "ans": true, "exp": "Vrai. Elle favorise la santé de la mère et de l'enfant."}, {"type": "short", "q": "Quel moyen contraceptif protège à la fois contre une grossesse non désirée et contre les IST ?", "keywords": ["préservatif", "preservatif", "condom"], "model": "Le préservatif (masculin ou féminin)."}, {"type": "short", "q": "Comment appelle-t-on le refus volontaire d'avoir des rapports sexuels avant la maturité ou le mariage ?", "keywords": ["abstinence"], "model": "L'abstinence."}, {"type": "short", "q": "Quel dispositif médical placé dans l'utérus empêche une grossesse pendant plusieurs années ?", "keywords": ["stérilet", "sterilet", "diu"], "model": "Le stérilet (DIU)."}, {"type": "essay", "q": "Expliquez pourquoi le préservatif est qualifié de « double protection ».", "model": "Parce qu'il empêche le passage des spermatozoïdes vers l'ovule (évitant ainsi une grossesse non désirée) et bloque en même temps le passage des microbes responsables des IST (comme le VIH)."}, {"type": "essay", "q": "Citez deux conséquences graves des grossesses précoces chez une élève de collège et indiquez le meilleur moyen de les éviter.", "model": "Conséquences : risques médicaux lors de l'accouchement (corps encore en croissance) et abandon ou perturbation des études scolaires. Le moyen le plus sûr de les éviter à cet âge est l'abstinence sexuelle."}, {"type": "essay", "q": "Classez les méthodes suivantes en méthodes mécaniques, hormonales ou naturelles : pilule, préservatif, méthode du calendrier, implant, DIU au cuivre.", "model": "Mécaniques : préservatif, DIU (stérilet). Hormonales : pilule, implant. Naturelle : méthode du calendrier."}]}, {"id": 9, "theme": "Thème 4 : Génétique", "title": "Leçon 9 : La transmission des caractères héréditaires", "duration": "06 heures", "objectives": ["Définir les notions d'hérédité et de caractère héréditaire (vs caractère acquis)", "Identifier le support de l'information génétique (noyau, chromosomes, gènes)", "Expliquer la transmission des caractères et le déterminisme du sexe"], "questions": [{"type": "single", "q": "Qu'est-ce qu'un caractère héréditaire ?", "opts": ["Une cicatrice après une blessure", "Un caractère transmis des parents aux descendants (ex. : couleur des yeux, groupe sanguin, forme des cheveux)", "Une langue apprise à l'école", "Un muscle développé par le sport"], "ans": 1, "exp": "Les caractères héréditaires sont inscrits dans le programme génétique et transmis de génération en génération."}, {"type": "single", "q": "Où est localisée l'information génétique (le programme héréditaire) dans une cellule ?", "opts": ["Dans le cytoplasme uniquement", "Dans le noyau (portée par les chromosomes)", "Dans la membrane plasmique", "Dans les poumons"], "ans": 1, "exp": "Le noyau contient les chromosomes qui portent les gènes (ADN)."}, {"type": "single", "q": "Combien de chromosomes possède normalement chaque cellule du corps humain (cellule somatique) ?", "opts": ["23 chromosomes", "46 chromosomes (23 paires)", "12 chromosomes", "100 chromosomes"], "ans": 1, "exp": "L'espèce humaine possède 23 paires de chromosomes, soit 46 chromosomes au total."}, {"type": "single", "q": "Combien de chromosomes contient un gamète humain (spermatozoïde ou ovule) ?", "opts": ["46 chromosomes", "23 chromosomes (un seul chromosome de chaque paire)", "92 chromosomes", "2 chromosomes"], "ans": 1, "exp": "Lors de la fécondation, 23 (père) + 23 (mère) reforment une cellule-œuf à 46 chromosomes."}, {"type": "single", "q": "Quelle paire de chromosomes sexuels caractérise normalement un GARÇON (sexe masculin) ?", "opts": ["XX", "XY", "YY", "XO"], "ans": 1, "exp": "La femme porte XX et l'homme porte XY."}, {"type": "single", "q": "Qui détermine biologiquement le sexe de l'enfant lors de la fécondation ?", "opts": ["L'ovule (qui apporte toujours X)", "Le spermatozoïde (selon qu'il apporte un chromosome X ou Y)", "L'alimentation de la mère", "La lune"], "ans": 1, "exp": "Tous les ovules portent X ; si le spermatozoïde apporte X → fille (XX), s'il apporte Y → garçon (XY)."}, {"type": "multi", "q": "Cochez les caractères HÉRÉDITAIRES chez l'espèce humaine :", "opts": ["La couleur naturelle des yeux et de la peau", "Le groupe sanguin (A, B, AB, O)", "La drépanocytose", "Une cicatrice au genou ou le bronzage"], "ans": [0, 1, 2], "exp": "Cicatrice et bronzage sont des caractères acquis non transmissibles aux enfants."}, {"type": "multi", "q": "Cochez les caractères ACQUIS (modifiés par le milieu ou le mode de vie, non héréditaires) :", "opts": ["Une cicatrice chirurgicale", "La musculature développée par l'entraînement", "La maîtrise du français", "La forme du lobe de l'oreille"], "ans": [0, 1, 2], "exp": "Les caractères acquis ne modifient pas les chromosomes des gamètes."}, {"type": "multi", "q": "Quelles affirmations exactes concernent le caryotype humain ?", "opts": ["C'est la photographie ordonnée des chromosomes d'une cellule", "Il compte 22 paires d'autosomes et 1 paire de chromosomes sexuels", "La trisomie 21 correspond à la présence de 3 chromosomes 21 au lieu de 2 (47 chromosomes)", "Tous les animaux ont 46 chromosomes"], "ans": [0, 1, 2], "exp": "Le nombre de chromosomes est propre à chaque espèce (46 chez l'Homme)."}, {"type": "multi", "q": "Qu'est-ce qu'un gène ?", "opts": ["Une portion précise d'un chromosome qui commande un caractère héréditaire", "Un élément situé dans le noyau", "Une maladie contagieuse", "L'unité de l'information génétique"], "ans": [0, 1, 3], "exp": "Chaque chromosome porte de nombreux gènes responsables de nos caractères."}, {"type": "tf", "q": "Un enfant reçoit la moitié de ses chromosomes de son père et l'autre moitié de sa mère.", "ans": true, "exp": "Vrai. 23 chromosomes du spermatozoïde + 23 de l'ovule = 46 chromosomes."}, {"type": "tf", "q": "Si un père se coupe un doigt dans un accident, son futur enfant naîtra avec un doigt coupé.", "ans": false, "exp": "Faux. C'est un caractère acquis qui ne se transmet pas héréditairement."}, {"type": "tf", "q": "Biologiquement, c'est le spermatozoïde du père (X ou Y) qui détermine le sexe du bébé.", "ans": true, "exp": "Vrai. La mère ne transmet qu'un chromosome X dans son ovule."}, {"type": "tf", "q": "Les chromosomes sont visibles dans le noyau d'une cellule au moment de la division cellulaire.", "ans": true, "exp": "Vrai. Ils se condensent en bâtonnets lors de la division."}, {"type": "short", "q": "Combien de chromosomes possède un spermatozoïde humain normal ?", "keywords": ["23"], "model": "23 chromosomes."}, {"type": "short", "q": "Quelle paire de chromosomes sexuels possède une fille ?", "keywords": ["xx"], "model": "XX."}, {"type": "short", "q": "Comment appelle-t-on une portion de chromosome responsable d'un caractère héréditaire ?", "keywords": ["gène", "gene"], "model": "Un gène."}, {"type": "essay", "q": "Expliquez pourquoi deux vrais jumeaux se ressemblent physiquement et ont toujours le même sexe, alors que deux frères ordinaires peuvent être différents.", "model": "Les vrais jumeaux proviennent d'une seule cellule-œuf qui s'est divisée en deux : ils possèdent exactement le même programme génétique (mêmes chromosomes). Deux frères ordinaires proviennent de deux fécondations distinctes avec des combinaisons différentes de chromosomes."}, {"type": "essay", "q": "À l'aide d'un raisonnement simple, expliquez pourquoi un couple a statistiquement autant de chances d'avoir un garçon que d'avoir une fille.", "model": "La mère produit uniquement des ovules contenant X. Le père produit 50 % de spermatozoïdes X et 50 % de spermatozoïdes Y. À la fécondation, on a donc 1 chance sur 2 d'obtenir XX (fille) et 1 chance sur 2 d'obtenir XY (garçon)."}, {"type": "essay", "q": "Distinguez « caractère héréditaire » et « caractère acquis » à l'aide d'un exemple précis pour chacun.", "model": "Un caractère héréditaire est inscrit dans les gènes et transmis des parents aux enfants (ex. : groupe sanguin, couleur des yeux). Un caractère acquis apparaît au cours de la vie sous l'effet de l'environnement et ne se transmet pas (ex. : cicatrice, musculature sportive)."}]}, {"id": 10, "theme": "Thème 5 : Agressions contre l'Homme", "title": "Leçon 10 : La contamination par les microorganismes", "duration": "06 heures", "objectives": ["Identifier la diversité des microorganismes (bactéries, virus, champignons, protozoaires)", "Expliquer les voies et mécanismes de la contamination et de l'infection", "Identifier les moyens de limiter la contamination (asepsie, antisepsie, préservatifs)"], "questions": [{"type": "single", "q": "Parmi ces groupes de microorganismes, lequel est constitué de parasites microscopiques qui ont besoin d'entrer dans une cellule vivante pour se multiplier (ex. : VIH, grippe) ?", "opts": ["Les bactéries", "Les virus", "Les champignons microscopiques", "Les algues"], "ans": 1, "exp": "Les virus sont des parasites cellulaires obligatoires."}, {"type": "single", "q": "Que signifie le mot « contamination » ?", "opts": ["La guérison complète", "La pénétration d'un microorganisme pathogène dans l'organisme", "La fabrication de vaccins", "Le lavage des mains"], "ans": 1, "exp": "La contamination est l'entrée du microbe dans le corps (par une plaie, les voies respiratoires, digestives ou génitales)."}, {"type": "single", "q": "Que signifie « asepsie » ?", "opts": ["Détruire les microbes sur une plaie déjà ouverte avec de la Bétadine", "L'ensemble des mesures préventives visant à éviter l'introduction de microbes (stérilisation, gants, lavage des mains)", "Prendre des antibiotiques sans ordonnance", "Laisser une plaie à l'air sale"], "ans": 1, "exp": "L'asepsie est préventive (matériel stérile, gants, propreté) ; l'antisepsie désinfecte une plaie ou la peau."}, {"type": "single", "q": "Qu'est-ce que l'« antisepsie » ?", "opts": ["La destruction des microbes au niveau d'une plaie ou de la peau à l'aide d'un produit antiseptique (alcool, Bétadine, eau oxygénée)", "La multiplication des bactéries", "La vaccination", "La cuisson des aliments"], "ans": 0, "exp": "Un antiseptique tue les microbes déjà présents sur les tissus vivants (plaie)."}, {"type": "single", "q": "À quoi servent les antibiotiques prescrits par un médecin ?", "opts": ["À tuer les virus comme celui de la grippe ou du SIDA", "À éliminer uniquement les bactéries pathogènes", "À guérir les fractures", "À remplacer le savon"], "ans": 1, "exp": "Les antibiotiques agissent contre les bactéries, jamais contre les virus."}, {"type": "single", "q": "Quelle barrière naturelle protège en premier notre corps contre l'entrée des microbes ?", "opts": ["La peau intacte et les muqueuses", "Les os du crâne uniquement", "Les ongles uniquement", "Les muscles"], "ans": 0, "exp": "La peau et les muqueuses forment une barrière physique et chimique efficace tant qu'elles sont intactes."}, {"type": "multi", "q": "Cochez les quatre grandes catégories de microorganismes :", "opts": ["Les bactéries (ex. : vibrion cholérique, bacille tétanique)", "Les virus (ex. : VIH, rougeole)", "Les protozoaires / parasites unicellulaires (ex. : Plasmodium)", "Les champignons microscopiques (ex. : levures, moisissures)"], "ans": [0, 1, 2, 3], "exp": "Bactéries, virus, protozoaires et champignons forment le monde microbien."}, {"type": "multi", "q": "Cochez les voies de contamination possibles par les microorganismes :", "opts": ["Voie cutanée (plaie, piqûre d'insecte)", "Voie respiratoire (toux, éternuement, gouttelettes)", "Voie digestive (eau et aliments souillés)", "Voie sexuelle (IST)"], "ans": [0, 1, 2, 3], "exp": "Peau lésée, air respiré, tube digestif et muqueuses sexuelles sont les portes d'entrée."}, {"type": "multi", "q": "Cochez les affirmations exactes sur les microorganismes :", "opts": ["Certains microbes sont utiles (yaourt, pain, flore intestinale)", "D'autres sont pathogènes (provoquent des maladies)", "Dans de bonnes conditions (chaleur, nourriture), les bactéries se multiplient très vite", "Tous les microbes sont dangereux pour l'Homme"], "ans": [0, 1, 2], "exp": "Beaucoup de microbes sont utiles (fermentation, digestion) ; seule une minorité est pathogène."}, {"type": "multi", "q": "Cochez les gestes permettant de limiter la contamination :", "opts": ["Se laver les mains au savon", "Désinfecter immédiatement toute plaie avec un antiseptique", "Utiliser du matériel stérile (seringues neuves à usage unique)", "Utiliser un préservatif lors de rapports sexuels à risque"], "ans": [0, 1, 2, 3], "exp": "Asepsie, antisepsie et protection mécanique bloquent la contamination."}, {"type": "tf", "q": "Tous les microorganismes sont nocifs pour l'être humain.", "ans": false, "exp": "Faux. De nombreux microbes sont utiles (fabrication du pain, yaourt, décomposition des déchets, flore intestinale)."}, {"type": "tf", "q": "La prolifération rapide des microbes dans l'organisme après contamination s'appelle l'infection.", "ans": true, "exp": "Vrai. Contamination = entrée ; infection = multiplication et envahissement."}, {"type": "tf", "q": "Les antibiotiques sont efficaces contre les virus.", "ans": false, "exp": "Faux. Les antibiotiques ne détruisent que les bactéries."}, {"type": "tf", "q": "Stériliser les instruments chirurgicaux à l'autoclave est une mesure d'asepsie.", "ans": true, "exp": "Vrai. L'asepsie empêche les microbes d'entrer dans l'organisme."}, {"type": "short", "q": "Comment appelle-t-on le fait de désinfecter une plaie avec de la Bétadine ou de l'alcool modifié ?", "keywords": ["antisepsie", "désinfection"], "model": "L'antisepsie."}, {"type": "short", "q": "Quelle barrière naturelle du corps est franchie lorsqu'on se coupe avec un objet rouillé ?", "keywords": ["peau"], "model": "La peau."}, {"type": "short", "q": "Contre quel type de microbes les antibiotiques sont-ils efficaces ?", "keywords": ["bactérie", "bactéries", "bacteries"], "model": "Les bactéries."}, {"type": "essay", "q": "Expliquez la différence entre « contamination » et « infection ».", "model": "La contamination est la simple pénétration du microorganisme dans l'organisme (par une plaie, l'air, les aliments...). L'infection est l'étape suivante : les microbes se multiplient activement dans le corps et provoquent des troubles ou une maladie."}, {"type": "essay", "q": "Un élève se blesse au pied sur le terrain de sport. Quels gestes d'antisepsie et de protection doit-il faire immédiatement ?", "model": "1) Laver soigneusement la plaie à l'eau propre et au savon. 2) Appliquer un antiseptique (Bétadine ou eau oxygénée). 3) Couvrir la plaie avec un pansement propre et vérifier sa vaccination antitétanique."}, {"type": "essay", "q": "Pourquoi dit-on que la flore intestinale et les ferments lactiques montrent que les microbes ne sont pas tous nos ennemis ?", "model": "Certaines bactéries de notre intestin aident à digérer et produisent des vitamines tout en nous protégeant ; d'autres microbes transforment le lait en yaourt ou lèvent la pâte à pain."}]}, {"id": 11, "theme": "Thème 6 : Volcanisme et roches magmatiques", "title": "Leçon 11 : Le volcanisme", "duration": "10 heures", "objectives": ["Identifier les manifestations et les différents types d'éruptions volcaniques (effusive / explosive)", "Identifier les produits émis par un volcan (lave, gaz, cendres, bombes)", "Expliquer l'origine du magma et le fonctionnement d'un volcan"], "questions": [{"type": "single", "q": "Comment appelle-t-on la roche en fusion située en profondeur dans l'écorce ou le manteau, contenant des gaz dissous ?", "opts": ["La lave froide", "Le magma", "Le calcaire", "Le sable"], "ans": 1, "exp": "En profondeur, c'est le magma ; arrivé en surface dégazé, il prend le nom de lave."}, {"type": "single", "q": "Qu'est-ce qui caractérise une éruption volcanique EFFUSIVE ?", "opts": ["Des explosions très violentes avec nuées ardentes", "Une lave très fluide qui s'écoule facilement en longues coulées le long des pentes", "Aucune émission de lave", "Uniquement de la glace"], "ans": 1, "exp": "Dans le type effusif, la lave fluide laisse échapper les gaz facilement et forme des coulées."}, {"type": "single", "q": "Qu'est-ce qui caractérise une éruption volcanique EXPLOSIVE ?", "opts": ["Une lave très visqueuse qui bouche la cheminée, provoquant de violentes explosions, nuées ardentes et projections", "Des coulées de lave très liquides et calmes", "L'absence totale de gaz", "Une pluie d'eau douce"], "ans": 1, "exp": "Le magma visqueux retient les gaz sous forte pression jusqu'à l'explosion."}, {"type": "single", "q": "Quel volcan ancien du Sénégal a formé les Mamelles à Dakar et l'île de Gorée ?", "opts": ["Un volcanisme ancien (basalte)", "Un glacier", "Un delta de fleuve", "Un marais salant"], "ans": 0, "exp": "Les Mamelles (Dakar) et les orgues basaltiques de Gorée/Cap Manuel sont d'anciens édifices volcaniques."}, {"type": "single", "q": "Par quel conduit le magma monte-t-il de la chambre magmatique vers le cratère ?", "opts": ["La faille marine", "La cheminée volcanique", "L'aorte", "Le sismographe"], "ans": 1, "exp": "Le magma stocké dans le réservoir (chambre magmatique) remonte par la cheminée jusqu'au cratère."}, {"type": "single", "q": "Quel danger particulier des volcans explosifs dévale les pentes à très grande vitesse en brûlant tout sur son passage ?", "opts": ["Une nuée ardente (coulée pyroclastique)", "Une brise fraîche", "Un courant marin", "Une nappe phréatique"], "ans": 0, "exp": "Les nuées ardentes sont des mélanges brûlants de gaz, cendres et blocs rocheux."}, {"type": "multi", "q": "Cochez les produits émis lors d'une éruption volcanique :", "opts": ["Produits liquides : coulées de lave", "Produits solides : cendres, lapilli, bombes volcaniques", "Produits gazeux : vapeur d'eau, CO₂, gaz soufrés", "Fossiles de poissons vivants"], "ans": [0, 1, 2], "exp": "Un volcan émet des matières liquides, solides et gazeuses."}, {"type": "multi", "q": "Cochez les différentes parties d'un volcan :", "opts": ["La chambre magmatique (réservoir en profondeur)", "La cheminée volcanique", "Le cône volcanique et le cratère au sommet", "Le prothalle"], "ans": [0, 1, 2], "exp": "Chambre magmatique, cheminée, cône et cratère constituent l'édifice volcanique."}, {"type": "multi", "q": "Quels signes précurseurs permettent aux scientifiques de prévoir une éruption volcanique ?", "opts": ["Petits séismes fréquents sous le volcan", "Gonflement (déformation) des flancs du volcan", "Augmentation de la température et des émissions de gaz", "Chute des feuilles en automne"], "ans": [0, 1, 2], "exp": "La surveillance sismique, topographique et gazeuse permet d'alerter et d'évacuer les populations."}, {"type": "multi", "q": "Quels aspects POSITIFS (utilités) peuvent offrir les régions volcaniques à long terme ?", "opts": ["Sols volcaniques très fertiles pour l'agriculture", "Énergie géothermique (chaleur du sous-sol)", "Matériaux de construction (basalte, pouzzolane)", "Destruction immédiate des villages"], "ans": [0, 1, 2], "exp": "Fertilité des sols, géothermie et roches volcaniques sont des atouts majeurs."}, {"type": "tf", "q": "La lave est du magma qui a atteint la surface et perdu une grande partie de ses gaz.", "ans": true, "exp": "Vrai. Le dégazage transforme le magma en lave."}, {"type": "tf", "q": "Une éruption explosive est moins dangereuse qu'une éruption effusive.", "ans": false, "exp": "Faux. Les nuées ardentes et projections des volcans explosifs sont beaucoup plus meurtrières."}, {"type": "tf", "q": "L'énergie qui fait monter le magma est liée à la pression des gaz dissous et à la poussée des roches environnantes.", "ans": true, "exp": "Vrai. La détente des gaz agit comme le gaz d'une bouteille secouée."}, {"type": "tf", "q": "Il n'existe aucune trace de volcanisme ancien au Sénégal.", "ans": false, "exp": "Faux. La presqu'île du Cap-Vert (Mamelles, Gorée, Cap Manuel) montre d'importantes formations volcaniques."}, {"type": "short", "q": "Comment appelle-t-on l'ouverture en entonnoir au sommet d'un volcan ?", "keywords": ["cratère", "cratere"], "model": "Le cratère."}, {"type": "short", "q": "Quel type d'éruption volcanique produit de longues coulées de lave fluide et peu d'explosions ?", "keywords": ["effusive", "effusif"], "model": "Une éruption effusive."}, {"type": "short", "q": "Comment nomme-t-on les gros fragments de lave projetés en l'air qui se solidifient en fuseau ?", "keywords": ["bombe", "bombes"], "model": "Les bombes volcaniques."}, {"type": "essay", "q": "Comparez le dynamisme d'une éruption effusive et celui d'une éruption explosive (fluidité du magma, gaz, produits émis).", "model": "Dans une éruption effusive, le magma est fluide : les gaz s'échappent facilement et la lave s'écoule en longues coulées. Dans une éruption explosive, le magma est visqueux : les gaz restent piégés sous pression et provoquent de violentes explosions avec nuées ardentes, cendres et bombes."}, {"type": "essay", "q": "Expliquez le rôle des gaz dans le déclenchement d'une éruption volcanique.", "model": "En profondeur, le magma contient des gaz dissous sous pression. Lorsqu'il remonte vers la surface, la pression diminue, les gaz forment des bulles qui se dilatent et poussent le magma hors de la cheminée, comme lorsqu'on ouvre une bouteille de boisson gazeuse secouée."}, {"type": "essay", "q": "Citez deux moyens de prévention permettant de protéger les populations vivant près d'un volcan actif.", "model": "1) Surveiller en permanence le volcan (sismographes, capteurs de gaz, inclinomètres) pour détecter les signes précurseurs. 2) Établir un plan d'évacuation et informer la population."}]}, {"id": 12, "theme": "Thème 6 : Volcanisme et roches magmatiques", "title": "Leçon 12 : Le mode de formation des roches magmatiques", "duration": "04 heures", "objectives": ["Décrire la structure et la texture des roches magmatiques (basalte, gabbro, granite)", "Relier la taille des cristaux (texture) à la vitesse de refroidissement du magma"], "questions": [{"type": "single", "q": "Comment se forment toutes les roches magmatiques (comme le basalte et le granite) ?", "opts": ["Par dépôt de coquillages au fond de la mer", "Par refroidissement et solidification d'un magma", "Par évaporation de l'eau salée", "Par compactage de feuilles mortes"], "ans": 1, "exp": "Toutes les roches magmatiques proviennent du refroidissement d'un magma."}, {"type": "single", "q": "Quelle texture observe-t-on au microscope dans un BASALTE (refroidi rapidement en surface) ?", "opts": ["Une texture grenue avec uniquement de gros cristaux visibles à l'œil nu", "Une texture microlithique (petits cristaux allongés + verre non cristallisé)", "Des couches de fossiles marins", "Une roche meuble comme le sable"], "ans": 1, "exp": "Le refroidissement rapide en surface ne laisse pas le temps aux grands cristaux de se former : il reste du verre et des microlites."}, {"type": "single", "q": "Quelle texture possède le GRANITE (ou le gabbro), refroidi très lentement en profondeur ?", "opts": ["Une texture vitreuse sans aucun cristal", "Une texture grenue : roche entièrement formée de gros cristaux visibles à l'œil nu", "Une texture feuilletée", "Une roche liquide"], "ans": 1, "exp": "En profondeur, le refroidissement très lent permet la formation de gros cristaux jointifs (texture grenue)."}, {"type": "single", "q": "Où se forme une roche magmatique plutonique comme le granite ?", "opts": ["À l'air libre au sommet du cratère", "En profondeur dans la croûte terrestre, par refroidissement très lent du magma", "Dans les fleuves", "Sur les plages"], "ans": 1, "exp": "Les roches plutoniques cristallisent lentement en profondeur."}, {"type": "single", "q": "Que prouve la présence de verre volcanique (obsidienne ou pâte vitreuse du basalte) dans une roche ?", "opts": ["Un refroidissement très lent sur des millions d'années", "Un refroidissement très rapide (brutal) en surface ou au contact de l'eau", "Une origine biologique", "Une érosion par le vent"], "ans": 1, "exp": "Lorsque le magma refroidit très vite, les atomes n'ont pas le temps de s'organiser en cristaux : il forme du verre."}, {"type": "single", "q": "Quels sont les trois principaux minéraux visibles à l'œil nu dans un granite ?", "opts": ["Sel, argile, calcite", "Quartz, feldspath et mica", "Fer, or et charbon", "Soufre, sable et humus"], "ans": 1, "exp": "Le granite est composé de cristaux de quartz (gris vitreux), feldspath (blanc/rose) et mica (paillettes noires ou blanches)."}, {"type": "multi", "q": "Cochez les roches MAGMATIQUES :", "opts": ["Le basalte (roche volcanique)", "Le granite (roche plutonique)", "Le gabbro (roche plutonique)", "Le calcaire coquillier"], "ans": [0, 1, 2], "exp": "Basalte, granite et gabbro sont des roches magmatiques ; le calcaire est sédimentaire."}, {"type": "multi", "q": "Cochez les éléments observables sur une lame mince de BASALTE au microscope :", "opts": ["Quelques grands cristaux (phénocristaux d'olivine ou pyroxène)", "De très nombreux petits cristaux en bâtonnets (microlites)", "Une pâte amorphe non cristallisée (verre)", "Des strates de coquillages"], "ans": [0, 1, 2], "exp": "Le basalte a une texture microlithique (phénocristaux + microlites + verre)."}, {"type": "multi", "q": "Quels facteurs expliquent la différence de texture entre le basalte et le gabbro (ou le granite) ?", "opts": ["La profondeur de refroidissement (surface vs profondeur)", "La vitesse de refroidissement (rapide vs très lente)", "La présence de plantes vertes", "Le temps laissé aux cristaux pour grandir"], "ans": [0, 1, 3], "exp": "Plus le refroidissement est lent en profondeur, plus les cristaux sont grands."}, {"type": "multi", "q": "Cochez les utilisations courantes des roches magmatiques au Sénégal (ex. : basalte du Cap-Vert, granite du Sénégal oriental) :", "opts": ["Granulats pour routes et béton", "Pavés et moellons de construction", "Plans de travail et monuments", "Fabrication du sel de cuisine"], "ans": [0, 1, 2], "exp": "Basalte et granite sont des roches très dures utilisées en construction et travaux publics."}, {"type": "tf", "q": "Plus un magma refroidit vite, plus les cristaux formés sont gros.", "ans": false, "exp": "Faux. Un refroidissement rapide donne de petits cristaux (microlites) ou du verre ; un refroidissement lent donne de gros cristaux."}, {"type": "tf", "q": "Le granite a une texture grenue car il s'est refroidi lentement en profondeur.", "ans": true, "exp": "Vrai. Ses cristaux sont tous visibles à l'œil nu."}, {"type": "tf", "q": "Le basalte est une roche magmatique volcanique de couleur sombre.", "ans": true, "exp": "Vrai. On l'observe notamment à Dakar (Cap Manuel, Gorée, Mamelles)."}, {"type": "tf", "q": "Les roches magmatiques contiennent souvent de nombreux fossiles d'animaux marins.", "ans": false, "exp": "Faux. La chaleur extrême du magma détruit tout être vivant ; les fossiles se trouvent dans les roches sédimentaires."}, {"type": "short", "q": "Quelle texture possède le granite dont tous les minéraux sont visibles à l'œil nu ?", "keywords": ["grenue"], "model": "Une texture grenue."}, {"type": "short", "q": "Quelle texture possède le basalte formé de petits cristaux (microlites) et de verre ?", "keywords": ["microlithique", "microlitique"], "model": "Une texture microlithique."}, {"type": "short", "q": "Citez un des trois minéraux principaux qui composent le granite.", "keywords": ["quartz", "feldspath", "mica"], "model": "Le quartz (ou le feldspath, ou le mica)."}, {"type": "essay", "q": "Expliquez pourquoi le basalte et le gabbro, bien qu'issus du même type de magma, n'ont pas la même texture.", "model": "Le basalte se refroidit rapidement à la surface lors d'une éruption volcanique : les cristaux n'ont pas le temps de grandir (texture microlithique avec du verre). Le gabbro se refroidit très lentement en profondeur : tout le magma cristallise en gros minéraux visibles à l'œil nu (texture grenue)."}, {"type": "essay", "q": "Lors d'une expérience en classe, on fait fondre du soufre (ou de la vanilline) : une partie est refroidie brutalement sur de la glace, l'autre refroidit lentement dans le sable chaud. Quel résultat obtient-on et quel lien faites-vous avec les roches magmatiques ?", "model": "Le refroidissement brutal sur glace donne de tout petits cristaux ou un verre amorphe (comme le basalte en surface). Le refroidissement lent donne de grands cristaux bien formés (comme le granite en profondeur)."}, {"type": "essay", "q": "Comment expliquer que l'on puisse observer aujourd'hui en surface (à Kédougou par exemple) des massifs de granite qui se sont pourtant formés à plusieurs kilomètres de profondeur ?", "model": "Pendant des millions d'années, l'érosion a usé et enlevé les couches de roches qui recouvraient le granite, le mettant ainsi à nu à la surface (affleurement)."}]}, {"id": 13, "theme": "Thème 7 : Séismes et structure du globe", "title": "Leçon 13 : Les séismes et la structure du globe", "duration": "08 heures", "objectives": ["Identifier les manifestations d'un séisme (foyer, épicentre, ondes sismiques)", "Expliquer l'enregistrement des séismes (sismographe, sismogramme, magnitude/intensité)", "Déduire la structure interne du globe terrestre (croûte, manteau, noyau)"], "questions": [{"type": "single", "q": "Qu'est-ce qu'un séisme (tremblement de terre) ?", "opts": ["Une forte pluie tropicale", "Une secousse brutale du sol due à la rupture soudaine de roches en profondeur le long d'une faille", "Une marée haute", "Le déplacement des nuages"], "ans": 1, "exp": "Les contraintes accumulées cassent les roches au foyer, libérant de l'énergie sous forme d'ondes sismiques."}, {"type": "single", "q": "Comment appelle-t-on le point précis en profondeur où se produit la rupture des roches à l'origine du séisme ?", "opts": ["L'épicentre", "Le foyer (hypocentre)", "Le cratère", "La croûte"], "ans": 1, "exp": "Le foyer est le lieu de rupture en profondeur ; l'épicentre est le point en surface juste à la verticale."}, {"type": "single", "q": "Comment appelle-t-on le point à la surface de la Terre situé juste au-dessus du foyer, où les secousses sont les plus fortes ?", "opts": ["Le foyer", "L'épicentre", "Le manteau", "La cheminée"], "ans": 1, "exp": "L'épicentre reçoit les ondes en premier et subit généralement les dégâts maximaux."}, {"type": "single", "q": "Quel appareil enregistre les vibrations du sol lors d'un séisme et produit un tracé appelé sismogramme ?", "opts": ["Un tensiomètre", "Un sismographe (sismomètre)", "Un microscope", "Un baromètre"], "ans": 1, "exp": "Le sismographe enregistre l'arrivée des ondes sismiques P, S et L."}, {"type": "single", "q": "Quelle échelle mesure l'énergie libérée au foyer d'un séisme ?", "opts": ["L'échelle de Richter (magnitude)", "L'échelle des courbes de niveau", "Le thermomètre", "Le pH-mètre"], "ans": 0, "exp": "La magnitude (échelle de Richter) mesure l'énergie libérée ; l'intensité (MSK) mesure les dégâts en surface."}, {"type": "single", "q": "Quelles sont les trois grandes enveloppes concentriques qui constituent l'intérieur du globe terrestre, de l'extérieur vers le centre ?", "opts": ["Noyau → Manteau → Croûte", "Croûte (écorce) → Manteau → Noyau (externe liquide et interne solide)", "Manteau → Croûte → Noyau", "Atmosphère → Sable → Granite"], "ans": 1, "exp": "L'étude des ondes sismiques révèle : croûte (superficielle), manteau et noyau au centre."}, {"type": "multi", "q": "Cochez les principaux types d'ondes sismiques enregistrées sur un sismogramme :", "opts": ["Les ondes P (premières, les plus rapides, traversent solides et liquides)", "Les ondes S (secondes, ne traversent pas les liquides)", "Les ondes L (de surface, les plus destructrices)", "Les ondes sonores de radio"], "ans": [0, 1, 2], "exp": "Les sismogrammes montrent successivement les ondes P, puis S, puis L."}, {"type": "multi", "q": "Quels renseignements fournit l'étude des ondes sismiques sur la structure interne de la Terre ?", "opts": ["La vitesse des ondes change brutalement aux limites entre enveloppes (discontinuités)", "Les ondes S disparaissent dans le noyau externe, prouvant qu'il est liquide", "La Terre est constituée de couches de densités différentes", "Le centre de la Terre est vide d'air"], "ans": [0, 1, 2], "exp": "La propagation et l'arrêt des ondes S ont permis de cartographier croûte, manteau et noyau."}, {"type": "multi", "q": "Cochez les mesures de prévention et de protection face au risque sismique :", "opts": ["Construire des bâtiments parasismiques", "Éduquer les populations aux consignes de sécurité (s'abriter sous une table solide, couper le gaz, évacuer vers un espace dégagé après la secousse)", "Cartographier les zones à risque (failles actives)", "Rester dans un ascenseur pendant un séisme"], "ans": [0, 1, 2], "exp": "Constructions parasismiques et exercices de sécurité réduisent fortement le nombre de victimes."}, {"type": "multi", "q": "De quoi dépendent les dégâts causés par un séisme en un lieu donné ?", "opts": ["De la magnitude (énergie libérée au foyer)", "De la distance par rapport à l'épicentre et de la profondeur du foyer", "De la qualité des constructions et de la nature du sous-sol", "De la couleur des murs"], "ans": [0, 1, 2], "exp": "Magnitude, proximité de l'épicentre, sol et normes de construction déterminent l'ampleur des dégâts."}, {"type": "tf", "q": "L'épicentre est situé en profondeur, parfois à plusieurs dizaines de kilomètres sous terre.", "ans": false, "exp": "Faux. C'est le foyer qui est en profondeur ; l'épicentre est à la surface."}, {"type": "tf", "q": "Les ondes S ne se propagent pas dans les milieux liquides, ce qui a permis de découvrir que le noyau externe est liquide.", "ans": true, "exp": "Vrai. L'absence d'ondes S au-delà d'une certaine profondeur prouve l'état liquide du noyau externe."}, {"type": "tf", "q": "Un séisme sous-marin brutal peut provoquer une vague géante appelée tsunami.", "ans": true, "exp": "Vrai. Le soulèvement brutal du fond marin met en mouvement toute la colonne d'eau."}, {"type": "tf", "q": "La lithosphère comprend uniquement le noyau liquide de la Terre.", "ans": false, "exp": "Faux. La lithosphère est la couche rigide externe (croûte + partie supérieure rigide du manteau)."}, {"type": "short", "q": "Comment appelle-t-on le tracé papier ou numérique enregistré par un sismographe ?", "keywords": ["sismogramme"], "model": "Un sismogramme."}, {"type": "short", "q": "Quelle enveloppe terrestre se situe entre la croûte et le noyau ?", "keywords": ["manteau"], "model": "Le manteau."}, {"type": "short", "q": "Quelles ondes sismiques arrivent en premier à une station d'enregistrement ?", "keywords": ["p", "ondes p"], "model": "Les ondes P."}, {"type": "essay", "q": "Expliquez la différence entre le foyer et l'épicentre d'un séisme, puis entre la magnitude et l'intensité.", "model": "Le foyer est le point en profondeur où les roches se brisent ; l'épicentre est le point en surface à la verticale du foyer. La magnitude mesure l'énergie réelle libérée au foyer (échelle de Richter), tandis que l'intensité mesure les effets et dégâts observés en un lieu donné."}, {"type": "essay", "q": "Comment les géologues savent-ils que le centre de la Terre possède une couche liquide (noyau externe) alors qu'aucun forage n'a jamais atteint cette profondeur ?", "model": "En analysant les enregistrements des ondes sismiques traversant le globe : les ondes S, qui ne traversent pas les liquides, disparaissent dans une zone d'ombre à partir de 2 900 km de profondeur, prouvant que le noyau externe est liquide."}, {"type": "essay", "q": "Citez trois consignes de sécurité à appliquer en classe si un tremblement de terre survenait.", "model": "1) Garder son calme et s'abriter immédiatement sous une table solide ou près d'un mur porteur loin des fenêtres. 2) Se protéger la tête avec les bras. 3) Une fois la secousse terminée, évacuer calmement vers la cour dégagée loin des bâtiments et câbles électriques."}]}];
+const STORAGE_KEY = 'svt4e_diaw_v1';
+const DEFAULT_CLASS = '4ème A';
+const DEFAULT_PHONE = '00221776849061';
+
+const state = {
+  view: 'home',
+  lessonId: 1,
+  answers: {},
+  submitted: {},
+  essayGrades: {},
+  student: { name: '', cls: DEFAULT_CLASS, date: new Date().toISOString().slice(0, 10), phone: DEFAULT_PHONE }
+};
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.answers) state.answers = parsed.answers;
+      if (parsed.submitted) state.submitted = parsed.submitted;
+      if (parsed.essayGrades) state.essayGrades = parsed.essayGrades;
+      if (parsed.student) {
+        state.student = Object.assign(state.student, parsed.student);
+        if (!state.student.phone) state.student.phone = DEFAULT_PHONE;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      submitted: state.submitted,
+      essayGrades: state.essayGrades,
+      student: state.student
+    }));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+function normalizeText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .trim();
+}
+
+function isQuestionCorrect(q, userVal) {
+  if (q.type === 'single') return userVal === q.ans;
+  if (q.type === 'tf') return userVal === q.ans;
+  if (q.type === 'multi') {
+    if (!Array.isArray(userVal) || userVal.length === 0) return false;
+    const a = [...userVal].sort((x, y) => x - y);
+    const b = [...q.ans].sort((x, y) => x - y);
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+  if (q.type === 'short') {
+    const norm = normalizeText(userVal);
+    if (!norm) return false;
+    return q.keywords.some(k => norm.includes(normalizeText(k)));
+  }
+  return null;
+}
+
+function computeLessonScore(lessonId) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  const ans = state.answers[lessonId] || {};
+  const eg = state.essayGrades[lessonId] || {};
+  let objScore = 0;
+  let essayScore = 0;
+  lesson.questions.forEach((q, idx) => {
+    if (q.type === 'essay') {
+      essayScore += (typeof eg[idx] === 'number' ? eg[idx] : 0);
+    } else {
+      if (isQuestionCorrect(q, ans[idx])) objScore += 1;
+    }
+  });
+  return { objScore, essayScore, total: objScore + essayScore };
+}
+
+function getAppreciation(score) {
+  if (score >= 16) return 'Très bien — Maîtrise solide du programme';
+  if (score >= 13) return 'Bien — Bon travail, quelques points à affiner';
+  if (score >= 10) return 'Assez bien — Résultat satisfaisant, poursuivez vos révisions';
+  return 'À consolider — Relisez le cours et le corrigé détaillé';
+}
+
+function esc(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderSidebar() {
+  const container = document.getElementById('sidebarList');
+  const themes = [...new Set(LESSONS.map(l => l.theme))];
+  let html = '';
+  themes.forEach(theme => {
+    html += `<div class="theme-group"><div class="theme-label">${esc(theme)}</div>`;
+    LESSONS.filter(l => l.theme === theme).forEach(l => {
+      const active = state.view !== 'home' && state.lessonId === l.id ? 'active' : '';
+      const done = state.submitted[l.id];
+      const sc = computeLessonScore(l.id).total;
+      const badge = done
+        ? `<span class="badge badge-done">${sc}/20</span>`
+        : `<span class="badge badge-todo">20 Q</span>`;
+      html += `<button type="button" class="lesson-nav-btn ${active}" data-lesson="${l.id}">
+        <span>L${l.id}. ${esc(l.title.replace(/^Leçon \d+\s*:\s*/, ''))}</span>
+        ${badge}
+      </button>`;
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('.lesson-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lessonId = Number(btn.dataset.lesson);
+      state.view = 'quiz';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+function renderHome() {
+  const completedCount = LESSONS.filter(l => state.submitted[l.id]).length;
+  const totalQ = LESSONS.length * 20;
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Vue d'ensemble — Programme officiel SVT 4ème</span>
+      <h2>13 Questionnaires séparés (${totalQ} questions au total)</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.92rem;">
+        Chaque leçon dispose de son propre questionnaire de <strong>20 questions mixtes</strong> (QCM à choix unique, choix multiples, Vrai/Faux, réponses courtes et réponses rédigées), avec correction automatique et envoi du compte rendu sur WhatsApp.
+        Progression actuelle : <strong>${completedCount} / 13 leçons validées</strong>.
+      </p>
+    </div>
+    <div class="home-grid">
+  `;
+  LESSONS.forEach(l => {
+    const done = state.submitted[l.id];
+    const sc = computeLessonScore(l.id).total;
+    html += `
+      <div class="lesson-card">
+        <div>
+          <div style="font-size:0.74rem;font-weight:700;color:var(--primary);text-transform:uppercase;">${esc(l.theme)}</div>
+          <h3>${esc(l.title)}</h3>
+          <p>Durée officielle : ${esc(l.duration)} • 20 questions</p>
+          <p style="margin-top:6px;">${done ? `<strong>Score : ${sc} / 20</strong>` : 'Statut : À faire'}</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary" data-open-quiz="${l.id}" style="flex:1;justify-content:center;">Ouvrir</button>
+          <button type="button" class="btn btn-outline" data-open-key="${l.id}">Corrigé</button>
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.querySelectorAll('[data-open-quiz]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openQuiz); state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+  document.querySelectorAll('[data-open-key]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openKey); state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+}
+
+function typeLabel(t) {
+  if (t === 'single') return 'QCM • Choix unique';
+  if (t === 'multi') return 'QCM • Choix multiples';
+  if (t === 'tf') return 'Vrai ou Faux';
+  if (t === 'short') return 'Réponse courte';
+  return 'Réponse rédigée';
+}
+
+function formatUserAnswer(q, val) {
+  if (val === undefined || val === null || val === '' || (Array.isArray(val) && val.length === 0)) return 'Aucune réponse';
+  if (q.type === 'single') return q.opts[val] || 'Aucune réponse';
+  if (q.type === 'multi') return val.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return val === true ? 'Vrai' : 'Faux';
+  return String(val);
+}
+
+function formatCorrectAnswer(q) {
+  if (q.type === 'single') return q.opts[q.ans];
+  if (q.type === 'multi') return q.ans.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return q.ans ? 'Vrai' : 'Faux';
+  return q.model;
+}
+
+function buildReportText(lesson) {
+  const sc = computeLessonScore(lesson.id);
+  const ans = state.answers[lesson.id] || {};
+  const lines = [
+    '=== COMPTE RENDU SVT 4ÈME (CEM KEUR MADARO) ===',
+    `Élève : ${state.student.name || 'Non renseigné'}`,
+    `Classe : ${state.student.cls}`,
+    `Matière : SVT 4ème (Prof. M. Diaw)`,
+    `Leçon : ${lesson.title}`,
+    `Date : ${state.student.date}`,
+    `Note : ${sc.total} / 20 (Objectif : ${sc.objScore}/17, Rédaction : ${sc.essayScore}/3)`,
+    `Appréciation : ${getAppreciation(sc.total)}`,
+    '',
+    '--- DÉTAIL DES RÉPONSES ---'
+  ];
+  lesson.questions.forEach((q, idx) => {
+    const u = formatUserAnswer(q, ans[idx]);
+    const c = formatCorrectAnswer(q);
+    if (q.type === 'essay') {
+      const g = (state.essayGrades[lesson.id] || {})[idx] || 0;
+      lines.push(`Q${idx+1} [Rédigée - ${g}/1 pt] : ${u}`);
+    } else {
+      const ok = isQuestionCorrect(q, ans[idx]);
+      lines.push(`Q${idx+1} [${ok ? 'JUSTE 1pt' : 'FAUX 0pt'}] : Réponse = ${u}${ok ? '' : ' | Attendu = ' + c}`);
+    }
+  });
+  return lines.join('\n');
+}
+
+function renderQuiz() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  const ans = state.answers[lesson.id] || {};
+  const isSub = !!state.submitted[lesson.id];
+  const answeredCount = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const pct = Math.round((answeredCount / 20) * 100);
+
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">${esc(lesson.theme)} • Durée : ${esc(lesson.duration)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <ul class="obj-list">${lesson.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+    </div>
+    <div class="progress-meta">
+      <span>Progression : <strong>${answeredCount} / 20</strong> questions renseignées</span>
+      <span>Barème : <strong>20 points</strong> (1 pt / question)</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+
+  if (isSub) {
+    const sc = computeLessonScore(lesson.id);
+    const report = buildReportText(lesson);
+    const phoneDigits = (state.student.phone || '').replace(/\D/g, '').replace(/^00/, '');
+    const waUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(report)}`;
+    html += `
+      <div class="score-panel">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--primary-dark);text-transform:uppercase;">Résultat du questionnaire</div>
+        <div class="score-big">${sc.total} / 20</div>
+        <div style="margin:4px 0 8px;font-weight:600;">${esc(getAppreciation(sc.total))}</div>
+        <div style="font-size:0.86rem;color:var(--muted);">Questions auto-corrigées (Q1–Q17) : <strong>${sc.objScore} / 17</strong> • Questions rédigées (Q18–Q20, auto-évaluées ci-dessous) : <strong>${sc.essayScore} / 3</strong></div>
+        <div class="report-box" id="reportPreview">${esc(report)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a class="btn btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener">Envoyer mes résultats sur WhatsApp</a>
+          <button type="button" class="btn btn-secondary" id="btnCopyReport">Copier le compte rendu</button>
+          <button type="button" class="btn btn-outline" id="btnResetLesson">Refaire ce questionnaire</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">Note : Le bouton WhatsApp prépare votre message ; vous devez ensuite appuyer sur « Envoyer » dans WhatsApp.</p>
+      </div>
+    `;
+  }
+
+  lesson.questions.forEach((q, idx) => {
+    const val = ans[idx];
+    let cardCls = 'q-card';
+    let ok = null;
+    if (isSub && q.type !== 'essay') {
+      ok = isQuestionCorrect(q, val);
+      cardCls += ok ? ' correct' : ' wrong';
+    }
+    html += `<div class="${cardCls}" data-qidx="${idx}">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} / 20 (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>`;
+
+    if (q.type === 'single') {
+      q.opts.forEach((opt, oi) => {
+        const checked = val === oi ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'multi') {
+      const arr = Array.isArray(val) ? val : [];
+      q.opts.forEach((opt, oi) => {
+        const checked = arr.includes(oi) ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="checkbox" data-multi="${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'tf') {
+      [true, false].forEach(b => {
+        const checked = val === b ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${b}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${b ? 'Vrai' : 'Faux'}</span>
+        </label>`;
+      });
+    } else if (q.type === 'short') {
+      html += `<input type="text" class="short-input" data-short="${idx}" value="${esc(val || '')}" placeholder="Saisissez votre réponse courte ici..." ${isSub ? 'disabled' : ''}>`;
+    } else {
+      html += `<textarea class="essay-input" data-essay="${idx}" placeholder="Rédigez votre réponse complète et justifiée ici..." ${isSub ? 'disabled' : ''}>${esc(val || '')}</textarea>`;
+    }
+
+    if (isSub) {
+      if (q.type === 'essay') {
+        const eg = (state.essayGrades[lesson.id] || {})[idx] ?? 0;
+        html += `<div class="feedback-box">
+          <strong>Réponse attendue :</strong> ${esc(q.model)}
+          <div class="self-grade-row">
+            <span>Auto-évaluation (ou note du professeur) :</span>
+            ${[0, 0.5, 1].map(pt => `<button type="button" class="mini-btn ${eg === pt ? 'selected' : ''}" data-egrade="${idx}" data-pt="${pt}">${pt} pt</button>`).join('')}
+          </div>
+        </div>`;
+      } else {
+        html += `<div class="feedback-box ${ok ? '' : 'bad'}">
+          <strong>${ok ? 'Bonne réponse (+1 pt)' : 'Réponse incorrecte (0 pt)'}</strong> — Attendu : <em>${esc(formatCorrectAnswer(q))}</em><br>
+          <span>${esc(q.exp)}</span>
+        </div>`;
+      }
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-secondary" id="btnFooterPrev" ${lesson.id <= 1 ? 'disabled' : ''}>← Leçon précédente</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      ${!isSub ? `<button type="button" class="btn btn-primary" id="btnSubmitQuiz">Valider et corriger (${answeredCount}/20)</button>` : `<button type="button" class="btn btn-outline" id="btnGoKey">Voir le Corrigé complet</button>`}
+    </div>
+    <button type="button" class="btn btn-secondary" id="btnFooterNext" ${lesson.id >= LESSONS.length ? 'disabled' : ''}>Leçon suivante →</button>
+  </div>`;
+
+  document.getElementById('mainContent').innerHTML = html;
+
+  if (!isSub) {
+    lesson.questions.forEach((q, idx) => {
+      if (q.type === 'single' || q.type === 'tf') {
+        document.querySelectorAll(`input[name="q_${lesson.id}_${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            state.answers[lesson.id][idx] = q.type === 'tf' ? (inp.value === 'true') : Number(inp.value);
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'multi') {
+        document.querySelectorAll(`input[data-multi="${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            const checked = [...document.querySelectorAll(`input[data-multi="${idx}"]:checked`)].map(c => Number(c.value));
+            state.answers[lesson.id][idx] = checked;
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'short') {
+        const el = document.querySelector(`input[data-short="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      } else {
+        const el = document.querySelector(`textarea[data-essay="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      }
+    });
+  } else {
+    document.querySelectorAll('[data-egrade]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.egrade);
+        const pt = Number(btn.dataset.pt);
+        if (!state.essayGrades[lesson.id]) state.essayGrades[lesson.id] = {};
+        state.essayGrades[lesson.id][qIdx] = pt;
+        saveState();
+        renderAll();
+      });
+    });
+    const copyBtn = document.getElementById('btnCopyReport');
+    if (copyBtn) copyBtn.addEventListener('click', () => {
+      const txt = buildReportText(lesson);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Compte rendu copié !')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    });
+    const resetBtn = document.getElementById('btnResetLesson');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      delete state.submitted[lesson.id];
+      delete state.answers[lesson.id];
+      delete state.essayGrades[lesson.id];
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const subBtn = document.getElementById('btnSubmitQuiz');
+  if (subBtn) subBtn.addEventListener('click', () => {
+    state.submitted[lesson.id] = true;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  const goKey = document.getElementById('btnGoKey');
+  if (goKey) goKey.addEventListener('click', () => { state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.getElementById('btnFooterPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+  document.getElementById('btnFooterNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+}
+
+function updateProgressOnly(lesson) {
+  const ans = state.answers[lesson.id] || {};
+  const count = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const fill = document.querySelector('.progress-fill');
+  if (fill) fill.style.width = `${Math.round((count / 20) * 100)}%`;
+  const meta = document.querySelector('.progress-meta span strong');
+  if (meta) meta.textContent = `${count} / 20`;
+  const sub = document.getElementById('btnSubmitQuiz');
+  if (sub) sub.textContent = `Valider et corriger (${count}/20)`;
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('Compte rendu copié !'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function renderKey() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Corrigé détaillé &amp; Barème • ${esc(lesson.theme)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">Barème total : <strong>20 points</strong> (1 point par question) • Conforme au GP et au GU SVT 4ème.</p>
+    </div>
+  `;
+  lesson.questions.forEach((q, idx) => {
+    html += `<div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>
+      <div class="feedback-box">
+        <strong>Réponse attendue :</strong> ${esc(formatCorrectAnswer(q))}<br>
+        ${q.exp ? `<span>${esc(q.exp)}</span>` : ''}
+      </div>
+    </div>`;
+  });
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-primary" id="btnBackToQuiz">← Retour au questionnaire</button>
+  </div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.getElementById('btnBackToQuiz').addEventListener('click', () => { state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+}
+
+function renderAll() {
+  renderSidebar();
+  if (state.view === 'home') renderHome();
+  else if (state.view === 'key') renderKey();
+  else renderQuiz();
+  document.getElementById('btnPrev').disabled = (state.view === 'home' || state.lessonId <= 1);
+  document.getElementById('btnNext').disabled = (state.view === 'home' || state.lessonId >= LESSONS.length);
+  document.getElementById('btnKey').disabled = (state.view === 'home');
+}
+
+loadSaved();
+
+document.getElementById('stuName').value = state.student.name;
+document.getElementById('stuClass').value = state.student.cls;
+document.getElementById('stuDate').value = state.student.date;
+document.getElementById('profPhone').value = state.student.phone;
+
+['stuName', 'stuClass', 'stuDate', 'profPhone'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => {
+    if (id === 'stuName') state.student.name = e.target.value;
+    if (id === 'stuClass') state.student.cls = e.target.value;
+    if (id === 'stuDate') state.student.date = e.target.value;
+    if (id === 'profPhone') state.student.phone = e.target.value;
+    saveState();
+  });
+});
+
+document.getElementById('btnHome').addEventListener('click', () => { state.view = 'home'; renderAll(); });
+document.getElementById('btnPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); } });
+document.getElementById('btnNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); } });
+document.getElementById('btnKey').addEventListener('click', () => {
+  state.view = state.view === 'key' ? 'quiz' : 'key';
+  renderAll();
+});
+
+renderAll();
+</script>
+</body>
+</html>

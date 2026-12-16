@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathématiques 5e — Questionnaires par Chapitre (CEM Keur Madaro • M. Diaw)</title>
+<style>
+  :root {
+    --bg: #f3f6fb;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --primary-light: #eff6ff;
+    --accent: #b45309;
+    --accent-light: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #dbe3ef;
+    --danger: #b91c1c;
+    --danger-light: #fee2e2;
+    --success: #15803d;
+    --success-light: #dcfce7;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header.inst-header {
+    background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+    color: #fff;
+    padding: 16px 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  }
+  .header-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .inst-top {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    opacity: 0.92;
+  }
+  .inst-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 4px 0 2px;
+  }
+  .inst-sub {
+    font-size: 0.9rem;
+    opacity: 0.95;
+  }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.15s, transform 0.1s;
+    text-decoration: none;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-light { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-light:hover { background: rgba(255,255,255,0.26); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-whatsapp { background: #16a34a; color: #fff; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .layout {
+    max-width: 1240px;
+    margin: 20px auto;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: 310px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { order: 2; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px;
+  }
+  .sidebar h2 {
+    font-size: 1rem;
+    margin: 0 0 12px;
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 8px;
+  }
+  .theme-group { margin-bottom: 14px; }
+  .theme-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 10px 0 6px;
+    letter-spacing: 0.03em;
+  }
+  .lesson-nav-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 10px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .lesson-nav-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+  .lesson-nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge-done { background: var(--success-light); color: var(--success); }
+  .lesson-nav-btn.active .badge-done { background: #fff; color: var(--primary-dark); }
+  .badge-todo { background: #e2e8f0; color: #475569; }
+  .lesson-nav-btn.active .badge-todo { background: rgba(255,255,255,0.22); color: #fff; }
+
+  .student-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .field-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .field-group input, .field-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    background: #fff;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .lesson-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--surface-alt);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .lesson-card h3 { margin: 4px 0; font-size: 0.98rem; color: var(--primary-dark); }
+  .lesson-card p { margin: 0; font-size: 0.82rem; color: var(--muted); }
+
+  .lesson-header {
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .lesson-header .theme-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .lesson-header h2 { margin: 4px 0 6px; font-size: 1.25rem; }
+  .obj-list {
+    margin: 8px 0 0;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  .progress-wrap {
+    margin: 12px 0 18px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: var(--primary);
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .q-card.correct { border-color: #86efac; background: #f0fdf4; }
+  .q-card.wrong { border-color: #fca5a5; background: #fef2f2; }
+  .q-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-num { font-weight: 700; color: var(--primary-dark); font-size: 0.92rem; }
+  .q-type {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+  }
+  .q-text { font-weight: 600; margin-bottom: 10px; font-size: 0.96rem; }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    background: var(--surface-alt);
+    font-size: 0.92rem;
+  }
+  .opt-label:hover { border-color: var(--primary); background: var(--primary-light); }
+  .opt-label input { margin-top: 3px; accent-color: var(--primary); }
+  .short-input, .essay-input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  .essay-input { min-height: 78px; resize: vertical; }
+
+  .feedback-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+  }
+  .feedback-box.bad { border-left-color: var(--danger); }
+
+  .score-panel {
+    background: linear-gradient(135deg, #eff6ff, #f0f9ff);
+    border: 2px solid #93c5fd;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+  }
+  .score-big {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-dark);
+  }
+  .report-box {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.84rem;
+    white-space: pre-wrap;
+    max-height: 240px;
+    overflow-y: auto;
+    margin: 10px 0;
+  }
+  .self-grade-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.84rem;
+  }
+  .mini-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+  .mini-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .actions-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+  }
+</style>
+</head>
+<body>
+
+<header class="inst-header">
+  <div class="header-inner">
+    <div>
+      <div class="inst-top">République du Sénégal • IA Thiès • IEF Thiès Département • CEM Keur Madaro</div>
+      <div class="inst-title">Mathématiques 5e — Questionnaires séparés par chapitre</div>
+      <div class="inst-sub">Professeur : Monsieur Diaw • Programme officiel (GP &amp; GU) • 15 chapitres × 20 questions</div>
+    </div>
+    <div class="nav-bar">
+      <button type="button" class="btn btn-light" id="btnHome">Accueil</button>
+      <button type="button" class="btn btn-light" id="btnPrev">Précédent</button>
+      <button type="button" class="btn btn-light" id="btnNext">Suivant</button>
+      <button type="button" class="btn btn-light" id="btnKey">Corrigé</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar card">
+    <h2>Programme Maths 5e (15 Chapitres)</h2>
+    <div id="sidebarList"></div>
+  </aside>
+
+  <main>
+    <section class="card" style="margin-bottom:16px;">
+      <div class="student-bar">
+        <div class="field-group">
+          <label for="stuName">Nom et Prénom de l'élève</label>
+          <input type="text" id="stuName" placeholder="Ex. : Moussa Ndiaye">
+        </div>
+        <div class="field-group">
+          <label for="stuClass">Classe</label>
+          <select id="stuClass">
+            <option value="5e A">5e A</option>
+<option value="5e B">5e B</option>
+<option value="5e C">5e C</option>
+<option value="5e D">5e D</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="stuDate">Date</label>
+          <input type="date" id="stuDate">
+        </div>
+        <div class="field-group">
+          <label for="profPhone">WhatsApp du Professeur</label>
+          <input type="tel" id="profPhone" placeholder="00221776849061">
+        </div>
+      </div>
+    </section>
+
+    <section id="mainContent" class="card"></section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const LESSONS = [{"id": 1, "theme": "Activités numériques", "title": "Chapitre 1 : Puissances dans 𝔻", "duration": "4h", "objectives": ["Définir la puissance aⁿ d'un nombre décimal a pour n entier naturel.", "Appliquer les propriétés : aⁿ × aᵖ = aⁿ⁺ᵖ, (aⁿ)ᵖ = aⁿˣᵖ et (a × b)ⁿ = aⁿ × bⁿ.", "Respecter la priorité des puissances dans un calcul."], "questions": [{"type": "single", "q": "Que vaut 2⁵ ?", "opts": ["10", "16", "32", "25"], "ans": 2, "exp": "2⁵ = 2 × 2 × 2 × 2 × 2 = 32."}, {"type": "single", "q": "Comment s'écrit le produit 3 × 3 × 3 × 3 sous forme de puissance ?", "opts": ["3 × 4", "4³", "3⁴", "12"], "ans": 2, "exp": "Le facteur 3 apparaît 4 fois : 3⁴."}, {"type": "single", "q": "Pour tout nombre décimal a non nul, que vaut a⁰ ?", "opts": ["0", "1", "a", "10"], "ans": 1, "exp": "Par convention, pour a ≠ 0, a⁰ = 1."}, {"type": "single", "q": "Simplifie le produit 5³ × 5⁴ :", "opts": ["5¹²", "5⁷", "25⁷", "10⁷"], "ans": 1, "exp": "aⁿ × aᵖ = aⁿ⁺ᵖ, donc 5³ × 5⁴ = 5³⁺⁴ = 5⁷."}, {"type": "single", "q": "Simplifie (7²)⁵ :", "opts": ["7⁷", "7¹⁰", "7³", "14⁵"], "ans": 1, "exp": "(aⁿ)ᵖ = aⁿˣᵖ, donc (7²)⁵ = 7²ˣ⁵ = 7¹⁰."}, {"type": "single", "q": "Calcule 2 × 3² :", "opts": ["36", "18", "12", "81"], "ans": 1, "exp": "La puissance est prioritaire sur la multiplication : 3² = 9, puis 2 × 9 = 18."}, {"type": "multi", "q": "Quelles égalités sont vraies ?", "opts": ["(7 × 5)⁶ = 7⁶ × 5⁶", "2⁵ = 32", "1,5¹ = 1,5", "4² = 2⁴"], "ans": [0, 1, 2, 3], "exp": "4² = 16 et 2⁴ = 16 ; toutes ces égalités sont vraies."}, {"type": "multi", "q": "Quelles expressions sont égales à 10⁵ ?", "opts": ["10 × 10 × 10 × 10 × 10", "100 000", "(2 × 5)⁵", "50"], "ans": [0, 1, 2], "exp": "10⁵ = 100 000 = 2⁵ × 5⁵ = (2 × 5)⁵."}, {"type": "multi", "q": "Parmi ces égalités, lesquelles sont FAUSSES ?", "opts": ["2 × 7³ = (2 × 7)³", "2 × 3² = 36", "(11⁷)⁵ = 11¹²", "3⁴ × 3² = 3⁶"], "ans": [0, 1, 2], "exp": "2 × 7³ ≠ 14³ ; 2 × 3² = 18 ; (11⁷)⁵ = 11³⁵. Seule 3⁴ × 3² = 3⁶ est vraie."}, {"type": "multi", "q": "Quels nombres plus petits que 20 s'écrivent sous la forme 2ⁿ (avec n ≥ 1) ?", "opts": ["2", "4", "8", "16"], "ans": [0, 1, 2, 3], "exp": "2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16 (et 2⁵ = 32 > 20)."}, {"type": "tf", "q": "(0,1)² = 0,01.", "ans": true, "exp": "Vrai : 0,1 × 0,1 = 0,01."}, {"type": "tf", "q": "aⁿ × bⁿ = (a + b)ⁿ.", "ans": false, "exp": "Faux : aⁿ × bⁿ = (a × b)ⁿ."}, {"type": "tf", "q": "1²⁰²⁶ = 1.", "ans": true, "exp": "Vrai : toute puissance de 1 vaut 1."}, {"type": "tf", "q": "2³ + 2² = 2⁵.", "ans": false, "exp": "Faux : 2³ + 2² = 8 + 4 = 12, alors que 2⁵ = 32."}, {"type": "short", "q": "Calcule : 5³.", "keywords": ["125"], "model": "125", "exp": "5 × 5 × 5 = 125."}, {"type": "short", "q": "Écris sous forme d'une seule puissance : 14,3² × 14,3⁵.", "keywords": ["14,3^7", "14,3⁷", "14.3^7", "14,3 puissance 7"], "model": "14,3⁷", "exp": "14,3²⁺⁵ = 14,3⁷."}, {"type": "short", "q": "Calcule : (1,5)².", "keywords": ["2,25", "2.25"], "model": "2,25", "exp": "1,5 × 1,5 = 2,25."}, {"type": "essay", "q": "Montre que 4a² × 25b² = (10ab)².", "model": "4a² × 25b² = (4 × 25) × a² × b² = 100 × a² × b² = 10² × a² × b² = (10ab)²."}, {"type": "essay", "q": "Calcule étape par étape : A = 3 + 2 × 5² − 4³.", "model": "A = 3 + 2 × 25 − 64 = 3 + 50 − 64 (ou dans 𝔻 si possible) : ici 53 − 64 = −11."}, {"type": "essay", "q": "Écris 8a³ × 27b³ sous la forme d'un cube (k·a·b)³ en détaillant les étapes.", "model": "8 = 2³ et 27 = 3³, donc 8a³ × 27b³ = 2³ × a³ × 3³ × b³ = (2 × 3 × a × b)³ = (6ab)³."}]}, {"id": 2, "theme": "Activités numériques", "title": "Chapitre 2 : Multiples et diviseurs", "duration": "5h", "objectives": ["Reconnaître multiples, diviseurs et appliquer les critères de divisibilité (2, 3, 5, 9, 10).", "Identifier un nombre premier et décomposer un entier en produit de facteurs premiers.", "Déterminer le PGCD et le PPCM de deux entiers."], "questions": [{"type": "single", "q": "Lequel de ces nombres est un nombre premier ?", "opts": ["1", "9", "17", "21"], "ans": 2, "exp": "17 n'a exactement que deux diviseurs : 1 et 17 (1 n'en a qu'un)."}, {"type": "single", "q": "Un nombre entier est divisible par 3 lorsque :", "opts": ["Son dernier chiffre est 3", "La somme de ses chiffres est un multiple de 3", "Il est impair", "Il se termine par 0"], "ans": 1, "exp": "Critère de divisibilité par 3 : la somme des chiffres est divisible par 3."}, {"type": "single", "q": "Quelle est la décomposition en produit de facteurs premiers de 60 ?", "opts": ["4 × 15", "2² × 3 × 5", "2 × 30", "6 × 10"], "ans": 1, "exp": "60 = 4 × 15 = 2² × 3 × 5."}, {"type": "single", "q": "Quel est le PGCD de 12 et 18 ?", "opts": ["3", "6", "12", "36"], "ans": 1, "exp": "Diviseurs communs de 12 et 18 : 1, 2, 3, 6. Le plus grand est 6."}, {"type": "single", "q": "Quel est le PPCM de 6 et 8 ?", "opts": ["2", "14", "24", "48"], "ans": 2, "exp": "Multiples de 8 : 8, 16, 24... 24 est aussi multiple de 6."}, {"type": "single", "q": "140 est-il un multiple de 10 ?", "opts": ["Non", "Oui, car 140 = 10 × 14", "Oui, car 1 + 4 + 0 = 5", "Impossible à savoir"], "ans": 1, "exp": "140 se termine par 0 : 140 = 10 × 14."}, {"type": "multi", "q": "Parmi ces nombres, lesquels sont premiers ?", "opts": ["2", "19", "47", "91"], "ans": [0, 1, 2], "exp": "91 = 7 × 13 n'est pas premier ; 2, 19 et 47 sont premiers."}, {"type": "multi", "q": "Quels sont des diviseurs communs à 24 et 36 ?", "opts": ["2", "6", "12", "18"], "ans": [0, 1, 2], "exp": "18 divise 36 mais ne divise pas 24."}, {"type": "multi", "q": "Quelles affirmations sur le nombre 123 sont vraies ?", "opts": ["123 est divisible par 3", "123 est divisible par 9", "123 = 3 × 41", "123 est premier"], "ans": [0, 2], "exp": "1 + 2 + 3 = 6 (multiple de 3, pas de 9) ; 123 = 3 × 41."}, {"type": "multi", "q": "Soient A = 2⁴ × 7 × 11 et B = 2³ × 7² × 11³ × 5. Quels facteurs composent PGCD(A, B) ?", "opts": ["2³", "7", "11", "5"], "ans": [0, 1, 2], "exp": "Pour le PGCD, on prend les facteurs premiers communs avec les plus petits exposants : 2³ × 7 × 11."}, {"type": "tf", "q": "2 est le seul nombre premier pair.", "ans": true, "exp": "Vrai : tout autre nombre pair est divisible par 2."}, {"type": "tf", "q": "1 est un nombre premier.", "ans": false, "exp": "Faux : un nombre premier doit avoir exactement deux diviseurs distincts, or 1 n'a qu'un seul diviseur."}, {"type": "tf", "q": "Tout multiple de 9 est aussi un multiple de 3.", "ans": true, "exp": "Vrai : 9 = 3 × 3."}, {"type": "tf", "q": "Le PGCD de deux nombres premiers distincts est toujours égal à 1.", "ans": true, "exp": "Vrai : ils n'ont que 1 comme diviseur commun."}, {"type": "short", "q": "Décompose 42 en produit de facteurs premiers.", "keywords": ["2 x 3 x 7", "2 × 3 × 7", "2*3*7"], "model": "2 × 3 × 7", "exp": "42 = 2 × 21 = 2 × 3 × 7."}, {"type": "short", "q": "Quel est le PGCD de 20 et 30 ?", "keywords": ["10"], "model": "10", "exp": "Les diviseurs de 20 sont 1,2,4,5,10,20 et ceux de 30 sont 1,2,3,5,6,10,15,30."}, {"type": "short", "q": "Quel est le PPCM de 14 et 15 ?", "keywords": ["210"], "model": "210", "exp": "14 et 15 n'ont aucun facteur premier commun, donc PPCM(14 ; 15) = 14 × 15 = 210."}, {"type": "essay", "q": "Décompose 36 et 84 en produits de facteurs premiers, puis déduis-en leur PGCD et leur PPCM.", "model": "36 = 2² × 3² et 84 = 2² × 3 × 7. PGCD(36 ; 84) = 2² × 3 = 12. PPCM(36 ; 84) = 2² × 3² × 7 = 252."}, {"type": "essay", "q": "Explique la règle pratique pour vérifier si un nombre entier (comme 131) est premier.", "model": "On teste la divisibilité de 131 par les nombres premiers successifs (2, 3, 5, 7, 11...) jusqu'à ce que le carré du diviseur dépasse 131 (ou que le quotient devienne inférieur au diviseur). Comme 11² = 121 < 131 < 13² = 169 et qu'aucun de 2, 3, 5, 7, 11 ne divise 131, 131 est premier."}, {"type": "essay", "q": "Un fleuriste dispose de 56 roses blanches et 60 roses rouges. Il veut faire le maximum de bouquets identiques utilisant toutes les fleurs. Combien de bouquets peut-il faire et quelle sera la composition de chaque bouquet ?", "model": "On cherche PGCD(56 ; 60). 56 = 2³ × 7 et 60 = 2² × 3 × 5, donc PGCD = 2² = 4 bouquets. Chaque bouquet contiendra 56 ÷ 4 = 14 roses blanches et 60 ÷ 4 = 15 roses rouges."}]}, {"id": 3, "theme": "Activités numériques", "title": "Chapitre 3 : Les fractions", "duration": "8h", "objectives": ["Simplifier une fraction jusqu'à la rendre irréductible.", "Comparer deux fractions (même dénominateur, même numérateur, ou réduction au même dénominateur).", "Additionner, soustraire et multiplier des fractions."], "questions": [{"type": "single", "q": "Laquelle de ces fractions est irréductible ?", "opts": ["24/30", "15/25", "38/41", "18/27"], "ans": 2, "exp": "38 et 41 sont premiers entre eux (PGCD = 1) : 38/41 est irréductible."}, {"type": "single", "q": "Simplifie au maximum la fraction 24/30 :", "opts": ["12/15", "4/5", "8/10", "6/5"], "ans": 1, "exp": "On divise numérateur et dénominateur par PGCD(24 ; 30) = 6 : 24/30 = 4/5."}, {"type": "single", "q": "Compare 5/7 et 5/9 :", "opts": ["5/7 < 5/9", "5/7 = 5/9", "5/7 > 5/9", "On ne peut pas comparer"], "ans": 2, "exp": "À numérateur égal positif, la plus grande fraction est celle qui a le plus petit dénominateur : 5/7 > 5/9."}, {"type": "single", "q": "Calcule 2/5 + 1/3 :", "opts": ["3/8", "11/15", "3/15", "7/15"], "ans": 1, "exp": "2/5 + 1/3 = 6/15 + 5/15 = 11/15."}, {"type": "single", "q": "Calcule 3/4 × 5/7 :", "opts": ["8/11", "15/28", "21/20", "15/11"], "ans": 1, "exp": "(3 × 5) / (4 × 7) = 15/28."}, {"type": "single", "q": "Dans une classe, 3/5 des 35 élèves pratiquent le football. Combien sont-ils ?", "opts": ["15", "21", "25", "7"], "ans": 1, "exp": "(3 × 35) ÷ 5 = 21 élèves."}, {"type": "multi", "q": "Quelles fractions sont égales à 3/4 ?", "opts": ["6/8", "15/20", "9/16", "75/100"], "ans": [0, 1, 3], "exp": "9/16 ≠ 3/4 (car 3×16 = 48 ≠ 4×9 = 36)."}, {"type": "multi", "q": "Quelles fractions sont strictement supérieures à 1 ?", "opts": ["7/5", "12/12", "9/4", "3/8"], "ans": [0, 2], "exp": "Une fraction positive est > 1 lorsque son numérateur est strictement supérieur à son dénominateur."}, {"type": "multi", "q": "Quels calculs sont exacts ?", "opts": ["5/6 − 1/6 = 4/6 = 2/3", "2 + 1/4 = 9/4", "4 × 3/8 = 3/2", "1/2 + 1/3 = 2/5"], "ans": [0, 1, 2], "exp": "1/2 + 1/3 = 5/6 (on n'additionne pas les dénominateurs)."}, {"type": "multi", "q": "Pour comparer 5/6 et 7/9, quelles méthodes sont valides ?", "opts": ["Réduire au dénominateur 18 : 15/18 et 14/18", "Calculer les produits en croix : 5×9 = 45 et 6×7 = 42", "Comparer directement 5 et 7", "Conclure 5/6 > 7/9"], "ans": [0, 1, 3], "exp": "On ne compare les numérateurs qu'après réduction au même dénominateur."}, {"type": "tf", "q": "Pour additionner deux fractions de même dénominateur, on additionne les numérateurs et on conserve le dénominateur.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Une fraction est irréductible lorsque son numérateur et son dénominateur n'ont que 1 comme diviseur commun.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "3/5 < 2/5.", "ans": false, "exp": "Faux : 3 > 2 donc 3/5 > 2/5."}, {"type": "tf", "q": "Multiplier par 1/2 revient à diviser par 2.", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Rends irréductible la fraction 125/75.", "keywords": ["5/3"], "model": "5/3", "exp": "125 ÷ 25 = 5 et 75 ÷ 25 = 3, donc 5/3."}, {"type": "short", "q": "Calcule et simplifie : 7/12 + 5/12.", "keywords": ["1", "12/12"], "model": "1", "exp": "12/12 = 1."}, {"type": "short", "q": "Calcule : 2/3 × 9/4 (sous forme irréductible).", "keywords": ["3/2", "1,5"], "model": "3/2", "exp": "(2 × 9) / (3 × 4) = 18/12 = 3/2."}, {"type": "essay", "q": "Calcule et donne le résultat sous forme irréductible : A = 5/6 − 1/4 + 2/3.", "model": "Dénominateur commun 12 : A = 10/12 − 3/12 + 8/12 = 15/12 = 5/4."}, {"type": "essay", "q": "Range dans l'ordre croissant les fractions suivantes : 2/3 ; 5/6 ; 7/12 ; 1/2.", "model": "On réduit sur 12 : 2/3 = 8/12 ; 5/6 = 10/12 ; 7/12 ; 1/2 = 6/12. Ordre croissant : 1/2 < 7/12 < 2/3 < 5/6."}, {"type": "essay", "q": "Awa dépense 1/3 de son argent de poche pour un livre et 1/4 pour un cahier. Quelle fraction de son argent a-t-elle dépensée et quelle fraction lui reste-t-il ?", "model": "Dépense : 1/3 + 1/4 = 4/12 + 3/12 = 7/12. Reste : 1 − 7/12 = 5/12."}]}, {"id": 4, "theme": "Activités numériques", "title": "Chapitre 4 : Proportionnalité", "duration": "4h", "objectives": ["Calculer un coefficient de proportionnalité, une quatrième proportionnelle.", "Calculer et appliquer une échelle, une vitesse moyenne ou un pourcentage.", "Résoudre des problèmes de proportionnalité."], "questions": [{"type": "single", "q": "Sur une carte à l'échelle 1/100 000, 1 cm représente en réalité :", "opts": ["100 m", "1 km", "10 km", "100 km"], "ans": 1, "exp": "100 000 cm = 1 000 m = 1 km."}, {"type": "single", "q": "Un cycliste parcourt 45 km en 1 h 30 min (1,5 h). Quelle est sa vitesse moyenne ?", "opts": ["25 km/h", "30 km/h", "35 km/h", "67,5 km/h"], "ans": 1, "exp": "v = d ÷ t = 45 ÷ 1,5 = 30 km/h."}, {"type": "single", "q": "Dans un tableau de proportionnalité, 4 correspond à 14 et 10 correspond à x. Que vaut x ?", "opts": ["20", "35", "28", "40"], "ans": 1, "exp": "x = (14 × 10) ÷ 4 = 35."}, {"type": "single", "q": "Un article à 12 000 F augmente de 10 %. Quel est son nouveau prix ?", "opts": ["12 100 F", "13 200 F", "10 800 F", "14 400 F"], "ans": 1, "exp": "10 % de 12 000 = 1 200 F. Nouveau prix : 12 000 + 1 200 = 13 200 F."}, {"type": "single", "q": "Quelle formule relie la distance d, la vitesse v et la durée t ?", "opts": ["v = d × t", "d = v × t", "t = v × d", "d = v ÷ t"], "ans": 1, "exp": "d = v × t (et v = d ÷ t)."}, {"type": "single", "q": "Une maquette d'une salle de 8 m de long est réalisée à l'échelle 1/200. Quelle est sa longueur sur le plan ?", "opts": ["4 cm", "40 cm", "2,5 cm", "16 cm"], "ans": 0, "exp": "8 m = 800 cm ; 800 ÷ 200 = 4 cm."}, {"type": "multi", "q": "Lesquelles de ces situations sont des situations de proportionnalité ?", "opts": ["Le prix du carburant en fonction du nombre de litres", "La distance parcourue à vitesse constante en fonction du temps", "L'âge d'une personne et sa masse", "Le périmètre d'un carré en fonction de son côté (P = 4c)"], "ans": [0, 1, 3], "exp": "L'âge et la masse ne sont pas proportionnels."}, {"type": "multi", "q": "Un plan est à l'échelle 1/50 000. Quelles affirmations sont vraies ?", "opts": ["1 cm sur le plan vaut 500 m en réalité", "6 cm sur le plan valent 3 km en réalité", "2 km en réalité valent 4 cm sur le plan", "L'échelle est un agrandissement"], "ans": [0, 1, 2], "exp": "1/50 000 < 1, c'est une réduction."}, {"type": "multi", "q": "Dans un tableau à deux colonnes (3 ; 7,5) et (8 ; 20) :", "opts": ["Le coefficient de proportionnalité vaut 2,5", "3 × 20 = 7,5 × 8 = 60", "Ce tableau est proportionnel", "Le coefficient vaut 3"], "ans": [0, 1, 2], "exp": "7,5 ÷ 3 = 2,5 et 20 ÷ 8 = 2,5."}, {"type": "multi", "q": "Si une voiture roule à 80 km/h :", "opts": ["En 2 h, elle parcourt 160 km", "En 30 min (0,5 h), elle parcourt 40 km", "Pour parcourir 240 km, il lui faut 3 h", "En 15 min, elle parcourt 30 km"], "ans": [0, 1, 2], "exp": "En 15 min (0,25 h), elle parcourt 80 × 0,25 = 20 km."}, {"type": "tf", "q": "L'aire d'un carré est proportionnelle à la longueur de son côté.", "ans": false, "exp": "Faux : si on double le côté, l'aire est multipliée par 4."}, {"type": "tf", "q": "Dans un tableau de proportionnalité, les produits en croix sont égaux.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Une échelle de 5/1 correspond à un agrandissement.", "ans": true, "exp": "Vrai : le numérateur est plus grand que le dénominateur."}, {"type": "tf", "q": "Augmenter un prix de 10 % puis le diminuer de 10 % redonne exactement le prix initial.", "ans": false, "exp": "Faux : 100 → 110 → 99."}, {"type": "short", "q": "Trouve x dans le tableau de proportionnalité : (6 ; 15) et (x ; 25).", "keywords": ["10"], "model": "10", "exp": "x = (6 × 25) ÷ 15 = 150 ÷ 15 = 10."}, {"type": "short", "q": "Une distance réelle de 15 km est représentée par 3 cm sur une carte. Quelle est l'échelle ?", "keywords": ["1/500000", "1/500 000", "1 : 500000"], "model": "1/500 000", "exp": "15 km = 1 500 000 cm ; 3 / 1 500 000 = 1 / 500 000."}, {"type": "short", "q": "Un train met 2 h 30 min pour parcourir 200 km. Quelle est sa vitesse moyenne en km/h ?", "keywords": ["80", "80 km/h"], "model": "80 km/h", "exp": "2 h 30 min = 2,5 h ; 200 ÷ 2,5 = 80 km/h."}, {"type": "essay", "q": "La distance entre Thiès et Dakar est d'environ 70 km. Sur une carte à l'échelle 1/1 000 000, quelle longueur en centimètres sépare les deux villes ?", "model": "70 km = 7 000 000 cm. Sur la carte : 7 000 000 ÷ 1 000 000 = 7 cm."}, {"type": "essay", "q": "Dans un collège de 800 élèves, 440 élèves habitent à Keur Madaro. Quel pourcentage des élèves représentent-ils ?", "model": "(440 ÷ 800) × 100 = 0,55 × 100 = 55 %."}, {"type": "essay", "q": "Un automobiliste quitte Thiès à 8 h 15 min et arrive à Saint-Louis (distante de 195 km) à 10 h 45 min. Calcule sa durée de trajet et sa vitesse moyenne.", "model": "Durée = 10 h 45 − 8 h 15 = 2 h 30 min = 2,5 h. Vitesse moyenne = 195 ÷ 2,5 = 78 km/h."}]}, {"id": 5, "theme": "Activités numériques", "title": "Chapitre 5 : Nombres décimaux relatifs", "duration": "5h", "objectives": ["Comparer et ranger des nombres décimaux relatifs.", "Maîtriser l'addition et la soustraction de deux nombres décimaux relatifs.", "Calculer une somme algébrique et résoudre l'équation a + x = b."], "questions": [{"type": "single", "q": "Calcule (+7) − (+12) :", "opts": ["+19", "−19", "−5", "+5"], "ans": 2, "exp": "Soustraire +12 revient à ajouter −12 : (+7) + (−12) = −5."}, {"type": "single", "q": "Calcule (−6) − (−10) :", "opts": ["−16", "+4", "−4", "+16"], "ans": 1, "exp": "Soustraire −10 revient à ajouter +10 : (−6) + (+10) = +4."}, {"type": "single", "q": "Quelle est l'écriture simplifiée de (−4) + (+9) − (−3) ?", "opts": ["−4 + 9 − 3", "−4 + 9 + 3", "4 − 9 + 3", "−4 − 9 + 3"], "ans": 1, "exp": "−(−3) = +3, donc −4 + 9 + 3 = 8."}, {"type": "single", "q": "Résous l'équation x + 7 = 3 :", "opts": ["x = 10", "x = −4", "x = 4", "x = −10"], "ans": 1, "exp": "x = 3 − 7 = −4."}, {"type": "single", "q": "Laquelle de ces inégalités est vraie ?", "opts": ["−4,5 > −4,2", "−1,05 < −1,5", "−3,8 < −3,2", "−0,1 < −0,9"], "ans": 2, "exp": "3,8 > 3,2 donc −3,8 < −3,2."}, {"type": "single", "q": "Calcule A = −12 + 7 − 3 + 8 :", "opts": ["0", "−10", "+2", "−2"], "ans": 0, "exp": "Positifs : 7 + 8 = 15 ; négatifs : −12 − 3 = −15 ; 15 − 15 = 0."}, {"type": "multi", "q": "Quelles égalités sont exactes ?", "opts": ["(−5) − (+3) = −8", "(−5) − (−3) = −2", "(+5) − (−3) = +8", "(+5) − (+3) = −2"], "ans": [0, 1, 2], "exp": "(+5) − (+3) = +2."}, {"type": "multi", "q": "Quelles valeurs de x vérifient x − 4 = −9 ?", "opts": ["x = −5", "x = −9 + 4", "x = −13", "x = 5"], "ans": [0, 1], "exp": "x = −9 + 4 = −5."}, {"type": "multi", "q": "Pour calculer (−15) + (+8) + (+15) + (−12), on peut :", "opts": ["Éliminer les opposés (−15) et (+15)", "Calculer (+8) + (−12)", "Obtenir −4", "Obtenir +4"], "ans": [0, 1, 2], "exp": "−15 + 15 = 0, et 8 − 12 = −4."}, {"type": "multi", "q": "Quels nombres sont compris entre −3 et −2 ?", "opts": ["−2,5", "−2,01", "−3,1", "−2,99"], "ans": [0, 1, 3], "exp": "−3,1 est plus petit que −3."}, {"type": "tf", "q": "Soustraire un nombre relatif revient à ajouter son opposé.", "ans": true, "exp": "Vrai : a − b = a + opp(b)."}, {"type": "tf", "q": "La différence entre deux nombres négatifs est toujours négative.", "ans": false, "exp": "Faux : (−2) − (−5) = −2 + 5 = +3 > 0."}, {"type": "tf", "q": "−7,25 > −7,3.", "ans": true, "exp": "Vrai : 7,25 < 7,3 donc −7,25 > −7,3."}, {"type": "tf", "q": "Si a + x = b, alors x = b − a.", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Calcule : (−8) − (+5) + (+13).", "keywords": ["0"], "model": "0", "exp": "−8 − 5 + 13 = −13 + 13 = 0."}, {"type": "short", "q": "Résous : x + 12 = 5.", "keywords": ["-7", "−7", "x = -7", "x = −7"], "model": "x = −7", "exp": "x = 5 − 12 = −7."}, {"type": "short", "q": "Calcule la distance entre les points A(−4,5) et B(+2,5) sur une droite graduée.", "keywords": ["7"], "model": "7", "exp": "2,5 − (−4,5) = 7."}, {"type": "essay", "q": "Calcule en détaillant les étapes : B = (+14) − (−6) + (−11) − (+9).", "model": "B = 14 + 6 − 11 − 9 = 20 − 20 = 0."}, {"type": "essay", "q": "Résous les deux équations suivantes : (1) x + 4,5 = −2 ; (2) x − 3,2 = −1,2.", "model": "(1) x = −2 − 4,5 = −6,5. (2) x = −1,2 + 3,2 = +2."}, {"type": "essay", "q": "Range dans l'ordre décroissant : −3,4 ; +1,2 ; −3,04 ; −0,5 ; −3,45 ; 0.", "model": "Ordre décroissant : +1,2 > 0 > −0,5 > −3,04 > −3,4 > −3,45."}]}, {"id": 6, "theme": "Activités numériques", "title": "Chapitre 6 : Représentation graphique d'un tableau de correspondance", "duration": "4h", "objectives": ["Placer les points associés à un tableau de correspondance dans un repère.", "Reconnaître graphiquement une situation de proportionnalité (points alignés avec l'origine O).", "Lire et exploiter une représentation graphique."], "questions": [{"type": "single", "q": "La représentation graphique d'une situation de proportionnalité est formée de :", "opts": ["Points alignés sur une droite ne passant pas par O", "Points alignés sur une droite passant par l'origine O", "Une courbe quelconque", "Points dispersés"], "ans": 1, "exp": "La proportionnalité se traduit par une droite passant par O(0 ; 0)."}, {"type": "single", "q": "Dans un repère, si un tableau donne x = 3 et y = 12, quel point place-t-on ?", "opts": ["(12 ; 3)", "(3 ; 12)", "(3 ; 4)", "(0 ; 12)"], "ans": 1, "exp": "x est en abscisse et y en ordonnée : (3 ; 12)."}, {"type": "single", "q": "Les points O(0 ; 0), A(2 ; 6) et B(5 ; 15) sont-ils sur une même droite ?", "opts": ["Non", "Oui, car 6/2 = 15/5 = 3", "Seulement A et B", "Impossible à savoir"], "ans": 1, "exp": "y = 3x pour tous ces points : ils sont alignés avec l'origine O."}, {"type": "single", "q": "Si la droite passe par O(0 ; 0) et M(4 ; 10), quel est le coefficient de proportionnalité ?", "opts": ["2", "2,5", "0,4", "6"], "ans": 1, "exp": "10 ÷ 4 = 2,5."}, {"type": "single", "q": "Un graphique montre des points alignés sur une droite passant par (0 ; 5). Est-ce une situation de proportionnalité ?", "opts": ["Oui", "Non, car la droite ne passe pas par O(0 ; 0)", "Oui, de coefficient 5", "Toujours"], "ans": 1, "exp": "Pour qu'il y ait proportionnalité, la droite doit passer par (0 ; 0)."}, {"type": "single", "q": "Sur le graphique du prix de mangues (500 F/kg), quelle est l'ordonnée du point d'abscisse 3 kg ?", "opts": ["500", "1 000", "1 500", "2 000"], "ans": 2, "exp": "3 × 500 = 1 500 F."}, {"type": "multi", "q": "Quelles conditions garantissent qu'un graphique représente une proportionnalité ?", "opts": ["Tous les points sont alignés", "La droite passe par l'origine O(0 ; 0)", "Chaque point vérifie y = k × x avec k constant", "La droite est parallèle à l'axe des abscisses (y = 4)"], "ans": [0, 1, 2], "exp": "Une droite horizontale y = 4 ne passe pas par O(0 ; 0)."}, {"type": "multi", "q": "On donne la droite passant par O(0 ; 0) et A(2 ; 8). Quels points appartiennent à cette droite ?", "opts": ["B(1 ; 4)", "C(3 ; 12)", "D(5 ; 20)", "E(4 ; 12)"], "ans": [0, 1, 2], "exp": "Ici y = 4x ; pour E(4 ; 12), 4 × 4 = 16 ≠ 12."}, {"type": "multi", "q": "Pour construire la représentation graphique d'un tableau de correspondance :", "opts": ["On choisit des unités adaptées sur les deux axes", "On place l'abscisse horizontalement et l'ordonnée verticalement", "On relie les points à la règle si le phénomène est continu et linéaire", "On inverse toujours abscisse et ordonnée"], "ans": [0, 1, 2], "exp": "L'abscisse est horizontale et l'ordonnée verticale."}, {"type": "multi", "q": "Soit le graphique d'un trajet à 60 km/h (temps t en abscisse, distance d en ordonnée) :", "opts": ["Pour t = 0 h, d = 0 km", "Pour t = 2 h, d = 120 km", "Si d = 90 km, alors t = 1,5 h", "La droite passe par (1 ; 30)"], "ans": [0, 1, 2], "exp": "Pour t = 1 h, d = 60 km, donc la droite passe par (1 ; 60)."}, {"type": "tf", "q": "Si des points sont alignés mais que la droite ne passe pas par O(0 ; 0), ce n'est pas une proportionnalité.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Une courbe qui passe par l'origine O(0 ; 0) représente toujours une proportionnalité.", "ans": false, "exp": "Faux : les points doivent être alignés sur une droite passant par O."}, {"type": "tf", "q": "Sur le graphique d'une proportionnalité de coefficient 3, le point d'abscisse 4 a pour ordonnée 12.", "ans": true, "exp": "Vrai : 3 × 4 = 12."}, {"type": "tf", "q": "L'axe horizontal d'un repère s'appelle l'axe des ordonnées.", "ans": false, "exp": "Faux : c'est l'axe des abscisses."}, {"type": "short", "q": "Une droite passe par O(0 ; 0) et P(5 ; 35). Quel est le coefficient de proportionnalité ?", "keywords": ["7"], "model": "7", "exp": "35 ÷ 5 = 7."}, {"type": "short", "q": "Sur une droite passant par O et (2 ; 9), quelle est l'ordonnée du point d'abscisse 6 ?", "keywords": ["27"], "model": "27", "exp": "Coefficient = 4,5 ; 6 × 4,5 = 27."}, {"type": "short", "q": "Les points (0 ; 0), (2 ; 5) et (4 ; 9) sont-ils alignés ?", "keywords": ["non"], "model": "Non", "exp": "5/2 = 2,5 alors que 9/4 = 2,25 ≠ 2,5."}, {"type": "essay", "q": "Un tableau associe à x ∈ {0 ; 2 ; 4 ; 6} les valeurs y ∈ {0 ; 5 ; 10 ; 15}. Ce tableau traduit-il une proportionnalité ? Que peux-tu dire de sa représentation graphique ?", "model": "Oui, car 5/2 = 10/4 = 15/6 = 2,5 (et pour x = 0, y = 0). Sa représentation graphique est une demi-droite (ou droite) passant par l'origine O(0 ; 0) et les points (2 ; 5), (4 ; 10), (6 ; 15)."}, {"type": "essay", "q": "Une droite de proportionnalité passe par O(0 ; 0) et A(4 ; 12). Calcule son coefficient, puis trouve l'ordonnée de B d'abscisse 7 et l'abscisse de C d'ordonnée 30.", "model": "Coefficient k = 12 ÷ 4 = 3. Pour B : y = 3 × 7 = 21. Pour C : x = 30 ÷ 3 = 10."}, {"type": "essay", "q": "Explique comment reconnaître sur un graphique s'il y a proportionnalité ou non entre deux grandeurs.", "model": "On vérifie deux conditions : 1) les points représentatifs sont tous alignés sur une même droite ; 2) cette droite passe par l'origine O(0 ; 0) du repère."}]}, {"id": 7, "theme": "Activités géométriques", "title": "Chapitre 7 : Symétrie centrale", "duration": "5h", "objectives": ["Construire le symétrique d'un point, d'un segment, d'une droite, d'un cercle par rapport à un point O.", "Connaître les propriétés de conservation et le parallélisme de l'image d'une droite.", "Identifier le centre de symétrie de figures usuelles."], "questions": [{"type": "single", "q": "Le point A' est le symétrique de A par rapport au point O lorsque :", "opts": ["O est le milieu de [AA']", "A est le milieu de [OA']", "OA = AA'", "(OA) ⊥ (OA')"], "ans": 0, "exp": "Par définition, O est le milieu du segment [AA']."}, {"type": "single", "q": "Quel est le symétrique d'une droite (d) par rapport à un point O ?", "opts": ["Une droite perpendiculaire à (d)", "Une droite parallèle à (d)", "Un cercle", "Un segment"], "ans": 1, "exp": "Le symétrique d'une droite par une symétrie centrale est une droite parallèle."}, {"type": "single", "q": "Combien de centres de symétrie possède un parallélogramme ?", "opts": ["0", "1", "2", "4"], "ans": 1, "exp": "Il possède 1 centre de symétrie : le point d'intersection de ses diagonales."}, {"type": "single", "q": "Quelle figure possède un centre de symétrie mais aucun axe de symétrie ?", "opts": ["Le rectangle", "Le parallélogramme quelconque", "Le carré", "Le triangle équilatéral"], "ans": 1, "exp": "Un parallélogramme non rectangle/non losange a un centre de symétrie mais aucun axe de symétrie."}, {"type": "single", "q": "Quel est le symétrique du point O par rapport au point O ?", "opts": ["Aucun", "O lui-même", "Un point à l'infini", "Le milieu"], "ans": 1, "exp": "Le centre O est le seul point invariant par la symétrie de centre O."}, {"type": "single", "q": "Si [A'B'] est le symétrique de [AB] par rapport à O et AB = 5 cm, combien mesure A'B' ?", "opts": ["2,5 cm", "5 cm", "10 cm", "Impossible à savoir"], "ans": 1, "exp": "La symétrie centrale conserve les longueurs : A'B' = AB = 5 cm."}, {"type": "multi", "q": "La symétrie centrale conserve :", "opts": ["Les longueurs", "Les mesures d'angles", "L'alignement et le parallélisme", "Les aires"], "ans": [0, 1, 2, 3], "exp": "La symétrie centrale est une isométrie : elle conserve toutes ces grandeurs."}, {"type": "multi", "q": "Quelles figures possèdent un centre de symétrie ?", "opts": ["Le segment", "Le cercle", "Le rectangle et le losange", "Le triangle équilatéral"], "ans": [0, 1, 2], "exp": "Un triangle équilatéral n'a pas de centre de symétrie (mais 3 axes)."}, {"type": "multi", "q": "Si A' et B' sont les symétriques de A et B par rapport à O, alors :", "opts": ["O est le milieu de [AA'] et de [BB']", "ABA'B' est un parallélogramme (si O, A, B non alignés)", "(A'B') ∥ (AB)", "A'B' = 2 × AB"], "ans": [0, 1, 2], "exp": "A'B' = AB (et non 2×AB)."}, {"type": "multi", "q": "Le symétrique d'un cercle C(I ; r) par rapport à O est :", "opts": ["Un cercle de centre I' (symétrique de I par rapport à O)", "Un cercle de même rayon r", "Un cercle de rayon 2r", "Un cercle de même aire"], "ans": [0, 1, 3], "exp": "Le rayon reste égal à r."}, {"type": "tf", "q": "Le symétrique d'une demi-droite [AB) par rapport à O est une demi-droite parallèle et de sens contraire.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Un triangle quelconque possède un centre de symétrie.", "ans": false, "exp": "Faux : aucun triangle n'a de centre de symétrie."}, {"type": "tf", "q": "Si O est le milieu de [MN], alors M et N sont symétriques par rapport à O.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "La symétrie centrale correspond à un demi-tour (180°) autour du centre O.", "ans": true, "exp": "Vrai."}, {"type": "short", "q": "Si I' est le symétrique de I par rapport à O et OI = 3,5 cm, combien mesure II' ?", "keywords": ["7", "7 cm"], "model": "7 cm", "exp": "O est le milieu de [II'], donc II' = 2 × 3,5 = 7 cm."}, {"type": "short", "q": "Quelle lettre majuscule parmi A, M, S, T possède un centre de symétrie ?", "keywords": ["S", "s"], "model": "S", "exp": "La lettre S possède un centre de symétrie (demi-tour), contrairement à A, M, T."}, {"type": "short", "q": "Quel est le centre de symétrie d'un segment [AB] ?", "keywords": ["milieu", "son milieu", "le milieu de [AB]"], "model": "Le milieu de [AB]", "exp": "Le milieu du segment est son unique centre de symétrie."}, {"type": "essay", "q": "Soit ABC un triangle et O un point extérieur. On construit A', B', C' symétriques de A, B, C par rapport à O. Démontre que (A'B') ∥ (AB) et A'B' = AB.", "model": "A' et B' sont les symétriques de A et B par rapport à O. Or le symétrique d'une droite par une symétrie centrale est une droite parallèle, et la symétrie centrale conserve les longueurs. Donc (A'B') ∥ (AB) et A'B' = AB."}, {"type": "essay", "q": "Explique comment construire le symétrique A' d'un point A par rapport à O à la règle et au compas.", "model": "1. Tracer la demi-droite [AO). 2. Pointer le compas en O avec l'ouverture OA et reporter cette longueur de l'autre côté de O sur [AO) pour obtenir A' tel que OA' = OA."}, {"type": "essay", "q": "Cite trois figures géométriques usuelles qui ont à la fois un centre de symétrie et au moins deux axes de symétrie.", "model": "Le rectangle (1 centre, 2 axes), le losange (1 centre, 2 axes), le carré (1 centre, 4 axes), le cercle (1 centre, une infinité d'axes)."}]}, {"id": 8, "theme": "Activités géométriques", "title": "Chapitre 8 : Angles", "duration": "4h", "objectives": ["Identifier des angles adjacents, complémentaires, supplémentaires, opposés par le sommet.", "Identifier des angles alternes-internes et correspondants formés par deux droites et une sécante.", "Utiliser le parallélisme de deux droites pour calculer la mesure d'un angle."], "questions": [{"type": "single", "q": "Deux angles opposés par le sommet ont toujours :", "opts": ["Une somme de 90°", "Une somme de 180°", "La même mesure", "Des côtés parallèles uniquement"], "ans": 2, "exp": "Deux angles opposés par le sommet sont toujours égaux."}, {"type": "single", "q": "Deux angles dont la somme des mesures vaut 180° sont :", "opts": ["Complémentaires", "Supplémentaires", "Opposés par le sommet", "Aigus"], "ans": 1, "exp": "Supplémentaires : somme = 180°. Complémentaires : somme = 90°."}, {"type": "single", "q": "Si deux droites parallèles sont coupées par une sécante, alors deux angles alternes-internes sont :", "opts": ["Complémentaires", "De même mesure", "Toujours droits", "Inégaux"], "ans": 1, "exp": "Les angles alternes-internes formés par deux parallèles ont la même mesure."}, {"type": "single", "q": "Si deux droites coupées par une sécante forment deux angles correspondants égaux, alors ces deux droites sont :", "opts": ["Perpendiculaires", "Parallèles", "Confondues obligatoirement", "Sécantes"], "ans": 1, "exp": "C'est une propriété de reconnaissance du parallélisme."}, {"type": "single", "q": "Deux angles sont complémentaires. L'un mesure 37°. Combien mesure l'autre ?", "opts": ["143°", "53°", "63°", "43°"], "ans": 1, "exp": "90° − 37° = 53°."}, {"type": "single", "q": "Deux droites parallèles coupées par une sécante forment un angle de 115°. Quel est la mesure d'un angle correspondant ?", "opts": ["65°", "115°", "25°", "180°"], "ans": 1, "exp": "Deux angles correspondants formés par des parallèles sont égaux : 115°."}, {"type": "multi", "q": "Quelles paires d'angles ont toujours la même mesure lorsque deux parallèles sont coupées par une sécante ?", "opts": ["Angles opposés par le sommet", "Angles alternes-internes", "Angles correspondants", "Angles adjacents"], "ans": [0, 1, 2], "exp": "Deux angles adjacents n'ont pas forcément la même mesure."}, {"type": "multi", "q": "Deux angles de 48° et 132° sont :", "opts": ["Supplémentaires", "Complémentaires", "De somme 180°", "Opposés par le sommet"], "ans": [0, 2], "exp": "48° + 132° = 180°, donc ils sont supplémentaires."}, {"type": "multi", "q": "Pour reconnaître que deux droites (d₁) et (d₂) coupées par une sécante sont parallèles, il suffit de montrer :", "opts": ["Deux angles alternes-internes égaux", "Deux angles correspondants égaux", "Deux angles intérieurs d'un même côté supplémentaires", "Deux angles opposés par le sommet égaux"], "ans": [0, 1, 2], "exp": "Des angles opposés par le sommet sont toujours égaux, même si les droites ne sont pas parallèles."}, {"type": "multi", "q": "Si ∠A et ∠B sont complémentaires et égaux, alors :", "opts": ["∠A + ∠B = 90°", "∠A = 45°", "∠B = 45°", "∠A = 90°"], "ans": [0, 1, 2], "exp": "90° ÷ 2 = 45°."}, {"type": "tf", "q": "Deux angles opposés par le sommet sont toujours supplémentaires.", "ans": false, "exp": "Faux : ils ont la même mesure, leur somme n'est 180° que s'ils valent 90° chacun."}, {"type": "tf", "q": "Si deux droites parallèles sont coupées par une sécante, les angles correspondants ont la même mesure.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Deux angles complémentaires peuvent être tous les deux obtus.", "ans": false, "exp": "Faux : un angle obtus mesure > 90°, donc la somme dépasserait 180°."}, {"type": "tf", "q": "Un angle de 60° et un angle de 30° sont complémentaires.", "ans": true, "exp": "Vrai : 60° + 30° = 90°."}, {"type": "short", "q": "Calcule le supplément d'un angle de 72°.", "keywords": ["108", "108°"], "model": "108°", "exp": "180° − 72° = 108°."}, {"type": "short", "q": "Calcule le complément d'un angle de 28°.", "keywords": ["62", "62°"], "model": "62°", "exp": "90° − 28° = 62°."}, {"type": "short", "q": "Deux droites (d) et (d') sont parallèles. Une sécante forme avec (d) un angle de 54°. Quelle est la mesure de l'angle alterne-interne avec lui ?", "keywords": ["54", "54°"], "model": "54°", "exp": "Les angles alternes-internes formés par des parallèles sont égaux : 54°."}, {"type": "essay", "q": "Deux droites (xy) et (zt) sont coupées par une sécante (uv) respectivement en A et B. L'angle ∠xAB mesure 65° et l'angle alterne-interne ∠ABt mesure 65°. Que peux-tu conclure pour (xy) et (zt) ? Justifie.", "model": "Les angles ∠xAB et ∠ABt sont alternes-internes et ont la même mesure (65°). Propriété : Si deux droites coupées par une sécante forment deux angles alternes-internes égaux, alors ces droites sont parallèles. Donc (xy) ∥ (zt)."}, {"type": "essay", "q": "Deux droites sécantes forment quatre angles autour de leur point d'intersection O. L'un d'eux mesure 40°. Calcule la mesure des trois autres angles.", "model": "L'angle opposé par le sommet mesure aussi 40°. Les deux autres angles sont supplémentaires avec 40°, donc ils mesurent chacun 180° − 40° = 140°."}, {"type": "essay", "q": "Soient deux angles complémentaires ∠A et ∠B tels que ∠A mesure le double de ∠B. Calcule ∠A et ∠B.", "model": "∠A + ∠B = 90° et ∠A = 2 × ∠B, donc 3 × ∠B = 90°, soit ∠B = 30° et ∠A = 60°."}]}, {"id": 9, "theme": "Activités géométriques", "title": "Chapitre 9 : Parallélogramme", "duration": "8h", "objectives": ["Construire un parallélogramme à la règle et au compas.", "Connaître les propriétés des diagonales, des côtés et des angles d'un parallélogramme.", "Reconnaître qu'un quadrilatère est un parallélogramme."], "questions": [{"type": "single", "q": "Un parallélogramme est un quadrilatère dont :", "opts": ["Les 4 côtés sont égaux", "Les côtés opposés sont parallèles deux à deux", "Les 4 angles sont droits", "Les diagonales sont perpendiculaires"], "ans": 1, "exp": "Définition : un parallélogramme a ses côtés opposés parallèles deux à deux."}, {"type": "single", "q": "Dans un parallélogramme ABCD, les diagonales [AC] et [BD] :", "opts": ["Sont toujours de même longueur", "Se coupent en leur milieu", "Sont toujours perpendiculaires", "Ne se coupent pas"], "ans": 1, "exp": "Les diagonales d'un parallélogramme se coupent en leur milieu."}, {"type": "single", "q": "Dans un parallélogramme ABCD, si ∠A = 70°, combien mesure l'angle opposé ∠C ?", "opts": ["110°", "70°", "20°", "140°"], "ans": 1, "exp": "Les angles opposés d'un parallélogramme ont la même mesure : ∠C = 70°."}, {"type": "single", "q": "Dans un parallélogramme ABCD, si ∠A = 70°, combien mesure l'angle consécutif ∠B ?", "opts": ["70°", "110°", "20°", "90°"], "ans": 1, "exp": "Deux angles consécutifs sont supplémentaires : 180° − 70° = 110°."}, {"type": "single", "q": "Si un quadrilatère non croisé a ses côtés opposés de même longueur deux à deux, alors c'est :", "opts": ["Un trapèze quelconque", "Un parallélogramme", "Un losange obligatoirement", "Un rectangle obligatoirement"], "ans": 1, "exp": "C'est une propriété de reconnaissance du parallélogramme."}, {"type": "single", "q": "Dans un parallélogramme ABCD, AB = 6 cm et BC = 4 cm. Quel est son périmètre ?", "opts": ["10 cm", "20 cm", "24 cm", "12 cm"], "ans": 1, "exp": "P = 2 × (6 + 4) = 20 cm."}, {"type": "multi", "q": "Quelles propriétés caractérisent un parallélogramme ?", "opts": ["Les diagonales se coupent en leur milieu", "Les côtés opposés ont la même longueur", "Les angles opposés ont la même mesure", "Deux angles consécutifs sont supplémentaires"], "ans": [0, 1, 2, 3], "exp": "Toutes ces quatre propriétés sont vraies pour tout parallélogramme."}, {"type": "multi", "q": "Pour démontrer qu'un quadrilatère ABCD (non croisé) est un parallélogramme, il suffit de montrer que :", "opts": ["(AB) ∥ (CD) et (AD) ∥ (BC)", "[AC] et [BD] ont le même milieu", "AB = CD et BC = AD", "AC = BD seulement"], "ans": [0, 1, 2], "exp": "AC = BD ne suffit pas (un trapèze isocèle a aussi des diagonales égales)."}, {"type": "multi", "q": "Si ABCD est un parallélogramme de centre O :", "opts": ["O est le milieu de [AC]", "O est le milieu de [BD]", "O est le centre de symétrie de ABCD", "OA = OB obligatoirement"], "ans": [0, 1, 2], "exp": "OA = OB n'est vrai que si c'est un rectangle."}, {"type": "multi", "q": "Si (AB) ∥ (CD) et AB = CD (quadrilatère non croisé ABCD), alors :", "opts": ["ABCD est un parallélogramme", "(AD) ∥ (BC)", "AD = BC", "ABCD est un carré"], "ans": [0, 1, 2], "exp": "Deux côtés opposés parallèles et de même longueur suffisent pour avoir un parallélogramme."}, {"type": "tf", "q": "Dans tout parallélogramme, les angles opposés ont la même mesure.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Si les diagonales d'un quadrilatère se coupent en leur milieu, c'est un parallélogramme.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Deux angles consécutifs d'un parallélogramme sont complémentaires.", "ans": false, "exp": "Faux : ils sont supplémentaires (somme = 180°)."}, {"type": "tf", "q": "Un parallélogramme a quatre axes de symétrie.", "ans": false, "exp": "Faux : un parallélogramme quelconque n'a aucun axe de symétrie (il a un centre de symétrie)."}, {"type": "short", "q": "Dans le parallélogramme EFGH, EF = 8 cm. Combien mesure GH ?", "keywords": ["8", "8 cm"], "model": "8 cm", "exp": "Les côtés opposés ont la même longueur : GH = EF = 8 cm."}, {"type": "short", "q": "Dans le parallélogramme MNOP, ∠M = 115°. Combien mesure ∠N ?", "keywords": ["65", "65°"], "model": "65°", "exp": "180° − 115° = 65°."}, {"type": "short", "q": "Si I est le milieu de [AC] et aussi le milieu de [BD], quelle est la nature du quadrilatère ABCD ?", "keywords": ["parallélogramme", "parallelogramme", "un parallélogramme"], "model": "Un parallélogramme", "exp": "Ses diagonales se coupent en leur milieu."}, {"type": "essay", "q": "Décris comment construire un parallélogramme ABCD à la règle et au compas connaissant les points A, B et D (non alignés).", "model": "1. Tracer les segments [AB] et [AD]. 2. Prendre l'ouverture AB au compas et tracer un arc de centre D. 3. Prendre l'ouverture AD au compas et tracer un arc de centre B. 4. Leur intersection est C ; tracer [BC] et [DC]."}, {"type": "essay", "q": "Soit ABC un triangle et I le milieu de [BC]. On place D le symétrique de A par rapport à I. Démontre que ABDC est un parallélogramme.", "model": "I est le milieu de [BC] par hypothèse. Comme D est le symétrique de A par rapport à I, I est aussi le milieu de [AD]. Les diagonales [BC] et [AD] se coupent en leur milieu I, donc ABDC est un parallélogramme."}, {"type": "essay", "q": "Un parallélogramme MNPQ a un angle ∠M = 58°. Calcule les mesures des trois autres angles ∠N, ∠P et ∠Q en justifiant.", "model": "∠P = ∠M = 58° (angles opposés égaux). ∠N = ∠Q = 180° − 58° = 122° (angles consécutifs supplémentaires)."}]}, {"id": 10, "theme": "Activités géométriques", "title": "Chapitre 10 : Triangles", "duration": "5h", "objectives": ["Connaître et appliquer la somme des angles d'un triangle (180°).", "Connaître les propriétés angulaires des triangles particuliers.", "Connaître les droites remarquables : hauteur, médiane, médiatrice, bissectrice."], "questions": [{"type": "single", "q": "Quelle est la somme des mesures des trois angles d'un triangle ?", "opts": ["90°", "180°", "270°", "360°"], "ans": 1, "exp": "Dans tout triangle, la somme des angles vaut 180°."}, {"type": "single", "q": "Dans un triangle ABC, ∠A = 50° et ∠B = 60°. Combien mesure ∠C ?", "opts": ["60°", "70°", "80°", "50°"], "ans": 1, "exp": "∠C = 180° − (50° + 60°) = 70°."}, {"type": "single", "q": "Dans un triangle rectangle, les deux angles aigus sont :", "opts": ["Égaux", "Complémentaires", "Supplémentaires", "Obtus"], "ans": 1, "exp": "Leur somme vaut 180° − 90° = 90°."}, {"type": "single", "q": "Comment appelle-t-on la droite passant par un sommet et le milieu du côté opposé ?", "opts": ["Une hauteur", "Une médiane", "Une médiatrice", "Une bissectrice"], "ans": 1, "exp": "La médiane relie un sommet au milieu du côté opposé."}, {"type": "single", "q": "Comment appelle-t-on la droite passant par un sommet et perpendiculaire au côté opposé ?", "opts": ["Une hauteur", "Une médiane", "Une médiatrice", "Une bissectrice"], "ans": 0, "exp": "La hauteur issue d'un sommet est perpendiculaire au côté opposé."}, {"type": "single", "q": "Un triangle isocèle en A a un angle au sommet ∠A = 40°. Combien mesure chacun des deux angles à la base ?", "opts": ["40°", "70°", "80°", "140°"], "ans": 1, "exp": "(180° − 40°) ÷ 2 = 140° ÷ 2 = 70°."}, {"type": "multi", "q": "Quelles affirmations sur le triangle équilatéral sont vraies ?", "opts": ["Ses trois angles mesurent 60°", "Chaque hauteur est aussi médiane, médiatrice et bissectrice", "Il a 3 côtés égaux", "Il possède un angle droit"], "ans": [0, 1, 2], "exp": "Ses angles mesurent tous 60°."}, {"type": "multi", "q": "Dans un triangle rectangle isocèle :", "opts": ["Un angle mesure 90°", "Les deux autres angles mesurent 45° chacun", "Deux côtés sont de même longueur", "L'hypoténuse est égale aux côtés de l'angle droit"], "ans": [0, 1, 2], "exp": "L'hypoténuse est strictement plus grande que les côtés de l'angle droit."}, {"type": "multi", "q": "Quelles droites remarquables d'un triangle sont concourantes en un même point ?", "opts": ["Les trois médiatrices (centre du cercle circonscrit)", "Les trois hauteurs (orthocentre)", "Les trois médianes (centre de gravité)", "Les trois bissectrices (centre du cercle inscrit)"], "ans": [0, 1, 2, 3], "exp": "Les 4 familles de droites remarquables sont chacune concourantes."}, {"type": "multi", "q": "Si un triangle a deux angles de 55° et 70°, alors :", "opts": ["Le troisième angle mesure 55°", "Ce triangle est isocèle", "Ce triangle est équilatéral", "La somme des angles fait 180°"], "ans": [0, 1, 3], "exp": "55° + 70° + 55° = 180° ; il a deux angles égaux (55°), donc il est isocèle."}, {"type": "tf", "q": "Un triangle peut avoir deux angles obtus.", "ans": false, "exp": "Faux : la somme dépasserait 180°."}, {"type": "tf", "q": "Le centre du cercle circonscrit à un triangle est le point de concours de ses médiatrices.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Dans un triangle isocèle, les deux angles à la base ont la même mesure.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "La médiane est toujours perpendiculaire au côté opposé.", "ans": false, "exp": "Faux : c'est la hauteur qui est perpendiculaire (la médiane ne l'est que dans les triangles isocèles pour le sommet principal)."}, {"type": "short", "q": "Dans un triangle rectangle, un angle aigu mesure 34°. Combien mesure l'autre angle aigu ?", "keywords": ["56", "56°"], "model": "56°", "exp": "90° − 34° = 56°."}, {"type": "short", "q": "Dans un triangle isocèle en B, l'angle à la base ∠A mesure 52°. Combien mesure l'angle au sommet ∠B ?", "keywords": ["76", "76°"], "model": "76°", "exp": "∠C = ∠A = 52°, donc ∠B = 180° − 2 × 52° = 76°."}, {"type": "short", "q": "Quelle est la mesure de chaque angle d'un triangle équilatéral ?", "keywords": ["60", "60°"], "model": "60°", "exp": "180° ÷ 3 = 60°."}, {"type": "essay", "q": "Dans un triangle MNP, ∠M = 48° et ∠N = 42°. Calcule ∠P et déduis-en la nature précise du triangle MNP.", "model": "∠P = 180° − (48° + 42°) = 180° − 90° = 90°. Le triangle MNP est donc rectangle en P."}, {"type": "essay", "q": "Un triangle ABC a une base BC = 8 cm et la hauteur issue de A mesure 5 cm. Calcule son aire.", "model": "Aire = (BC × h) ÷ 2 = (8 × 5) ÷ 2 = 20 cm²."}, {"type": "essay", "q": "Distingue clairement la hauteur issue de A et la médiane issue de A dans un triangle ABC quelconque.", "model": "La hauteur issue de A est la droite passant par A et perpendiculaire à (BC). La médiane issue de A est la droite passant par A et par le milieu de [BC]."}]}, {"id": 11, "theme": "Activités géométriques", "title": "Chapitre 11 : Trapèze", "duration": "3h", "objectives": ["Définir un trapèze (petite base, grande base, hauteur).", "Reconnaître un trapèze rectangle et un trapèze isocèle.", "Calculer l'aire d'un trapèze : A = [(B + b) × h] ÷ 2."], "questions": [{"type": "single", "q": "Un trapèze est un quadrilatère qui possède :", "opts": ["Quatre côtés égaux", "Au moins deux côtés opposés parallèles", "Quatre angles droits", "Des diagonales perpendiculaires"], "ans": 1, "exp": "Un trapèze a deux côtés opposés parallèles appelés bases."}, {"type": "single", "q": "Quelle est la formule de l'aire d'un trapèze de grande base B, petite base b et hauteur h ?", "opts": ["(B × b) × h", "[(B + b) × h] ÷ 2", "(B − b) × h", "B + b + h"], "ans": 1, "exp": "Aire du trapèze = [(B + b) × h] ÷ 2."}, {"type": "single", "q": "Un trapèze qui possède un angle droit (et donc deux angles droits consécutifs) est un :", "opts": ["Trapèze isocèle", "Trapèze rectangle", "Losange", "Parallélogramme"], "ans": 1, "exp": "Un trapèze rectangle a un côté non parallèle perpendiculaire aux deux bases."}, {"type": "single", "q": "Un trapèze isocèle a :", "opts": ["Ses deux côtés non parallèles de même longueur", "Quatre côtés de même longueur", "Un angle droit", "Ses bases égales"], "ans": 0, "exp": "Ses deux côtés obliques sont égaux et il possède un axe de symétrie."}, {"type": "single", "q": "Calcule l'aire d'un trapèze de bases 10 cm et 6 cm, et de hauteur 5 cm :", "opts": ["80 cm²", "40 cm²", "30 cm²", "21 cm²"], "ans": 1, "exp": "A = [(10 + 6) × 5] ÷ 2 = (16 × 5) ÷ 2 = 40 cm²."}, {"type": "single", "q": "Dans un trapèze isocèle, les diagonales sont :", "opts": ["Perpendiculaires", "De même longueur", "De longueurs différentes", "Confondues"], "ans": 1, "exp": "Les diagonales d'un trapèze isocèle ont la même longueur."}, {"type": "multi", "q": "Quelles propriétés possède un trapèze isocèle ?", "opts": ["Ses deux côtés non parallèles sont égaux", "Ses angles à une même base sont égaux", "Il possède un axe de symétrie (médiatrice commune des bases)", "Ses quatre angles sont toujours droits"], "ans": [0, 1, 2], "exp": "Un trapèze isocèle non rectangle n'a pas d'angle droit."}, {"type": "multi", "q": "Dans tout trapèze ABCD de bases [AB] et [CD] :", "opts": ["(AB) ∥ (CD)", "Les deux angles consécutifs ∠A et ∠D (entre les bases) sont supplémentaires", "La hauteur est perpendiculaire aux deux bases", "AB = CD obligatoirement"], "ans": [0, 1, 2], "exp": "En général la petite base b et la grande base B ont des longueurs différentes."}, {"type": "multi", "q": "Un trapèze rectangle possède :", "opts": ["Deux bases parallèles", "Un côté perpendiculaire aux deux bases", "Exactement deux angles droits (si non rectangle)", "Quatre côtés égaux"], "ans": [0, 1, 2], "exp": "Si le côté est perpendiculaire à une base, il l'est aussi à l'autre base parallèle."}, {"type": "multi", "q": "Quels trapèzes ont une aire de 30 cm² ?", "opts": ["B = 8 cm, b = 4 cm, h = 5 cm", "B = 10 cm, b = 5 cm, h = 4 cm", "B = 6 cm, b = 4 cm, h = 3 cm", "B = 7 cm, b = 3 cm, h = 6 cm"], "ans": [0, 1, 3], "exp": "[(8+4)×5]÷2 = 30 ; [(10+5)×4]÷2 = 30 ; [(7+3)×6]÷2 = 30 ; [(6+4)×3]÷2 = 15."}, {"type": "tf", "q": "Tout parallélogramme est un trapèze particulier.", "ans": true, "exp": "Vrai : ses deux bases sont parallèles (il a même deux paires de côtés parallèles)."}, {"type": "tf", "q": "Dans un trapèze rectangle, il n'y a qu'un seul angle droit.", "ans": false, "exp": "Faux : comme les bases sont parallèles, la perpendiculaire à l'une est perpendiculaire à l'autre, donc il y a au moins deux angles droits."}, {"type": "tf", "q": "L'aire d'un trapèze vaut le produit de la demi-somme des bases par la hauteur.", "ans": true, "exp": "Vrai : [(B + b) ÷ 2] × h."}, {"type": "tf", "q": "Un trapèze isocèle possède un axe de symétrie.", "ans": true, "exp": "Vrai : la médiatrice commune des deux bases."}, {"type": "short", "q": "Calcule l'aire d'un trapèze avec B = 12 m, b = 8 m et h = 4 m.", "keywords": ["40", "40 m2", "40 m²"], "model": "40 m²", "exp": "[(12 + 8) × 4] ÷ 2 = (20 × 4) ÷ 2 = 40 m²."}, {"type": "short", "q": "Dans un trapèze isocèle ABCD de bases [AB] et [CD], ∠D = 65°. Combien mesure ∠C ?", "keywords": ["65", "65°"], "model": "65°", "exp": "Les deux angles à la même base [CD] ont la même mesure : 65°."}, {"type": "short", "q": "Dans un trapèze ABCD de bases [AB] et [CD], si ∠A = 110°, combien mesure ∠D ?", "keywords": ["70", "70°"], "model": "70°", "exp": "∠A et ∠D sont supplémentaires (angles intérieurs d'un même côté) : 180° − 110° = 70°."}, {"type": "essay", "q": "Un champ en forme de trapèze a une grande base de 60 m, une petite base de 40 m et une hauteur de 35 m. Calcule son aire en m² puis en ares.", "model": "A = [(60 + 40) × 35] ÷ 2 = (100 × 35) ÷ 2 = 1 750 m², soit 17,5 ares."}, {"type": "essay", "q": "Un trapèze a une aire de 45 cm², une grande base de 10 cm et une hauteur de 6 cm. Calcule la longueur de sa petite base b.", "model": "45 = [(10 + b) × 6] ÷ 2 = (10 + b) × 3. Donc 10 + b = 45 ÷ 3 = 15, d'où b = 15 − 10 = 5 cm."}, {"type": "essay", "q": "Cite les propriétés permettant de reconnaître un trapèze isocèle et un trapèze rectangle.", "model": "Trapèze isocèle : deux bases parallèles et deux côtés non parallèles de même longueur (ou angles à la base égaux, axe de symétrie). Trapèze rectangle : deux bases parallèles et un côté perpendiculaire aux bases (deux angles droits)."}]}, {"id": 12, "theme": "Activités géométriques", "title": "Chapitre 12 : Rectangle", "duration": "3h", "objectives": ["Connaître les propriétés des angles, côtés et diagonales du rectangle.", "Reconnaître qu'un parallélogramme ou un quadrilatère est un rectangle.", "Calculer le périmètre et l'aire d'un rectangle."], "questions": [{"type": "single", "q": "Un rectangle est un quadrilatère qui a :", "opts": ["Quatre côtés égaux", "Quatre angles droits", "Des diagonales perpendiculaires", "Un seul angle droit"], "ans": 1, "exp": "Définition : un quadrilatère qui possède quatre angles droits (ou trois) est un rectangle."}, {"type": "single", "q": "Dans un rectangle, les diagonales :", "opts": ["Sont toujours perpendiculaires", "Ont la même longueur et se coupent en leur milieu", "Sont des axes de symétrie", "Sont parallèles"], "ans": 1, "exp": "Les diagonales d'un rectangle ont la même longueur et se coupent en leur milieu."}, {"type": "single", "q": "Si un parallélogramme possède un angle droit, alors c'est :", "opts": ["Un losange", "Un rectangle", "Un trapèze quelconque", "Un triangle"], "ans": 1, "exp": "Un parallélogramme ayant un angle droit a ses 4 angles droits : c'est un rectangle."}, {"type": "single", "q": "Si un parallélogramme a ses diagonales de même longueur, alors c'est :", "opts": ["Un losange", "Un rectangle", "Un trapèze", "Impossible à conclure"], "ans": 1, "exp": "C'est une propriété caractéristique du rectangle parmi les parallélogrammes."}, {"type": "single", "q": "Un rectangle a pour longueur 9 cm et pour largeur 4 cm. Quel est son périmètre ?", "opts": ["13 cm", "26 cm", "36 cm", "18 cm"], "ans": 1, "exp": "P = 2 × (9 + 4) = 26 cm."}, {"type": "single", "q": "Combien d'axes de symétrie possède un rectangle non carré ?", "opts": ["1", "2", "4", "0"], "ans": 1, "exp": "Les médiatrices de ses côtés forment 2 axes de symétrie."}, {"type": "multi", "q": "Quelles propriétés possède tout rectangle ABCD ?", "opts": ["(AB) ⊥ (BC)", "AC = BD", "Les diagonales se coupent en leur milieu O", "OA = OB = OC = OD"], "ans": [0, 1, 2, 3], "exp": "Comme AC = BD et O est leur milieu, les quatre demi-diagonales sont égales (cercle circonscrit de centre O)."}, {"type": "multi", "q": "Pour prouver qu'un quadrilatère est un rectangle, il suffit de prouver :", "opts": ["Qu'il a trois angles droits", "Que c'est un parallélogramme avec un angle droit", "Que c'est un parallélogramme avec des diagonales de même longueur", "Qu'il a deux côtés égaux seulement"], "ans": [0, 1, 2], "exp": "Trois angles droits impliquent que le 4e vaut 360° − 270° = 90°."}, {"type": "multi", "q": "Un rectangle a un périmètre de 30 cm et une largeur de 5 cm. Que valent ses grandeurs ?", "opts": ["Demi-périmètre = 15 cm", "Longueur = 10 cm", "Aire = 50 cm²", "Longueur = 25 cm"], "ans": [0, 1, 2], "exp": "L = 15 − 5 = 10 cm, Aire = 10 × 5 = 50 cm²."}, {"type": "multi", "q": "Les sommets d'un rectangle ABCD appartiennent tous à :", "opts": ["Un même cercle de centre O (intersection des diagonales)", "Un cercle de diamètre [AC]", "Un cercle de rayon OA", "Quatre cercles différents uniquement"], "ans": [0, 1, 2], "exp": "OA = OB = OC = OD, donc A, B, C, D sont cocycliques."}, {"type": "tf", "q": "Tout rectangle est un parallélogramme.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Les diagonales d'un rectangle non carré sont perpendiculaires.", "ans": false, "exp": "Faux : elles sont de même longueur, mais perpendiculaires seulement si c'est un carré."}, {"type": "tf", "q": "Si un quadrilatère a ses diagonales de même longueur, c'est toujours un rectangle.", "ans": false, "exp": "Faux : un trapèze isocèle a aussi des diagonales égales sans se couper en leur milieu."}, {"type": "tf", "q": "Un rectangle possède un centre de symétrie.", "ans": true, "exp": "Vrai : le point d'intersection de ses diagonales."}, {"type": "short", "q": "Dans un rectangle ABCD de centre O, si AC = 11 cm, combien mesure OB ?", "keywords": ["5,5", "5,5 cm"], "model": "5,5 cm", "exp": "BD = AC = 11 cm, et O est le milieu de [BD], donc OB = 5,5 cm."}, {"type": "short", "q": "Calcule l'aire d'un rectangle de longueur 15 m et de largeur 6 m.", "keywords": ["90", "90 m2", "90 m²"], "model": "90 m²", "exp": "15 × 6 = 90 m²."}, {"type": "short", "q": "Si un quadrilatère possède trois angles droits, quelle est sa nature ?", "keywords": ["rectangle", "un rectangle"], "model": "Un rectangle", "exp": "Le 4e angle vaut 360° − 3 × 90° = 90°."}, {"type": "essay", "q": "Soit un cercle de centre O et deux diamètres distincts [AC] et [BD]. Démontre que le quadrilatère ABCD est un rectangle.", "model": "O est le milieu des deux diamètres [AC] et [BD], donc ABCD est un parallélogramme. De plus, tous les diamètres d'un cercle ont la même longueur, donc AC = BD. Un parallélogramme ayant ses diagonales de même longueur est un rectangle."}, {"type": "essay", "q": "Un jardin rectangulaire a une aire de 180 m² et une longueur de 15 m. Calcule sa largeur puis son périmètre.", "model": "Largeur = 180 ÷ 15 = 12 m. Périmètre = 2 × (15 + 12) = 2 × 27 = 54 m."}, {"type": "essay", "q": "Cite les deux propriétés qui permettent de passer du parallélogramme au rectangle.", "model": "1. Un parallélogramme qui a un angle droit est un rectangle. 2. Un parallélogramme dont les diagonales ont la même longueur est un rectangle."}]}, {"id": 13, "theme": "Activités géométriques", "title": "Chapitre 13 : Losange", "duration": "3h", "objectives": ["Connaître les propriétés des côtés, angles et diagonales du losange.", "Reconnaître qu'un quadrilatère ou un parallélogramme est un losange.", "Calculer le périmètre et l'aire d'un losange : A = (D × d) ÷ 2."], "questions": [{"type": "single", "q": "Un losange est un quadrilatère qui a :", "opts": ["Quatre angles droits", "Quatre côtés de même longueur", "Des diagonales de même longueur", "Deux côtés parallèles seulement"], "ans": 1, "exp": "Définition : un quadrilatère ayant quatre côtés de même longueur est un losange."}, {"type": "single", "q": "Dans un losange, les diagonales sont toujours :", "opts": ["De même longueur", "Perpendiculaires et se coupent en leur milieu", "Parallèles", "Égales au côté"], "ans": 1, "exp": "Les diagonales d'un losange sont perpendiculaires et se coupent en leur milieu."}, {"type": "single", "q": "Quelle est la formule de l'aire d'un losange de diagonales D et d ?", "opts": ["D × d", "(D × d) ÷ 2", "4 × D", "D + d"], "ans": 1, "exp": "Aire du losange = (grande diagonale × petite diagonale) ÷ 2."}, {"type": "single", "q": "Si un parallélogramme a deux côtés consécutifs de même longueur, alors c'est :", "opts": ["Un rectangle", "Un losange", "Un trapèze", "Un triangle"], "ans": 1, "exp": "Si AB = BC dans un parallélogramme ABCD, alors AB = BC = CD = DA : c'est un losange."}, {"type": "single", "q": "Si un parallélogramme a ses diagonales perpendiculaires, alors c'est :", "opts": ["Un rectangle", "Un losange", "Un trapèze", "Un cercle"], "ans": 1, "exp": "C'est une propriété de reconnaissance du losange."}, {"type": "single", "q": "Calcule l'aire d'un losange dont les diagonales mesurent 8 cm et 5 cm :", "opts": ["40 cm²", "20 cm²", "13 cm²", "26 cm²"], "ans": 1, "exp": "(8 × 5) ÷ 2 = 20 cm²."}, {"type": "multi", "q": "Quelles propriétés possède tout losange ABCD ?", "opts": ["AB = BC = CD = DA", "(AC) ⊥ (BD)", "[AC] et [BD] ont le même milieu", "Les diagonales sont axes de symétrie"], "ans": [0, 1, 2, 3], "exp": "Les deux diagonales sont les 2 axes de symétrie du losange."}, {"type": "multi", "q": "Pour démontrer qu'un quadrilatère est un losange, il suffit de prouver :", "opts": ["Qu'il a quatre côtés de même longueur", "Que c'est un parallélogramme avec deux côtés consécutifs égaux", "Que c'est un parallélogramme avec des diagonales perpendiculaires", "Que ses diagonales ont la même longueur"], "ans": [0, 1, 2], "exp": "Des diagonales de même longueur caractérisent le rectangle."}, {"type": "multi", "q": "Dans un losange ABCD :", "opts": ["Les côtés opposés sont parallèles deux à deux", "Les diagonales sont aussi les bissectrices des angles", "Les angles opposés ont la même mesure", "Les angles mesurent tous 90°"], "ans": [0, 1, 2], "exp": "Un losange n'a d'angles droits que si c'est un carré."}, {"type": "multi", "q": "Un losange a un périmètre de 36 cm. Quelles affirmations sont vraies ?", "opts": ["Chaque côté mesure 9 cm", "Ses diagonales se coupent à angle droit", "Son aire vaut (D × d) ÷ 2", "Chaque côté mesure 18 cm"], "ans": [0, 1, 2], "exp": "36 ÷ 4 = 9 cm."}, {"type": "tf", "q": "Tout losange est un parallélogramme.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Les diagonales d'un losange ont toujours la même longueur.", "ans": false, "exp": "Faux : elles sont perpendiculaires, mais égales seulement si c'est un carré."}, {"type": "tf", "q": "Un losange possède deux axes de symétrie : ses diagonales.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "L'aire d'un losange de diagonales 10 cm et 6 cm est 60 cm².", "ans": false, "exp": "Faux : (10 × 6) ÷ 2 = 30 cm²."}, {"type": "short", "q": "Quel est le périmètre d'un losange de côté 7,5 cm ?", "keywords": ["30", "30 cm"], "model": "30 cm", "exp": "4 × 7,5 = 30 cm."}, {"type": "short", "q": "Calcule l'aire d'un losange de diagonales 12 cm et 7 cm.", "keywords": ["42", "42 cm2", "42 cm²"], "model": "42 cm²", "exp": "(12 × 7) ÷ 2 = 42 cm²."}, {"type": "short", "q": "Dans un losange ABCD, quelle est la mesure de l'angle formé par les diagonales [AC] et [BD] ?", "keywords": ["90", "90°"], "model": "90°", "exp": "Les diagonales sont perpendiculaires : 90°."}, {"type": "essay", "q": "Soit [AC] un segment de 8 cm de milieu O. On trace la médiatrice de [AC] et on place deux points B et D sur cette médiatrice tels que OB = OD = 3 cm. Quelle est la nature de ABCD et quelle est son aire ?", "model": "O est le milieu de [AC] et de [BD], et (AC) ⊥ (BD). Donc ABCD est un losange. Son aire est (AC × BD) ÷ 2 = (8 × 6) ÷ 2 = 24 cm²."}, {"type": "essay", "q": "Un losange a une aire de 54 cm² et une grande diagonale de 12 cm. Calcule la longueur de sa petite diagonale.", "model": "54 = (12 × d) ÷ 2 = 6 × d, donc d = 54 ÷ 6 = 9 cm."}, {"type": "essay", "q": "Compare le rectangle et le losange au niveau des angles, des côtés et des diagonales.", "model": "Rectangle : 4 angles droits, côtés opposés égaux, diagonales de même longueur se coupant en leur milieu. Losange : 4 côtés égaux, angles opposés égaux, diagonales perpendiculaires se coupant en leur milieu."}]}, {"id": 14, "theme": "Activités géométriques", "title": "Chapitre 14 : Carré", "duration": "3h", "objectives": ["Définir le carré comme un quadrilatère à la fois rectangle et losange.", "Connaître toutes les propriétés des côtés, angles, diagonales et symétries du carré.", "Reconnaître qu'un quadrilatère est un carré et calculer son aire et son périmètre."], "questions": [{"type": "single", "q": "Un carré est un quadrilatère qui est à la fois :", "opts": ["Un trapèze et un triangle", "Un rectangle et un losange", "Un losange et un trapèze quelconque", "Un cercle et un polygone"], "ans": 1, "exp": "Le carré possède 4 angles droits (rectangle) et 4 côtés égaux (losange)."}, {"type": "single", "q": "Combien d'axes de symétrie possède un carré ?", "opts": ["1", "2", "4", "8"], "ans": 2, "exp": "2 médiatrices des côtés + 2 diagonales = 4 axes de symétrie."}, {"type": "single", "q": "Dans un carré ABCD de centre O, les diagonales [AC] et [BD] :", "opts": ["Sont de même longueur et perpendiculaires, et se coupent en O", "Sont parallèles", "Font un angle de 60°", "Sont de longueurs différentes"], "ans": 0, "exp": "Il cumule les propriétés des diagonales du rectangle et du losange."}, {"type": "single", "q": "Dans un carré ABCD, que mesure l'angle ∠CAB formé par un côté et une diagonale ?", "opts": ["30°", "45°", "60°", "90°"], "ans": 1, "exp": "La diagonale [AC] est bissectrice de l'angle droit ∠DAB : 90° ÷ 2 = 45°."}, {"type": "single", "q": "Un carré a un périmètre de 32 cm. Quelle est son aire ?", "opts": ["64 cm²", "16 cm²", "128 cm²", "32 cm²"], "ans": 0, "exp": "Côté = 32 ÷ 4 = 8 cm ; Aire = 8 × 8 = 64 cm²."}, {"type": "single", "q": "Si un rectangle a deux côtés consécutifs égaux, alors c'est :", "opts": ["Un losange non carré", "Un carré", "Un trapèze", "Un triangle"], "ans": 1, "exp": "Un rectangle avec deux côtés consécutifs égaux est un carré."}, {"type": "multi", "q": "Quelles propriétés possède tout carré ?", "opts": ["4 côtés de même longueur", "4 angles droits", "Diagonales égales, perpendiculaires et de même milieu", "4 axes de symétrie et 1 centre de symétrie"], "ans": [0, 1, 2, 3], "exp": "Le carré possède toutes ces propriétés."}, {"type": "multi", "q": "Pour démontrer qu'un quadrilatère est un carré, on peut prouver :", "opts": ["Que c'est un rectangle ayant deux côtés consécutifs égaux", "Que c'est un rectangle ayant des diagonales perpendiculaires", "Que c'est un losange ayant un angle droit", "Que c'est un losange ayant des diagonales de même longueur"], "ans": [0, 1, 2, 3], "exp": "Ces quatre caractérisations sont toutes exactes."}, {"type": "multi", "q": "Un carré a pour diagonale d = 10 cm. On peut calculer son aire avec la formule du losange :", "opts": ["A = (10 × 10) ÷ 2 = 50 cm²", "A = c²", "A = 100 cm²", "c × c = 50 cm²"], "ans": [0, 1, 3], "exp": "Comme carré = losange particulier, A = (d × d) ÷ 2 = 50 cm²."}, {"type": "multi", "q": "Dans un carré ABCD de centre O :", "opts": ["OAB est un triangle rectangle isocèle en O", "OA = OB = OC = OD", "∠AOB = 90°", "OAB est équilatéral"], "ans": [0, 1, 2], "exp": "∠AOB = 90° et OA = OB, donc OAB est rectangle isocèle en O."}, {"type": "tf", "q": "Tout carré est un losange.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Tout carré est un rectangle.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Les diagonales d'un carré ne sont pas des axes de symétrie.", "ans": false, "exp": "Faux : ce sont deux de ses quatre axes de symétrie."}, {"type": "tf", "q": "Si l'aire d'un carré vaut 49 cm², son côté mesure 7 cm.", "ans": true, "exp": "Vrai : 7 × 7 = 49."}, {"type": "short", "q": "Quel est le périmètre d'un carré d'aire 81 cm² ?", "keywords": ["36", "36 cm"], "model": "36 cm", "exp": "Côté = 9 cm (car 9² = 81), donc P = 4 × 9 = 36 cm."}, {"type": "short", "q": "Calcule l'aire d'un carré dont les diagonales mesurent 6 cm.", "keywords": ["18", "18 cm2", "18 cm²"], "model": "18 cm²", "exp": "A = (6 × 6) ÷ 2 = 18 cm²."}, {"type": "short", "q": "Combien mesure l'angle ∠AOB au centre O d'un carré ABCD ?", "keywords": ["90", "90°"], "model": "90°", "exp": "Les diagonales sont perpendiculaires : 90°."}, {"type": "essay", "q": "Soit un cercle de centre O et de rayon 4 cm. On trace deux diamètres perpendiculaires [AC] et [BD]. Démontre que ABCD est un carré et calcule son aire.", "model": "O est le milieu de [AC] et [BD] qui ont la même longueur (diamètres = 8 cm) et sont perpendiculaires. Donc ABCD est un carré. Aire = (8 × 8) ÷ 2 = 32 cm²."}, {"type": "essay", "q": "Explique comment montrer qu'un losange est un carré (donne deux méthodes).", "model": "Méthode 1 : Montrer que le losange possède un angle droit. Méthode 2 : Montrer que ses deux diagonales ont la même longueur."}, {"type": "essay", "q": "Un terrain carré a un périmètre de 120 m. On y plante du gazon qui coûte 1 500 F le m². Calcule la dépense totale.", "model": "Côté = 120 ÷ 4 = 30 m. Aire = 30 × 30 = 900 m². Dépense = 900 × 1 500 = 1 350 000 F."}]}, {"id": 15, "theme": "Activités géométriques", "title": "Chapitre 15 : Géométrie dans l'espace (Prisme droit et Cylindre)", "duration": "7h", "objectives": ["Décrire un prisme droit et un cylindre de révolution.", "Reconnaître et réaliser le patron d'un prisme droit et d'un cylindre.", "Calculer l'aire latérale, l'aire totale et le volume d'un prisme droit et d'un cylindre."], "questions": [{"type": "single", "q": "Dans un prisme droit, les deux bases sont :", "opts": ["Des polygones superposables et parallèles", "Des disques", "Des triangles obligatoirement", "De tailles différentes"], "ans": 0, "exp": "Un prisme droit a deux bases polygonales parallèles et superposables."}, {"type": "single", "q": "Les faces latérales d'un prisme droit sont toujours :", "opts": ["Des triangles", "Des rectangles", "Des disques", "Des trapèzes"], "ans": 1, "exp": "Les arêtes latérales étant perpendiculaires aux bases, les faces latérales sont des rectangles."}, {"type": "single", "q": "Quelle est la formule générale du volume V d'un prisme droit ou d'un cylindre ?", "opts": ["V = Périmètre de base × h", "V = Aire de la base × h", "V = (Aire de base × h) ÷ 3", "V = 2 × π × r × h"], "ans": 1, "exp": "Volume = Aire de la base × hauteur."}, {"type": "single", "q": "Quelle est l'aire latérale d'un cylindre de révolution de rayon r et de hauteur h ?", "opts": ["π × r² × h", "2 × π × r × h", "π × r × h", "2 × π × r²"], "ans": 1, "exp": "La face latérale dépliée est un rectangle de longueur 2πr et de largeur h : A_lat = 2πrh."}, {"type": "single", "q": "Quel est le volume d'un cylindre de rayon 2 cm et de hauteur 5 cm (avec π ≈ 3,14) ?", "opts": ["31,4 cm³", "62,8 cm³", "20 cm³", "12,56 cm³"], "ans": 1, "exp": "V = π × r² × h ≈ 3,14 × 4 × 5 = 62,8 cm³."}, {"type": "single", "q": "Le patron d'un cylindre de révolution est composé de :", "opts": ["Deux carrés et un rectangle", "Deux disques superposables et un rectangle", "Un disque et un triangle", "Trois rectangles"], "ans": 1, "exp": "Deux disques pour les bases et un rectangle pour la surface latérale."}, {"type": "multi", "q": "Concernant un prisme droit à base triangulaire :", "opts": ["Il possède 5 faces au total (2 triangles et 3 rectangles)", "Il possède 6 sommets", "Il possède 9 arêtes", "Il possède 8 sommets"], "ans": [0, 1, 2], "exp": "Base triangulaire : 2 × 3 = 6 sommets, 3 × 3 = 9 arêtes, 2 + 3 = 5 faces."}, {"type": "multi", "q": "Pour calculer l'aire totale d'un prisme droit ou d'un cylindre :", "opts": ["On additionne l'aire latérale et les aires des deux bases", "A_totale = A_latérale + 2 × A_base", "A_latérale = Périmètre de la base × hauteur", "A_totale = A_base × hauteur"], "ans": [0, 1, 2], "exp": "A_base × hauteur donne le volume, pas l'aire totale."}, {"type": "multi", "q": "Quels solides sont des prismes droits particuliers ?", "opts": ["Le cube", "Le parallélépipède rectangle (pavé droit)", "Le cylindre de révolution", "Le prisme à base hexagonale"], "ans": [0, 1, 3], "exp": "Le cylindre a des bases circulaires (non polygonales), ce n'est pas un prisme."}, {"type": "multi", "q": "Un cylindre a un diamètre de 10 cm et une hauteur de 10 cm (π ≈ 3,14) :", "opts": ["Rayon r = 5 cm", "Aire de base ≈ 78,5 cm²", "Volume ≈ 785 cm³", "Aire latérale ≈ 314 cm²"], "ans": [0, 1, 2, 3], "exp": "r = 5 ; A_base = 3,14×25 = 78,5 ; V = 785 ; A_lat = 2×3,14×5×10 = 314."}, {"type": "tf", "q": "Les arêtes latérales d'un prisme droit ont toutes la même longueur, égale à la hauteur du prisme.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Dans le patron d'un cylindre, la longueur du rectangle est égale au diamètre du disque de base.", "ans": false, "exp": "Faux : elle est égale au périmètre du disque (2 × π × r = π × d)."}, {"type": "tf", "q": "Un cylindre de révolution s'obtient en faisant tourner un rectangle autour d'un de ses côtés.", "ans": true, "exp": "Vrai."}, {"type": "tf", "q": "Le volume d'un prisme droit à base carrée de côté 3 cm et hauteur 5 cm est 45 cm³.", "ans": true, "exp": "Vrai : (3 × 3) × 5 = 45 cm³."}, {"type": "short", "q": "Combien d'arêtes possède un prisme droit à base pentagonale (5 côtés) ?", "keywords": ["15"], "model": "15", "exp": "5 arêtes sur chaque base + 5 arêtes latérales = 15 arêtes."}, {"type": "short", "q": "Calcule l'aire latérale d'un prisme droit dont le périmètre de base est 18 cm et la hauteur est 7 cm.", "keywords": ["126", "126 cm2", "126 cm²"], "model": "126 cm²", "exp": "A_lat = Périmètre × h = 18 × 7 = 126 cm²."}, {"type": "short", "q": "Calcule le volume d'un prisme droit dont l'aire de la base est 24 cm² et la hauteur 5 cm.", "keywords": ["120", "120 cm3", "120 cm³"], "model": "120 cm³", "exp": "V = 24 × 5 = 120 cm³."}, {"type": "essay", "q": "Un prisme droit a pour base un triangle rectangle dont les côtés de l'angle droit mesurent 3 cm et 4 cm. Sa hauteur est de 10 cm. Calcule l'aire de la base et le volume du prisme.", "model": "Aire de la base = (3 × 4) ÷ 2 = 6 cm². Volume = 6 × 10 = 60 cm³."}, {"type": "essay", "q": "Un bidon cylindrique a un rayon de 20 cm et une hauteur de 50 cm. Calcule sa capacité en cm³ puis en litres (avec π ≈ 3,14).", "model": "V = 3,14 × 20² × 50 = 3,14 × 400 × 50 = 62 800 cm³ = 62,8 dm³ = 62,8 litres."}, {"type": "essay", "q": "Explique comment calculer les dimensions du rectangle constituant la surface latérale du patron d'un cylindre de rayon 3 cm et de hauteur 8 cm.", "model": "La largeur du rectangle est la hauteur du cylindre : 8 cm. La longueur du rectangle est égale au périmètre du disque de base : 2 × π × 3 = 6π ≈ 18,84 cm."}]}];
+const STORAGE_KEY = 'maths_5e_cem_keur_madaro_v1';
+const DEFAULT_CLASS = '5e A';
+const DEFAULT_PHONE = '00221776849061';
+
+const state = {
+  view: 'home',
+  lessonId: 1,
+  answers: {},
+  submitted: {},
+  essayGrades: {},
+  student: { name: '', cls: DEFAULT_CLASS, date: new Date().toISOString().slice(0, 10), phone: DEFAULT_PHONE }
+};
+
+function loadSaved() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.answers) state.answers = parsed.answers;
+      if (parsed.submitted) state.submitted = parsed.submitted;
+      if (parsed.essayGrades) state.essayGrades = parsed.essayGrades;
+      if (parsed.student) {
+        state.student = Object.assign(state.student, parsed.student);
+        if (!state.student.phone) state.student.phone = DEFAULT_PHONE;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      answers: state.answers,
+      submitted: state.submitted,
+      essayGrades: state.essayGrades,
+      student: state.student
+    }));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 2600);
+}
+
+function normalizeText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isQuestionCorrect(q, userVal) {
+  if (q.type === 'single') return userVal === q.ans;
+  if (q.type === 'tf') return userVal === q.ans;
+  if (q.type === 'multi') {
+    if (!Array.isArray(userVal) || userVal.length === 0) return false;
+    const a = [...userVal].sort((x, y) => x - y);
+    const b = [...q.ans].sort((x, y) => x - y);
+    return a.length === b.length && a.every((v, i) => v === b[i]);
+  }
+  if (q.type === 'short') {
+    const norm = normalizeText(userVal);
+    if (!norm) return false;
+    return q.keywords.some(k => norm.includes(normalizeText(k)));
+  }
+  return null;
+}
+
+function computeLessonScore(lessonId) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  const ans = state.answers[lessonId] || {};
+  const eg = state.essayGrades[lessonId] || {};
+  let objScore = 0;
+  let essayScore = 0;
+  lesson.questions.forEach((q, idx) => {
+    if (q.type === 'essay') {
+      essayScore += (typeof eg[idx] === 'number' ? eg[idx] : 0);
+    } else {
+      if (isQuestionCorrect(q, ans[idx])) objScore += 1;
+    }
+  });
+  return { objScore, essayScore, total: objScore + essayScore };
+}
+
+function getAppreciation(score) {
+  if (score >= 16) return 'Très bien — Maîtrise solide du chapitre';
+  if (score >= 13) return 'Bien — Bon travail, quelques points à affiner';
+  if (score >= 10) return 'Assez bien — Résultat satisfaisant, poursuivez vos exercices';
+  return 'À consolider — Relisez le cours et le corrigé détaillé';
+}
+
+function esc(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderSidebar() {
+  const container = document.getElementById('sidebarList');
+  const themes = [...new Set(LESSONS.map(l => l.theme))];
+  let html = '';
+  themes.forEach(theme => {
+    html += `<div class="theme-group"><div class="theme-label">${esc(theme)}</div>`;
+    LESSONS.filter(l => l.theme === theme).forEach(l => {
+      const active = state.view !== 'home' && state.lessonId === l.id ? 'active' : '';
+      const done = state.submitted[l.id];
+      const sc = computeLessonScore(l.id).total;
+      const badge = done
+        ? `<span class="badge badge-done">${sc}/20</span>`
+        : `<span class="badge badge-todo">20 Q</span>`;
+      html += `<button type="button" class="lesson-nav-btn ${active}" data-lesson="${l.id}">
+        <span>Ch${l.id}. ${esc(l.title.replace(/^Chapitre \d+\s*:\s*/, ''))}</span>
+        ${badge}
+      </button>`;
+    });
+    html += `</div>`;
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('.lesson-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.lessonId = Number(btn.dataset.lesson);
+      state.view = 'quiz';
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+}
+
+function renderHome() {
+  const completedCount = LESSONS.filter(l => state.submitted[l.id]).length;
+  const totalQ = LESSONS.length * 20;
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Vue d'ensemble — Programme officiel Mathématiques 5e</span>
+      <h2>15 Questionnaires séparés (${totalQ} questions au total)</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.92rem;">
+        Chaque chapitre dispose de son propre questionnaire de <strong>20 questions mixtes</strong> (QCM à choix unique, choix multiples, Vrai/Faux, réponses courtes et démonstrations/rédactions), avec correction automatique et envoi du compte rendu sur WhatsApp.
+        Progression actuelle : <strong>${completedCount} / 15 chapitres validés</strong>.
+      </p>
+    </div>
+    <div class="home-grid">
+  `;
+  LESSONS.forEach(l => {
+    const done = state.submitted[l.id];
+    const sc = computeLessonScore(l.id).total;
+    html += `
+      <div class="lesson-card">
+        <div>
+          <div style="font-size:0.74rem;font-weight:700;color:var(--primary);text-transform:uppercase;">${esc(l.theme)}</div>
+          <h3>${esc(l.title)}</h3>
+          <p>Durée indicative : ${esc(l.duration)} • 20 questions</p>
+          <p style="margin-top:6px;">${done ? `<strong>Score : ${sc} / 20</strong>` : 'Statut : À faire'}</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary" data-open-quiz="${l.id}" style="flex:1;justify-content:center;">Ouvrir</button>
+          <button type="button" class="btn btn-outline" data-open-key="${l.id}">Corrigé</button>
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.querySelectorAll('[data-open-quiz]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openQuiz); state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+  document.querySelectorAll('[data-open-key]').forEach(b => {
+    b.addEventListener('click', () => { state.lessonId = Number(b.dataset.openKey); state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  });
+}
+
+function typeLabel(t) {
+  if (t === 'single') return 'QCM • Choix unique';
+  if (t === 'multi') return 'QCM • Choix multiples';
+  if (t === 'tf') return 'Vrai ou Faux';
+  if (t === 'short') return 'Réponse courte';
+  return 'Réponse rédigée';
+}
+
+function formatUserAnswer(q, val) {
+  if (val === undefined || val === null || val === '' || (Array.isArray(val) && val.length === 0)) return 'Aucune réponse';
+  if (q.type === 'single') return q.opts[val] || 'Aucune réponse';
+  if (q.type === 'multi') return val.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return val === true ? 'Vrai' : 'Faux';
+  return String(val);
+}
+
+function formatCorrectAnswer(q) {
+  if (q.type === 'single') return q.opts[q.ans];
+  if (q.type === 'multi') return q.ans.map(i => q.opts[i]).join(' ; ');
+  if (q.type === 'tf') return q.ans ? 'Vrai' : 'Faux';
+  return q.model;
+}
+
+function buildReportText(lesson) {
+  const sc = computeLessonScore(lesson.id);
+  const ans = state.answers[lesson.id] || {};
+  const lines = [
+    '=== COMPTE RENDU MATHÉMATIQUES 5E (CEM KEUR MADARO) ===',
+    `Élève : ${state.student.name || 'Non renseigné'}`,
+    `Classe : ${state.student.cls}`,
+    `Matière : Mathématiques 5e (Prof. M. Diaw)`,
+    `Chapitre : ${lesson.title}`,
+    `Date : ${state.student.date}`,
+    `Note : ${sc.total} / 20 (Objectif : ${sc.objScore}/17, Rédaction : ${sc.essayScore}/3)`,
+    `Appréciation : ${getAppreciation(sc.total)}`,
+    '',
+    '--- DÉTAIL DES RÉPONSES ---'
+  ];
+  lesson.questions.forEach((q, idx) => {
+    const u = formatUserAnswer(q, ans[idx]);
+    const c = formatCorrectAnswer(q);
+    if (q.type === 'essay') {
+      const g = (state.essayGrades[lesson.id] || {})[idx] || 0;
+      lines.push(`Q${idx+1} [Rédigée - ${g}/1 pt] : ${u}`);
+    } else {
+      const ok = isQuestionCorrect(q, ans[idx]);
+      lines.push(`Q${idx+1} [${ok ? 'JUSTE 1pt' : 'FAUX 0pt'}] : Réponse = ${u}${ok ? '' : ' | Attendu = ' + c}`);
+    }
+  });
+  return lines.join('\n');
+}
+
+function renderQuiz() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  const ans = state.answers[lesson.id] || {};
+  const isSub = !!state.submitted[lesson.id];
+  const answeredCount = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const pct = Math.round((answeredCount / 20) * 100);
+
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">${esc(lesson.theme)} • Durée : ${esc(lesson.duration)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <ul class="obj-list">${lesson.objectives.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
+    </div>
+    <div class="progress-meta">
+      <span>Progression : <strong>${answeredCount} / 20</strong> questions renseignées</span>
+      <span>Barème : <strong>20 points</strong> (1 pt / question)</span>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
+  `;
+
+  if (isSub) {
+    const sc = computeLessonScore(lesson.id);
+    const report = buildReportText(lesson);
+    const phoneDigits = (state.student.phone || '').replace(/\D/g, '').replace(/^00/, '');
+    const waUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(report)}`;
+    html += `
+      <div class="score-panel">
+        <div style="font-size:0.85rem;font-weight:700;color:var(--primary-dark);text-transform:uppercase;">Résultat du questionnaire</div>
+        <div class="score-big">${sc.total} / 20</div>
+        <div style="margin:4px 0 8px;font-weight:600;">${esc(getAppreciation(sc.total))}</div>
+        <div style="font-size:0.86rem;color:var(--muted);">Questions auto-corrigées (Q1–Q17) : <strong>${sc.objScore} / 17</strong> • Questions rédigées (Q18–Q20, auto-évaluées ci-dessous) : <strong>${sc.essayScore} / 3</strong></div>
+        <div class="report-box" id="reportPreview">${esc(report)}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <a class="btn btn-whatsapp" href="${waUrl}" target="_blank" rel="noopener">Envoyer mes résultats sur WhatsApp</a>
+          <button type="button" class="btn btn-secondary" id="btnCopyReport">Copier le compte rendu</button>
+          <button type="button" class="btn btn-outline" id="btnResetLesson">Refaire ce questionnaire</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:8px 0 0;">Note : Le bouton WhatsApp prépare votre message ; vous devez ensuite appuyer sur « Envoyer » dans WhatsApp.</p>
+      </div>
+    `;
+  }
+
+  lesson.questions.forEach((q, idx) => {
+    const val = ans[idx];
+    let cardCls = 'q-card';
+    let ok = null;
+    if (isSub && q.type !== 'essay') {
+      ok = isQuestionCorrect(q, val);
+      cardCls += ok ? ' correct' : ' wrong';
+    }
+    html += `<div class="${cardCls}" data-qidx="${idx}">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} / 20 (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>`;
+
+    if (q.type === 'single') {
+      q.opts.forEach((opt, oi) => {
+        const checked = val === oi ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'multi') {
+      const arr = Array.isArray(val) ? val : [];
+      q.opts.forEach((opt, oi) => {
+        const checked = arr.includes(oi) ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="checkbox" data-multi="${idx}" value="${oi}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${esc(opt)}</span>
+        </label>`;
+      });
+    } else if (q.type === 'tf') {
+      [true, false].forEach(b => {
+        const checked = val === b ? 'checked' : '';
+        html += `<label class="opt-label">
+          <input type="radio" name="q_${lesson.id}_${idx}" value="${b}" ${checked} ${isSub ? 'disabled' : ''}>
+          <span>${b ? 'Vrai' : 'Faux'}</span>
+        </label>`;
+      });
+    } else if (q.type === 'short') {
+      html += `<input type="text" class="short-input" data-short="${idx}" value="${esc(val || '')}" placeholder="Saisissez votre réponse courte ici..." ${isSub ? 'disabled' : ''}>`;
+    } else {
+      html += `<textarea class="essay-input" data-essay="${idx}" placeholder="Rédigez votre réponse complète et justifiée ici..." ${isSub ? 'disabled' : ''}>${esc(val || '')}</textarea>`;
+    }
+
+    if (isSub) {
+      if (q.type === 'essay') {
+        const eg = (state.essayGrades[lesson.id] || {})[idx] ?? 0;
+        html += `<div class="feedback-box">
+          <strong>Réponse attendue :</strong> ${esc(q.model)}
+          <div class="self-grade-row">
+            <span>Auto-évaluation (ou note du professeur) :</span>
+            ${[0, 0.5, 1].map(pt => `<button type="button" class="mini-btn ${eg === pt ? 'selected' : ''}" data-egrade="${idx}" data-pt="${pt}">${pt} pt</button>`).join('')}
+          </div>
+        </div>`;
+      } else {
+        html += `<div class="feedback-box ${ok ? '' : 'bad'}">
+          <strong>${ok ? 'Bonne réponse (+1 pt)' : 'Réponse incorrecte (0 pt)'}</strong> — Attendu : <em>${esc(formatCorrectAnswer(q))}</em><br>
+          <span>${esc(q.exp)}</span>
+        </div>`;
+      }
+    }
+    html += `</div>`;
+  });
+
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-secondary" id="btnFooterPrev" ${lesson.id <= 1 ? 'disabled' : ''}>← Chapitre précédent</button>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      ${!isSub ? `<button type="button" class="btn btn-primary" id="btnSubmitQuiz">Valider et corriger (${answeredCount}/20)</button>` : `<button type="button" class="btn btn-outline" id="btnGoKey">Voir le Corrigé complet</button>`}
+    </div>
+    <button type="button" class="btn btn-secondary" id="btnFooterNext" ${lesson.id >= LESSONS.length ? 'disabled' : ''}>Chapitre suivant →</button>
+  </div>`;
+
+  document.getElementById('mainContent').innerHTML = html;
+
+  if (!isSub) {
+    lesson.questions.forEach((q, idx) => {
+      if (q.type === 'single' || q.type === 'tf') {
+        document.querySelectorAll(`input[name="q_${lesson.id}_${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            state.answers[lesson.id][idx] = q.type === 'tf' ? (inp.value === 'true') : Number(inp.value);
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'multi') {
+        document.querySelectorAll(`input[data-multi="${idx}"]`).forEach(inp => {
+          inp.addEventListener('change', () => {
+            if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+            const checked = [...document.querySelectorAll(`input[data-multi="${idx}"]:checked`)].map(c => Number(c.value));
+            state.answers[lesson.id][idx] = checked;
+            saveState();
+            updateProgressOnly(lesson);
+          });
+        });
+      } else if (q.type === 'short') {
+        const el = document.querySelector(`input[data-short="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      } else {
+        const el = document.querySelector(`textarea[data-essay="${idx}"]`);
+        el.addEventListener('input', () => {
+          if (!state.answers[lesson.id]) state.answers[lesson.id] = {};
+          state.answers[lesson.id][idx] = el.value;
+          saveState();
+          updateProgressOnly(lesson);
+        });
+      }
+    });
+  } else {
+    document.querySelectorAll('[data-egrade]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.egrade);
+        const pt = Number(btn.dataset.pt);
+        if (!state.essayGrades[lesson.id]) state.essayGrades[lesson.id] = {};
+        state.essayGrades[lesson.id][qIdx] = pt;
+        saveState();
+        renderAll();
+      });
+    });
+    const copyBtn = document.getElementById('btnCopyReport');
+    if (copyBtn) copyBtn.addEventListener('click', () => {
+      const txt = buildReportText(lesson);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('Compte rendu copié !')).catch(() => fallbackCopy(txt));
+      } else {
+        fallbackCopy(txt);
+      }
+    });
+    const resetBtn = document.getElementById('btnResetLesson');
+    if (resetBtn) resetBtn.addEventListener('click', () => {
+      delete state.submitted[lesson.id];
+      delete state.answers[lesson.id];
+      delete state.essayGrades[lesson.id];
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const subBtn = document.getElementById('btnSubmitQuiz');
+  if (subBtn) subBtn.addEventListener('click', () => {
+    state.submitted[lesson.id] = true;
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  const goKey = document.getElementById('btnGoKey');
+  if (goKey) goKey.addEventListener('click', () => { state.view = 'key'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.getElementById('btnFooterPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+  document.getElementById('btnFooterNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); } });
+}
+
+function updateProgressOnly(lesson) {
+  const ans = state.answers[lesson.id] || {};
+  const count = lesson.questions.filter((q, idx) => {
+    const v = ans[idx];
+    if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  }).length;
+  const fill = document.querySelector('.progress-fill');
+  if (fill) fill.style.width = `${Math.round((count / 20) * 100)}%`;
+  const meta = document.querySelector('.progress-meta span strong');
+  if (meta) meta.textContent = `${count} / 20`;
+  const sub = document.getElementById('btnSubmitQuiz');
+  if (sub) sub.textContent = `Valider et corriger (${count}/20)`;
+}
+
+function fallbackCopy(txt) {
+  const ta = document.createElement('textarea');
+  ta.value = txt;
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast('Compte rendu copié !'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function renderKey() {
+  const lesson = LESSONS.find(l => l.id === state.lessonId);
+  let html = `
+    <div class="lesson-header">
+      <span class="theme-tag">Corrigé détaillé &amp; Barème • ${esc(lesson.theme)}</span>
+      <h2>${esc(lesson.title)}</h2>
+      <p style="margin:4px 0 0;color:var(--muted);font-size:0.9rem;">Barème total : <strong>20 points</strong> (1 point par question) • Conforme au GP et au GU Mathématiques 5e.</p>
+    </div>
+  `;
+  lesson.questions.forEach((q, idx) => {
+    html += `<div class="q-card">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1} (1 pt)</span>
+        <span class="q-type">${typeLabel(q.type)}</span>
+      </div>
+      <div class="q-text">${esc(q.q)}</div>
+      <div class="feedback-box">
+        <strong>Réponse attendue :</strong> ${esc(formatCorrectAnswer(q))}<br>
+        ${q.exp ? `<span>${esc(q.exp)}</span>` : ''}
+      </div>
+    </div>`;
+  });
+  html += `<div class="actions-footer">
+    <button type="button" class="btn btn-primary" id="btnBackToQuiz">← Retour au questionnaire</button>
+  </div>`;
+  document.getElementById('mainContent').innerHTML = html;
+  document.getElementById('btnBackToQuiz').addEventListener('click', () => { state.view = 'quiz'; renderAll(); window.scrollTo({top:0,behavior:'smooth'}); });
+}
+
+function renderAll() {
+  renderSidebar();
+  if (state.view === 'home') renderHome();
+  else if (state.view === 'key') renderKey();
+  else renderQuiz();
+  document.getElementById('btnPrev').disabled = (state.view === 'home' || state.lessonId <= 1);
+  document.getElementById('btnNext').disabled = (state.view === 'home' || state.lessonId >= LESSONS.length);
+  document.getElementById('btnKey').disabled = (state.view === 'home');
+}
+
+loadSaved();
+
+document.getElementById('stuName').value = state.student.name;
+document.getElementById('stuClass').value = state.student.cls;
+document.getElementById('stuDate').value = state.student.date;
+document.getElementById('profPhone').value = state.student.phone;
+
+['stuName', 'stuClass', 'stuDate', 'profPhone'].forEach(id => {
+  document.getElementById(id).addEventListener('input', e => {
+    if (id === 'stuName') state.student.name = e.target.value;
+    if (id === 'stuClass') state.student.cls = e.target.value;
+    if (id === 'stuDate') state.student.date = e.target.value;
+    if (id === 'profPhone') state.student.phone = e.target.value;
+    saveState();
+  });
+});
+
+document.getElementById('btnHome').addEventListener('click', () => { state.view = 'home'; renderAll(); });
+document.getElementById('btnPrev').addEventListener('click', () => { if (state.lessonId > 1) { state.lessonId--; renderAll(); } });
+document.getElementById('btnNext').addEventListener('click', () => { if (state.lessonId < LESSONS.length) { state.lessonId++; renderAll(); } });
+document.getElementById('btnKey').addEventListener('click', () => {
+  state.view = state.view === 'key' ? 'quiz' : 'key';
+  renderAll();
+});
+
+renderAll();
+</script>
+</body>
+</html>
