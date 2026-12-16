@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVT 4e — Préparation à la Composition (CEM Keur Madaro)</title>
+<style>
+  :root {
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-light: #ccfbf1;
+    --accent: #0284c7;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .header {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 18px 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .inst {
+    font-size: 12px;
+    letter-spacing: 0.4px;
+    opacity: 0.92;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    margin: 4px 0 4px;
+    font-size: 22px;
+  }
+  .teacher-line {
+    font-size: 14px;
+    opacity: 0.95;
+  }
+  .container {
+    max-width: 980px;
+    margin: 20px auto 40px;
+    padding: 0 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+  .student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  label.field-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  input[type="text"], input[type="date"], input[type="tel"], textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  textarea { min-height: 82px; resize: vertical; }
+  .nav-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .nav-group { display: flex; flex-wrap: wrap; gap: 8px; }
+  button.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.15s ease;
+  }
+  button.btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary { background: #e2e8f0; color: var(--text); }
+  .btn-secondary:hover { background: #cbd5e1; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-whatsapp { background: #16a34a; color: #fff; }
+  .btn-whatsapp:hover { background: #15803d; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .lesson-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    margin-bottom: 8px;
+  }
+  .support-box {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 18px;
+  }
+  .support-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+  }
+  .support-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: #fff;
+  }
+  .data-table th, .data-table td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  .data-table th { background: #e2e8f0; }
+  .question-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: #fff;
+  }
+  .q-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+  .q-num { font-weight: 700; color: var(--primary-dark); }
+  .q-meta { font-size: 11.5px; color: var(--muted); }
+  .q-prompt { font-weight: 600; margin-bottom: 10px; }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 7px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .opt-item:hover { background: #f8fafc; }
+  .opt-item input { margin-top: 3px; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .feedback.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+  .feedback.err { background: var(--err-bg); color: var(--err); border: 1px solid #fca5a5; }
+  .feedback.info { background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; }
+  .score-banner {
+    background: linear-gradient(135deg, #0f766e, #0284c7);
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .report-box {
+    white-space: pre-wrap;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="inst" id="hdr-inst"></div>
+    <h1 id="hdr-title"></h1>
+    <div class="teacher-line" id="hdr-teacher"></div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="card">
+    <div class="student-grid">
+      <div>
+        <label class="field-label" for="studentName">Nom et prénom de l'élève *</label>
+        <input type="text" id="studentName" placeholder="Ex : Fatou Ndiaye">
+      </div>
+      <div>
+        <label class="field-label" for="studentClass">Classe</label>
+        <input type="text" id="studentClass" value="4e">
+      </div>
+      <div>
+        <label class="field-label" for="evalDate">Date</label>
+        <input type="date" id="evalDate">
+      </div>
+      <div>
+        <label class="field-label" for="teacherPhone">N° WhatsApp du professeur (ex: 22177...)</label>
+        <input type="tel" id="teacherPhone" value="00221776849061" readonly disabled style="background:#e2e8f0;color:#334155;font-weight:600;cursor:not-allowed;">
+      </div>
+    </div>
+  </section>
+
+  <div class="nav-bar" id="nav-bar">
+    <div class="nav-group">
+      <button class="btn btn-secondary" id="btn-home" onclick="goHome()">ACCUEIL</button>
+      <button class="btn btn-secondary" id="btn-prev" onclick="goPrev()">PRÉCÉDENT</button>
+      <button class="btn btn-secondary" id="btn-next" onclick="goNext()">SUIVANT</button>
+    </div>
+    <div class="nav-group">
+      <button class="btn btn-accent" id="btn-corrige" onclick="toggleCorrige()">CORRIGÉ</button>
+    </div>
+  </div>
+
+  <section id="view-home" class="card"></section>
+  <section id="view-lesson" class="hidden"></section>
+  <section id="view-corrige" class="card hidden"></section>
+</main>
+
+<script>
+const QUIZ_DATA = {"meta": {"institution": "RÉPUBLIQUE DU SÉNÉGAL • IA THIÈS • IEF THIÈS DÉPARTEMENT • CEM KEUR MADARO", "title": "Préparation à la Composition — SVT 4e", "teacher": "Professeur : Monsieur Diaw", "subject": "Sciences de la Vie et de la Terre (SVT)", "level": "4e", "defaultPhone": "00221776849061"}, "lessons": [{"id": "lecon1", "number": "Leçon 1", "theme": "Thème 1 : Environnement", "title": "Les ressources naturelles et leur gestion durable", "duration": "4 heures", "intro": "Cette série de 20 questions progressives évalue la définition des ressources naturelles, leur recensement et classification (renouvelables / non renouvelables) au Sénégal, ainsi que les principes de gestion durable.", "supportHtml": "\n            <div class=\"support-box\">\n              <div class=\"support-title\">Document support — Quelques ressources naturelles exploitées au Sénégal</div>\n              <table class=\"data-table\">\n                <thead>\n                  <tr><th>Ressource naturelle</th><th>Localisation principale au Sénégal</th><th>Usage principal</th><th>Renouvelabilité à l'échelle humaine</th></tr>\n                </thead>\n                <tbody>\n                  <tr><td>Phosphates</td><td>Taïba, Lam-Lam (Thiès)</td><td>Fabrication d'engrais (ICS)</td><td>Non renouvelable (stock limité)</td></tr>\n                  <tr><td>Énergie solaire</td><td>Ensemble du territoire (Sakel, Bokhol...)</td><td>Production d'électricité</td><td>Renouvelable (inépuisable)</td></tr>\n                  <tr><td>Forêts et mangroves</td><td>Casamance, Sine-Saloum, Niayes</td><td>Bois, protection des côtes, biodiversité</td><td>Renouvelable si gérée rationnellement</td></tr>\n                  <tr><td>Pétrole et gaz naturel</td><td>Sangomar, Grand Tortue Ahmeyim (offshore)</td><td>Énergie, industrie</td><td>Non renouvelable (fossile)</td></tr>\n                </tbody>\n              </table>\n            </div>\n            ", "questions": [{"id": "L1Q1", "type": "single", "points": 1, "objective": "Proposer une définition de la ressource naturelle", "prompt": "Parmi les propositions suivantes, quelle est la définition exacte d'une ressource naturelle ?", "options": ["Tout produit fabriqué dans une usine à partir de matières plastiques.", "Tout élément présent dans la nature que l'espèce humaine utilise pour satisfaire ses besoins.", "Uniquement les minerais précieux extraits du sous-sol.", "Un déchet industriel recyclé par l'homme."], "answer": [1], "explanation": "Une ressource naturelle est un élément ou une substance présente dans la nature (eau, sol, air, minerais, forêts, énergie solaire...) exploitée par l'homme pour répondre à ses besoins."}, {"id": "L1Q2", "type": "single", "points": 1, "objective": "Recenser les principaux types de ressources naturelles et leur localisation", "prompt": "D'après le document support, dans quelle région du Sénégal exploite-t-on principalement les gisements de phosphates (Taïba, Lam-Lam) ?", "options": ["Ziguinchor", "Thiès", "Tambacounda", "Saint-Louis"], "answer": [1], "explanation": "Les gisements de phosphates de Taïba et de Lam-Lam se situent dans la région de Thiès."}, {"id": "L1Q3", "type": "single", "points": 1, "objective": "Classifier les ressources naturelles (renouvelables / non renouvelables)", "prompt": "Quelle caractéristique définit une ressource naturelle dite « non renouvelable » ?", "options": ["Elle se reconstitue en quelques jours après exploitation.", "Elle existe en quantité limitée et met des millions d'années à se former.", "Elle provient uniquement des océans.", "Elle ne peut jamais être utilisée par l'homme."], "answer": [1], "explanation": "Les ressources non renouvelables (pétrole, gaz, phosphates, or) ont un stock limité car leur formation géologique prend des millions d'années."}, {"id": "L1Q4", "type": "single", "points": 1, "objective": "Classifier les ressources naturelles (renouvelables / non renouvelables)", "prompt": "Parmi ces ressources, laquelle est une ressource énergétique renouvelable ?", "options": ["Le charbon", "Le gaz naturel", "L'énergie solaire", "Le pétrole brut"], "answer": [2], "explanation": "L'énergie solaire est inépuisable à l'échelle humaine, contrairement aux combustibles fossiles (charbon, gaz, pétrole)."}, {"id": "L1Q5", "type": "single", "points": 1, "objective": "Rédiger une synthèse sur la gestion durable des ressources naturelles", "prompt": "Que signifie « gérer durablement » les ressources naturelles ?", "options": ["Exploiter le maximum de ressources le plus vite possible pour s'enrichir immédiatement.", "Interdire totalement toute utilisation de l'eau et du bois.", "Exploiter les ressources de façon rationnelle pour répondre aux besoins actuels sans compromettre ceux des générations futures.", "Remplacer toutes les forêts par des zones industrielles."], "answer": [2], "explanation": "Le développement durable consiste à concilier exploitation économique, protection de l'environnement et équité pour les générations futures."}, {"id": "L1Q6", "type": "single", "points": 1, "objective": "Rédiger une synthèse sur la gestion durable des ressources naturelles", "prompt": "Quelle action permet directement de restaurer un couvert forestier menacé par la déforestation ?", "options": ["La coupe rase des arbres restants", "Le reboisement et la mise en défens", "Les feux de brousse contrôlés chaque semaine", "Le surpâturage intensif"], "answer": [1], "explanation": "Le reboisement (plantation d'arbres adaptés) et la mise en défens permettent à la végétation de se régénérer."}, {"id": "L1Q7", "type": "multiple", "points": 1, "objective": "Recenser les principaux types de ressources naturelles et leur localisation", "prompt": "Cochez les ressources naturelles renouvelables présentes dans la liste ci-dessous (plusieurs réponses attendues) :", "options": ["Le vent (énergie éolienne)", "Les phosphates de Taïba", "L'eau douce d'un fleuve bien géré", "Les poissons d'une zone de pêche respectant le repos biologique", "Le pétrole de Sangomar"], "answer": [0, 2, 3], "explanation": "Le vent, l'eau et les ressources halieutiques (poissons) sont renouvelables tant que leur exploitation ne dépasse pas leur capacité de régénération."}, {"id": "L1Q8", "type": "multiple", "points": 1, "objective": "Classifier les ressources naturelles (renouvelables / non renouvelables)", "prompt": "Selon le critère d'origine (nature), quelles ressources sont d'origine biologique (vivante) ? (plusieurs réponses attendues)", "options": ["La forêt de mangrove du Saloum", "Le calcaire", "Les ressources halieutiques (poissons, crevettes)", "Le fer de la Falémé"], "answer": [0, 2], "explanation": "Les forêts (végétaux) et les poissons (animaux) sont des ressources biologiques, tandis que le calcaire et le fer sont des ressources minérales."}, {"id": "L1Q9", "type": "multiple", "points": 1, "objective": "Rédiger une synthèse sur la gestion durable des ressources naturelles", "prompt": "Quelles mesures participent à la gestion durable de l'eau et des forêts au Sénégal ? (plusieurs réponses attendues)", "options": ["L'utilisation de foyers améliorés pour réduire la consommation de bois", "Le gaspillage de l'eau potable lors de l'arrosage", "La création de parcs nationaux et d'aires marines protégées", "La sensibilisation des populations contre les feux de brousse"], "answer": [0, 2, 3], "explanation": "Les foyers améliorés, les aires protégées et la lutte contre les feux de brousse préservent durablement les écosystèmes."}, {"id": "L1Q10", "type": "multiple", "points": 1, "objective": "Présenter une synthèse et échanger des informations", "prompt": "Lors d'un exposé sur la gestion durable des ressources, quels éléments doivent figurer dans une bonne synthèse ? (plusieurs réponses attendues)", "options": ["L'identification claire des ressources et de leur localisation", "Les menaces pesant sur leur renouvellement", "Des solutions concrètes de protection et de restauration", "Des informations inventées sans lien avec les documents"], "answer": [0, 1, 2], "explanation": "Une synthèse scientifique s'appuie sur des données vérifiées : état des ressources, menaces et mesures de gestion durable."}, {"id": "L1Q11", "type": "tf", "points": 1, "objective": "Classifier les ressources naturelles (renouvelables / non renouvelables)", "prompt": "Une ressource renouvelable comme la forêt ne peut jamais disparaître, même si on la surexploite.", "options": ["Vrai", "Faux"], "answer": [1], "explanation": "Faux : si la vitesse d'exploitation (coupe abusive) dépasse la vitesse de régénération naturelle, la forêt disparaît."}, {"id": "L1Q12", "type": "tf", "points": 1, "objective": "Recenser les principaux types de ressources naturelles et leur localisation", "prompt": "Les ressources minières comme le fer, l'or ou les phosphates appartiennent à la catégorie des ressources non renouvelables.", "options": ["Vrai", "Faux"], "answer": [0], "explanation": "Vrai : leur stock géologique est fini et ne se reconstitue pas à l'échelle d'une vie humaine."}, {"id": "L1Q13", "type": "tf", "points": 1, "objective": "Rédiger une synthèse sur la gestion durable des ressources naturelles", "prompt": "Le repos biologique en mer consiste à interdire temporairement la pêche de certaines espèces pour leur permettre de se reproduire.", "options": ["Vrai", "Faux"], "answer": [0], "explanation": "Vrai : le repos biologique protège les juvéniles et assure le renouvellement des stocks de poissons."}, {"id": "L1Q14", "type": "tf", "points": 1, "objective": "Présenter une synthèse et échanger des informations", "prompt": "La défense d'un point de vue lors d'un débat sur l'environnement doit s'appuyer sur des arguments scientifiques et des faits.", "options": ["Vrai", "Faux"], "answer": [0], "explanation": "Vrai : en SVT, toute prise de parole argumentée repose sur des données et des observations vérifiables."}, {"id": "L1Q15", "type": "short", "points": 1, "objective": "Proposer une définition de la ressource naturelle", "prompt": "Complétez : On appelle ressource ...................... tout élément de la nature utile à l'espèce humaine.", "keywords": ["naturelle"], "sampleAnswer": "naturelle", "explanation": "Il s'agit d'une ressource naturelle."}, {"id": "L1Q16", "type": "short", "points": 1, "objective": "Classifier les ressources naturelles (renouvelables / non renouvelables)", "prompt": "Donnez l'adjectif qualifiant une ressource qui peut se reconstituer rapidement à l'échelle humaine (ex. énergie solaire, forêt gérée) :", "keywords": ["renouvelable", "renouvelables"], "sampleAnswer": "renouvelable", "explanation": "Une ressource capable de se régénérer à l'échelle humaine est dite renouvelable."}, {"id": "L1Q17", "type": "short", "points": 1, "objective": "Rédiger une synthèse sur la gestion durable des ressources naturelles", "prompt": "Comment appelle-t-on l'action qui consiste à planter de nouveaux arbres sur un terrain déboisé ?", "keywords": ["reboisement", "reboiser"], "sampleAnswer": "le reboisement", "explanation": "Planter des arbres pour restaurer une forêt s'appelle le reboisement."}, {"id": "L1Q18", "type": "essay", "points": 1, "objective": "Classifier les ressources naturelles (renouvelables / non renouvelables)", "prompt": "À partir du document support, classez les quatre ressources (phosphates, énergie solaire, forêts/mangroves, pétrole/gaz) en deux catégories selon un critère de votre choix, puis justifiez votre classement.", "sampleAnswer": "Critère choisi : la renouvelabilité à l'échelle humaine.\n1) Ressources renouvelables : énergie solaire (inépuisable) et forêts/mangroves (se régénèrent si gérées rationnellement).\n2) Ressources non renouvelables : phosphates de Taïba et pétrole/gaz (stocks limités qui s'épuisent avec l'exploitation).", "explanation": "Attendu : énoncer clairement le critère (renouvelabilité ou origine) et répartir correctement les 4 ressources."}, {"id": "L1Q19", "type": "essay", "points": 1, "objective": "Rédiger une synthèse sur la gestion durable des ressources naturelles", "prompt": "Dans une commune côtière du Sénégal, la mangrove recule à cause de la coupe abusive du bois et des déchets. Proposez trois mesures concrètes de gestion durable pour restaurer et protéger cette ressource.", "sampleAnswer": "1) Organiser des campagnes de reboisement de palétuviers avec les populations locales.\n2) Sensibiliser et diffuser l'usage de foyers améliorés ou de gaz domestique pour limiter la coupe de bois.\n3) Créer une zone protégée (aire marine/côtière) avec collecte des déchets et réglementation de la coupe.", "explanation": "Attendu : trois mesures réalistes relevant de la protection, de l'exploitation rationnelle et de la restauration."}, {"id": "L1Q20", "type": "essay", "points": 1, "objective": "Présenter une synthèse et échanger des informations", "prompt": "Rédigez un court paragraphe d'introduction (4 à 5 lignes) pour un exposé devant votre classe intitulé : « Pourquoi préserver les ressources naturelles du Sénégal pour demain ? ».", "sampleAnswer": "Le Sénégal dispose de précieuses ressources naturelles (sols, eaux, forêts, minerais, énergies renouvelables) indispensables à la vie et au développement. Toutefois, la surexploitation, les feux de brousse et la pollution menacent leur équilibre. Préserver ces ressources par une gestion rationnelle et durable est donc une responsabilité collective afin de garantir les besoins des générations présentes et futures.", "explanation": "Attendu : introduction structurée définissant l'enjeu, la menace et la nécessité d'une gestion durable."}]}, {"id": "lecon2", "number": "Leçon 2", "theme": "Thème 2 : Fonctions de nutrition", "title": "La digestion et l’absorption intestinale chez l’espèce humaine", "duration": "10 heures", "intro": "Cette série couvre les étapes de la digestion, le rôle de la mastication, les enzymes digestives (expériences in vitro), le rôle de la bile, le bilan de la digestion et l'absorption intestinale.", "supportHtml": "\n            <div class=\"support-box\">\n              <div class=\"support-title\">Documents supports — Digestion in vitro, rôle de la bile et absorption intestinale</div>\n              <div class=\"support-grid\">\n                <div>\n                  <svg viewBox=\"0 0 260 220\" width=\"100%\" style=\"max-width:250px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;\">\n                    <text x=\"130\" y=\"16\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">Schéma simplifié du tube digestif</text>\n                    <circle cx=\"95\" cy=\"40\" r=\"12\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"1.5\"/>\n                    <text x=\"145\" y=\"44\" font-size=\"10\" fill=\"#334155\">1 : Bouche</text>\n                    <line x1=\"95\" y1=\"52\" x2=\"95\" y2=\"85\" stroke=\"#b45309\" stroke-width=\"5\"/>\n                    <text x=\"145\" y=\"72\" font-size=\"10\" fill=\"#334155\">2 : Œsophage</text>\n                    <ellipse cx=\"105\" cy=\"105\" rx=\"22\" ry=\"15\" fill=\"#fca5a5\" stroke=\"#991b1b\" stroke-width=\"1.5\"/>\n                    <text x=\"145\" y=\"108\" font-size=\"10\" fill=\"#334155\">3 : Estomac</text>\n                    <polygon points=\"55,95 82,95 75,112 52,112\" fill=\"#a78bfa\" stroke=\"#5b21b6\" stroke-width=\"1.2\"/>\n                    <text x=\"12\" y=\"106\" font-size=\"9\" fill=\"#4c1d95\">Foie (bile)</text>\n                    <path d=\"M95,120 C75,135 120,145 90,160 C70,170 115,180 95,195\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"4\"/>\n                    <text x=\"145\" y=\"158\" font-size=\"10\" fill=\"#334155\">4 : Intestin grêle</text>\n                    <rect x=\"88\" y=\"195\" width=\"14\" height=\"16\" fill=\"#94a3b8\" stroke=\"#334155\"/>\n                    <text x=\"145\" y=\"206\" font-size=\"10\" fill=\"#334155\">5 : Gros intestin / Anus</text>\n                  </svg>\n                </div>\n                <div>\n                  <table class=\"data-table\">\n                    <thead><tr><th>Expérience (bain-marie 37 °C, 2 h)</th><th>Résultat observé</th></tr></thead>\n                    <tbody>\n                      <tr><td>Tube A : huile + eau + lipase</td><td>Transformation incomplète</td></tr>\n                      <tr><td>Tube B : huile + eau + lipase + bile</td><td>Transformation complète des lipides</td></tr>\n                      <tr><td>Tube 1 : amidon cuit + eau (37 °C)</td><td>Test eau iodée (+) bleu ; Fehling (-)</td></tr>\n                      <tr><td>Tube 2 : amidon cuit + salive (37 °C)</td><td>Test eau iodée (-) ; Fehling (+) rouge brique</td></tr>\n                      <tr><td>Tube 3 : amidon cuit + salive (0 °C ou 100 °C)</td><td>Test eau iodée (+) bleu ; Fehling (-)</td></tr>\n                    </tbody>\n                  </table>\n                  <p style=\"font-size:12px;margin-top:6px;color:#334155;\"><strong>Données absorption :</strong> Entrée d'aliments = 2 000 g/jour ; Sortie de selles = 300 g/jour. La paroi interne de l'intestin grêle porte des millions de replis appelés <strong>villosités</strong> très vascularisées.</p>\n                </div>\n              </div>\n            </div>\n            ", "questions": [{"id": "L2Q1", "type": "single", "points": 1, "objective": "Distinguer les principales étapes de la digestion chez l’espèce humaine", "prompt": "Dans quel ordre les aliments parcourent-ils les organes du tube digestif ?", "options": ["Bouche → Estomac → Œsophage → Intestin grêle → Gros intestin", "Bouche → Œsophage → Estomac → Intestin grêle → Gros intestin", "Bouche → Œsophage → Intestin grêle → Estomac → Gros intestin", "Œsophage → Bouche → Estomac → Gros intestin → Intestin grêle"], "answer": [1], "explanation": "Les aliments passent de la bouche à l'œsophage (déglutition), puis dans l'estomac, l'intestin grêle et enfin le gros intestin."}, {"id": "L2Q2", "type": "single", "points": 1, "objective": "Distinguer les principales étapes de la digestion chez l’espèce humaine", "prompt": "Lequel de ces organes produit de la bile mais ne fait pas partie du tube digestif (les aliments n'y passent pas) ?", "options": ["L'estomac", "L'œsophage", "Le foie", "L'intestin grêle"], "answer": [2], "explanation": "Le foie (comme le pancréas et les glandes salivaires) est une glande annexe : il produit la bile qui se déverse dans l'intestin, mais les aliments ne traversent pas le foie."}, {"id": "L2Q3", "type": "single", "points": 1, "objective": "Expliquer la notion d’enzyme (digestion in vitro de l’amidon)", "prompt": "Dans le Tube 2 (amidon cuit + salive à 37 °C), la réaction positive à la liqueur de Fehling (précipité rouge brique) montre que :", "options": ["L'amidon est resté intact.", "L'amidon a été transformé en sucre réducteur (maltose) grâce à une enzyme salivaire.", "La salive a détruit le tube à essai.", "L'eau iodée a coloré le sucre en rouge."], "answer": [1], "explanation": "L'amylase salivaire contenue dans la salive transforme l'amidon en maltose (sucre réducteur mis en évidence par la liqueur de Fehling à chaud)."}, {"id": "L2Q4", "type": "single", "points": 1, "objective": "Expliquer les conditions d’action des enzymes (température, pH…)", "prompt": "D'après le Tube 3, à quelle température l'action de l'amylase salivaire est-elle maximale ?", "options": ["0 °C", "37 °C", "100 °C", "150 °C"], "answer": [1], "explanation": "Les enzymes digestives humaines ont une activité maximale à 37 °C (température du corps). À 0 °C elles sont inactives et à 100 °C elles sont détruites."}, {"id": "L2Q5", "type": "single", "points": 1, "objective": "Expliquer le phénomène de la digestion et les transformations par étape", "prompt": "Comment appelle-t-on le passage progressif de grosses molécules alimentaires (amidon, protides, lipides) à de petites molécules solubles (nutriments) ?", "options": ["La déglutition", "La simplification moléculaire", "La coagulation", "La sédimentation"], "answer": [1], "explanation": "La digestion chimique réalise une simplification moléculaire : les macromolécules deviennent des nutriments solubles."}, {"id": "L2Q6", "type": "single", "points": 1, "objective": "Expliquer le mécanisme de l’absorption intestinale (villosités vers le sang)", "prompt": "Au niveau de quel organe et grâce à quelles structures s'effectue l'absorption intestinale des nutriments vers le sang ?", "options": ["Dans l'estomac, à travers le suc gastrique", "Dans l'intestin grêle, à travers les villosités intestinales", "Dans l'œsophage, grâce à la salive", "Dans le gros intestin, à travers les dents"], "answer": [1], "explanation": "Les nutriments traversent la paroi fine et très vascularisée des villosités de l'intestin grêle pour passer dans le sang."}, {"id": "L2Q7", "type": "multiple", "points": 1, "objective": "Expliquer le phénomène de la digestion et les transformations par étape", "prompt": "Quels sont les nutriments obtenus à la fin de la digestion des glucides, protides et lipides ? (plusieurs réponses attendues)", "options": ["Le glucose", "Les acides aminés", "L'amidon non digéré", "Les acides gras et le glycérol"], "answer": [0, 1, 3], "explanation": "Les glucides donnent du glucose, les protides des acides aminés, et les lipides des acides gras et du glycérol."}, {"id": "L2Q8", "type": "multiple", "points": 1, "objective": "Expliquer les conditions d’action des enzymes (température, pH…)", "prompt": "Quelles conditions précises sont nécessaires à l'action optimale d'une enzyme digestive ? (plusieurs réponses attendues)", "options": ["Une température adaptée (environ 37 °C chez l'homme)", "Un milieu (pH) adapté à chaque enzyme", "Une température de 100 °C", "La présence d'eau"], "answer": [0, 1, 3], "explanation": "Les enzymes agissent en milieu aqueux, à une température voisine de 37 °C et à un pH spécifique (neutre dans la bouche, acide dans l'estomac, basique dans l'intestin)."}, {"id": "L2Q9", "type": "multiple", "points": 1, "objective": "Expliquer l’importance de la surface d’absorption", "prompt": "Quelles caractéristiques de l'intestin grêle favorisent une absorption intestinale efficace ? (plusieurs réponses attendues)", "options": ["Une très grande surface interne grâce aux replis, villosités et microvillosités", "Une paroi très épaisse et imperméable", "Une paroi très mince", "Une riche vascularisation (nombreux capillaires sanguins)"], "answer": [0, 2, 3], "explanation": "La grande surface d'échange, la finesse de la paroi et l'abondance des capillaires sanguins facilitent le passage rapide des nutriments vers le sang."}, {"id": "L2Q10", "type": "multiple", "points": 1, "objective": "Expliquer le rôle de la bile dans la digestion", "prompt": "À partir des tubes A et B du document support, quelles affirmations sur la bile sont exactes ? (plusieurs réponses attendues)", "options": ["La bile facilite la transformation complète des lipides par la lipase.", "La bile est une enzyme qui digère l'amidon dans la bouche.", "La bile émulsionne les graisses en fines gouttelettes.", "La bile est produite par le foie."], "answer": [0, 2, 3], "explanation": "La bile, sécrétée par le foie, n'est pas une enzyme mais émulsionne les lipides, facilitant ainsi le travail de la lipase."}, {"id": "L2Q11", "type": "tf", "points": 1, "objective": "Expliquer l’importance de la mastication par des hypothèses", "prompt": "Bien mastiquer les aliments fragmente la nourriture en petits morceaux et facilite l'action ultérieure des sucs digestifs.", "options": ["Vrai", "Faux"], "answer": [0], "explanation": "Vrai : la mastication augmente la surface de contact entre les aliments et les enzymes digestives."}, {"id": "L2Q12", "type": "tf", "points": 1, "objective": "Expliquer le rôle de la bile dans la digestion", "prompt": "La bile contient des enzymes capables de digérer à elles seules les protéines de la viande.", "options": ["Vrai", "Faux"], "answer": [1], "explanation": "Faux : la bile ne contient aucune enzyme ; elle émulsionne uniquement les lipides."}, {"id": "L2Q13", "type": "tf", "points": 1, "objective": "Expliquer le mécanisme de l’absorption intestinale (villosités vers le sang)", "prompt": "Chez un adolescent, la différence entre 2 000 g d'aliments ingérés et 300 g de selles rejetées s'explique par le passage des nutriments dans le sang lors de l'absorption intestinale.", "options": ["Vrai", "Faux"], "answer": [0], "explanation": "Vrai : la majeure partie des nutriments et de l'eau passe dans le sang à travers la paroi de l'intestin grêle."}, {"id": "L2Q14", "type": "tf", "points": 1, "objective": "Expliquer les conditions d’action des enzymes (température, pH…)", "prompt": "Une enzyme portée à ébullition (100 °C) retrouve immédiatement son activité lorsqu'on la refroidit à 37 °C.", "options": ["Vrai", "Faux"], "answer": [1], "explanation": "Faux : la chaleur excessive (100 °C) détruit définitivement l'enzyme (dénaturation), contrairement au froid (0 °C) qui ne fait que l'inactiver temporairement."}, {"id": "L2Q15", "type": "short", "points": 1, "objective": "Expliquer la notion d’enzyme (digestion in vitro de l’amidon)", "prompt": "Quel est le nom de l'enzyme présente dans la salive qui transforme l'amidon en maltose ?", "keywords": ["amylase", "amylase salivaire"], "sampleAnswer": "l'amylase salivaire", "explanation": "C'est l'amylase salivaire."}, {"id": "L2Q16", "type": "short", "points": 1, "objective": "Expliquer le mécanisme de l’absorption intestinale (villosités vers le sang)", "prompt": "Comment appelle-t-on les nombreux replis microscopiques de la paroi interne de l'intestin grêle qui assurent le passage des nutriments vers le sang ?", "keywords": ["villosite", "villosites", "villosités", "villosité"], "sampleAnswer": "les villosités intestinales", "explanation": "Ce sont les villosités intestinales."}, {"id": "L2Q17", "type": "short", "points": 1, "objective": "Distinguer les principales étapes de la digestion chez l’espèce humaine", "prompt": "Quel réactif chimique utilise-t-on pour mettre en évidence la présence d'amidon (coloration bleu-violet) ?", "keywords": ["eau iodee", "eau iodée", "lugol"], "sampleAnswer": "l'eau iodée", "explanation": "L'eau iodée colore l'amidon en bleu-violet."}, {"id": "L2Q18", "type": "essay", "points": 1, "objective": "Proposer un protocole expérimental pour tester des hypothèses", "prompt": "Pendant la Tabaski, un élève mange rapidement beaucoup de viande sans bien mastiquer et souffre ensuite de troubles digestifs. Formulez une hypothèse explicative et proposez un protocole expérimental simple (2 tubes à essai) pour montrer le rôle de la mastication.", "sampleAnswer": "Hypothèse : Les gros morceaux de viande mal mastiqués sont digérés beaucoup plus lentement par les sucs digestifs.\nProtocole : Placer dans un bain-marie à 37 °C deux tubes contenant chacun du suc gastrique :\n- Tube 1 : un gros morceau de viande cuite entier ;\n- Tube 2 : la même masse de viande cuite finement hachée (mimant la mastication).\nObserver après 2 heures : la viande hachée est dissoute beaucoup plus rapidement.", "explanation": "Attendu : hypothèse cohérente + deux tubes comparables ne variant que par la fragmentation de la viande, à 37 °C."}, {"id": "L2Q19", "type": "essay", "points": 1, "objective": "Présenter le bilan de la digestion sous forme de tableau récapitulatif", "prompt": "Présentez le bilan simplifié de la digestion des glucides (amidon), des protides et des lipides en indiquant pour chacun : les sucs/enzymes qui agissent et les nutriments obtenus dans l'intestin grêle.", "sampleAnswer": "- Glucides (amidon) : amylase salivaire (bouche) puis amylase pancréatique et maltase (intestin) → Glucose.\n- Protides : suc gastrique/pepsine (estomac) puis trypsine/peptidases (intestin) → Acides aminés.\n- Lipides : bile (émulsion) + lipase pancréatique et intestinale (intestin) → Acides gras + glycérol.", "explanation": "Attendu : correspondance exacte aliment → enzymes/sucs → nutriment final."}, {"id": "L2Q20", "type": "essay", "points": 1, "objective": "Expliquer l’importance de la surface d’absorption", "prompt": "À partir des données du document support (2 000 g d'aliments ingérés contre 300 g de selles, présence de villosités très vascularisées), expliquez ce que deviennent les nutriments dans l'intestin grêle et pourquoi la structure de sa paroi est adaptée à cette fonction.", "sampleAnswer": "Les nutriments issus de la digestion traversent la paroi de l'intestin grêle pour passer dans le sang : c'est l'absorption intestinale (ce qui explique la diminution de masse entre 2 000 g ingérés et 300 g de selles). La structure de l'intestin est adaptée car les millions de villosités et microvillosités offrent une immense surface d'échange, une paroi très fine et de nombreux capillaires sanguins.", "explanation": "Attendu : mise en relation des chiffres avec le passage vers le sang + rôle de la grande surface des villosités."}]}, {"id": "lecon3", "number": "Leçon 3", "theme": "Thème 2 : Fonctions de nutrition", "title": "Le sang : Composition et maladies du sang", "duration": "4 heures", "intro": "Cette série évalue l'identification et la représentation des composantes du sang (plasma, sérum, cellules sanguines), ainsi que les signes, causes et moyens de prévention de l'anémie, de la drépanocytose et de la leucémie.", "supportHtml": "\n            <div class=\"support-box\">\n              <div class=\"support-title\">Documents supports — Frottis sanguin et analyses hématologiques</div>\n              <div class=\"support-grid\">\n                <div>\n                  <svg viewBox=\"0 0 260 180\" width=\"100%\" style=\"max-width:250px;background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:6px;\">\n                    <text x=\"130\" y=\"16\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#0f172a\">Observation microscopique (frottis)</text>\n                    <circle cx=\"55\" cy=\"58\" r=\"13\" fill=\"#ef4444\" stroke=\"#991b1b\" stroke-width=\"1.5\"/>\n                    <circle cx=\"55\" cy=\"58\" r=\"5\" fill=\"#fca5a5\" opacity=\"0.7\"/>\n                    <text x=\"80\" y=\"62\" font-size=\"10\" fill=\"#334155\">A : Globule rouge normal</text>\n                    <path d=\"M45,98 Q62,90 58,112 Q45,105 45,98 Z\" fill=\"#dc2626\" stroke=\"#7f1d1d\" stroke-width=\"1.5\"/>\n                    <text x=\"80\" y=\"104\" font-size=\"10\" fill=\"#334155\">B : Hématie en faucille (drépanocyte)</text>\n                    <circle cx=\"55\" cy=\"140\" r=\"16\" fill=\"#e2e8f0\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n                    <path d=\"M48,136 Q55,128 62,138 Q56,149 48,136 Z\" fill=\"#6366f1\"/>\n                    <text x=\"80\" y=\"144\" font-size=\"10\" fill=\"#334155\">C : Globule blanc (avec noyau)</text>\n                  </svg>\n                </div>\n                <div>\n                  <table class=\"data-table\">\n                    <thead><tr><th>Individu</th><th>Globules rouges (/mm³)</th><th>Hémoglobine (g/100 mL)</th><th>Globules blancs (/mm³)</th><th>Aspect des hématies</th></tr></thead>\n                    <tbody>\n                      <tr><td>Sain</td><td>5 000 000</td><td>14</td><td>7 000</td><td>Disques biconcaves</td></tr>\n                      <tr><td>Malade X</td><td>2 600 000</td><td>7,5</td><td>7 200</td><td>Disques biconcaves</td></tr>\n                      <tr><td>Malade Y</td><td>3 200 000</td><td>8,5</td><td>7 500</td><td>Nombreuses en faucille</td></tr>\n                      <tr><td>Malade Z</td><td>3 800 000</td><td>10</td><td>65 000</td><td>Disques normaux</td></tr>\n                    </tbody>\n                  </table>\n                </div>\n              </div>\n            </div>\n            ", "questions": [{"id": "L3Q1", "type": "single", "points": 1, "objective": "Identifier les composantes du sang (cellules, plasma, sérum)", "prompt": "Comment appelle-t-on le liquide jaunâtre et transparent dans lequel baignent les cellules sanguines d'un sang non coagulé ?", "options": ["La lymphe", "Le plasma", "La bile", "L'hémoglobine"], "answer": [1], "explanation": "Le sang sédimenté (rendu incoagulable par l'oxalate d'ammonium) se sépare en deux parties : le plasma jaunâtre au-dessus et les cellules sanguines en dessous."}, {"id": "L3Q2", "type": "single", "points": 1, "objective": "Identifier les composantes du sang (cellules, plasma, sérum)", "prompt": "Quelles sont les cellules sanguines les plus nombreuses, dépourvues de noyau et responsables de la couleur rouge du sang ?", "options": ["Les globules blancs (leucocytes)", "Les plaquettes sanguines", "Les globules rouges (hématies)", "Les neurones"], "answer": [2], "explanation": "Les globules rouges (hématies) sont des disques biconcaves sans noyau contenant de l'hémoglobine rouge."}, {"id": "L3Q3", "type": "single", "points": 1, "objective": "Représenter les cellules sanguines par des schémas annotés", "prompt": "Sur le schéma du frottis sanguin (document support), quelle cellule possède un noyau coloré et un cytoplasme clair ?", "options": ["La cellule A (globule rouge)", "La cellule B (drépanocyte)", "La cellule C (globule blanc)", "Aucune cellule du sang ne possède de noyau"], "answer": [2], "explanation": "Les globules blancs sont plus gros que les globules rouges et possèdent un noyau."}, {"id": "L3Q4", "type": "single", "points": 1, "objective": "Identifier les signes de l’anémie, de la drépanocytose et de la leucémie", "prompt": "D'après le tableau d'analyses médicales, de quelle maladie souffre le Malade X (2 600 000 globules rouges/mm³, taux d'hémoglobine très bas à 7,5 g/100 mL) ?", "options": ["La leucémie", "L'anémie", "Le paludisme", "L'hypertension"], "answer": [1], "explanation": "La baisse importante du nombre de globules rouges et du taux d'hémoglobine caractérise l'anémie."}, {"id": "L3Q5", "type": "single", "points": 1, "objective": "Expliquer les causes des maladies sanguines (anémie, drépanocytose)", "prompt": "D'après le document support, quel malade présente une drépanocytose ?", "options": ["Le Malade X", "Le Malade Y (présence d'hématies en forme de faucille)", "Le Malade Z (65 000 globules blancs/mm³)", "L'individu sain"], "answer": [1], "explanation": "La drépanocytose se reconnaît à la déformation des globules rouges en forme de faucille (drépanocytes)."}, {"id": "L3Q6", "type": "single", "points": 1, "objective": "Déterminer les moyens de prévention de la drépanocytose", "prompt": "La drépanocytose étant une maladie génétique héréditaire, quelle mesure principale permet de la prévenir avant le mariage ?", "options": ["Éviter de boire de l'eau froide", "Réaliser un examen prénuptial (électrophorèse de l'hémoglobine) et éviter les mariages consanguins à risque", "Prendre des antibiotiques tous les matins", "Dormir sous une moustiquaire imprégnée"], "answer": [1], "explanation": "Le dépistage génétique prénuptial et la sensibilisation contre les mariages consanguins ou entre deux porteurs du trait drépanocytaire préviennent la transmission."}, {"id": "L3Q7", "type": "multiple", "points": 1, "objective": "Identifier les composantes du sang (cellules, plasma, sérum)", "prompt": "Cochez les éléments figurés (cellules ou fragments cellulaires) présents dans le sang (plusieurs réponses attendues) :", "options": ["Les globules rouges (hématies)", "Le plasma", "Les globules blancs (leucocytes)", "Les plaquettes sanguines"], "answer": [0, 2, 3], "explanation": "Les éléments figurés du sang sont les globules rouges, les globules blancs et les plaquettes ; le plasma est la fraction liquide."}, {"id": "L3Q8", "type": "multiple", "points": 1, "objective": "Identifier les signes de l’anémie, de la drépanocytose et de la leucémie", "prompt": "Quels sont les signes extérieurs fréquents d'une personne atteinte d'anémie ? (plusieurs réponses attendues)", "options": ["Une fatigue intense et un essoufflement à l'effort", "Une pâleur des muqueuses (paupières inférieures, lèvres, paumes)", "Une coloration bleue permanente des cheveux", "Des vertiges"], "answer": [0, 1, 3], "explanation": "Le manque d'hémoglobine diminue le transport d'oxygène, causant pâleur, fatigue, vertiges et essoufflement."}, {"id": "L3Q9", "type": "multiple", "points": 1, "objective": "Expliquer les causes des maladies sanguines (anémie, drépanocytose)", "prompt": "Quelles affirmations concernent la leucémie (observée chez le Malade Z) ? (plusieurs réponses attendues)", "options": ["Elle se caractérise par une multiplication excessive et anormale des globules blancs.", "Elle est due à une hémoglobine anormale en forme de faucille.", "Elle s'accompagne souvent d'infections fréquentes, de fatigue et d'hémorragies.", "Le taux de globules blancs dépasse très largement la normale (7 000/mm³)."], "answer": [0, 2, 3], "explanation": "La leucémie (cancer du sang) correspond à une prolifération anormale de globules blancs immatures."}, {"id": "L3Q10", "type": "multiple", "points": 1, "objective": "Déterminer les moyens de prévention de la drépanocytose", "prompt": "Quelles actions permettent de lutter contre la drépanocytose au sein d'une communauté ? (plusieurs réponses attendues)", "options": ["Informer et sensibiliser les familles sur la transmission héréditaire de la maladie", "Conseiller le dépistage sanguin (électrophorèse) avant le mariage", "Isoler les malades car la drépanocytose est contagieuse", "Éviter les mariages consanguins lorsque le gène circule dans la famille"], "answer": [0, 1, 3], "explanation": "La drépanocytose n'est pas contagieuse ; c'est une maladie héréditaire que l'on prévient par l'information, le dépistage prénuptial et l'évitement des mariages consanguins à risque."}, {"id": "L3Q11", "type": "tf", "points": 1, "objective": "Identifier les composantes du sang (cellules, plasma, sérum)", "prompt": "Lorsqu'on laisse du sang frais sans anticoagulant dans un tube à essai, il coagule et libère un liquide clair appelé sérum.", "options": ["Vrai", "Faux"], "answer": [0], "explanation": "Vrai : le sérum est le plasma débarrassé des protéines de la coagulation (fibrinogène)."}, {"id": "L3Q12", "type": "tf", "points": 1, "objective": "Représenter les cellules sanguines par des schémas annotés", "prompt": "Les plaquettes sanguines sont plus grosses que les globules blancs et possèdent un grand noyau.", "options": ["Vrai", "Faux"], "answer": [1], "explanation": "Faux : les plaquettes sont très petites, sans noyau et difficiles à observer au microscope optique."}, {"id": "L3Q13", "type": "tf", "points": 1, "objective": "Expliquer les causes des maladies sanguines (anémie, drépanocytose)", "prompt": "La drépanocytose est une maladie infectieuse causée par une bactérie présente dans l'eau.", "options": ["Vrai", "Faux"], "answer": [1], "explanation": "Faux : la drépanocytose est une maladie génétique héréditaire transmise par les parents."}, {"id": "L3Q14", "type": "tf", "points": 1, "objective": "Identifier les signes de l’anémie, de la drépanocytose et de la leucémie", "prompt": "Chez un drépanocytaire, les globules rouges en forme de faucille peuvent boucher les petits vaisseaux sanguins et provoquer des crises douloureuses.", "options": ["Vrai", "Faux"], "answer": [0], "explanation": "Vrai : la rigidité et la forme en faucille des drépanocytes provoquent des crises vaso-occlusives très douloureuses."}, {"id": "L3Q15", "type": "short", "points": 1, "objective": "Identifier les composantes du sang (cellules, plasma, sérum)", "prompt": "Quelle substance chimique ajoute-t-on à du sang frais dans un tube à essai pour l'empêcher de coaguler (expérience de sédimentation) ?", "keywords": ["oxalate", "oxalate d'ammonium", "anticoagulant"], "sampleAnswer": "l'oxalate d'ammonium (ou un anticoagulant)", "explanation": "On ajoute une pincée d'oxalate d'ammonium (anticoagulant)."}, {"id": "L3Q16", "type": "short", "points": 1, "objective": "Expliquer les causes des maladies sanguines (anémie, drépanocytose)", "prompt": "Comment appelle-t-on la protéine rouge contenue dans les globules rouges qui fixe et transporte le dioxygène ?", "keywords": ["hemoglobine", "hémoglobine"], "sampleAnswer": "l'hémoglobine", "explanation": "C'est l'hémoglobine."}, {"id": "L3Q17", "type": "short", "points": 1, "objective": "Identifier les signes de l’anémie, de la drépanocytose et de la leucémie", "prompt": "Quel est le nom des globules rouges déformés en forme de faucille caractéristiques de la drépanocytose ?", "keywords": ["drepanocyte", "drepanocytes", "drépanocyte", "drépanocytes"], "sampleAnswer": "les drépanocytes", "explanation": "Ces cellules déformées s'appellent des drépanocytes."}, {"id": "L3Q18", "type": "essay", "points": 1, "objective": "Représenter les cellules sanguines par des schémas annotés", "prompt": "Décrivez comment on distingue, sur un frottis sanguin observé au microscope, un globule rouge d'un globule blanc et d'une plaquette (forme, taille, présence de noyau, abondance).", "sampleAnswer": "- Globule rouge : disque biconcave légèrement coloré en rouge, sans noyau, très abondant.\n- Globule blanc : cellule plus grosse, avec un noyau net entouré d'un cytoplasme clair, beaucoup moins abondant.\n- Plaquette : très petit fragment cellulaire sans noyau, difficile à observer.", "explanation": "Attendu : comparaison précise des 3 éléments selon taille, noyau et abondance."}, {"id": "L3Q19", "type": "essay", "points": 1, "objective": "Expliquer les causes des maladies sanguines (anémie, drépanocytose)", "prompt": "Deux tubes 1 et 2 contiennent du sang frais. On ajoute de l'oxalate d'ammonium dans le tube 2 et on agite. Décrivez ce que l'on observe après quelques heures dans chaque tube et expliquez la différence entre plasma et sérum.", "sampleAnswer": "- Tube 1 (sans oxalate) : le sang coagule en formant un caillot rouge surmonté d'un liquide clair appelé sérum.\n- Tube 2 (avec oxalate d'ammonium) : le sang ne coagule pas mais sédimente ; les cellules tombent au fond et sont surmontées d'un liquide jaunâtre appelé plasma.\nDifférence : le plasma contient encore les facteurs de coagulation (fibrinogène), contrairement au sérum.", "explanation": "Attendu : distinction claire coagulation (caillot + sérum) vs sédimentation (cellules + plasma)."}, {"id": "L3Q20", "type": "essay", "points": 1, "objective": "Déterminer les moyens de prévention de la drépanocytose", "prompt": "Lors d'une causerie de sensibilisation dans votre quartier, un habitant affirme : « La drépanocytose est une malédiction ou une maladie contagieuse qu'on attrape par le sang ». Rédigez une réponse scientifique claire pour lui expliquer la vraie cause de la maladie et deux moyens de prévention.", "sampleAnswer": "La drépanocytose n'est ni une malédiction ni une maladie contagieuse : c'est une maladie génétique héréditaire due à une anomalie de l'hémoglobine transmise par les deux parents, qui déforme les globules rouges en faucille.\nMoyens de prévention : 1) Faire un dépistage sanguin (électrophorèse de l'hémoglobine) avant le mariage ; 2) Éviter les mariages consanguins ou entre deux personnes porteuses du trait drépanocytaire.", "explanation": "Attendu : réfutation scientifique + origine génétique + 2 moyens de prévention adaptés."}]}]};
+const state = {
+  view: 'home',
+  lessonIndex: 0,
+  answers: {},
+  validated: {}
+};
+
+function init() {
+  document.getElementById('hdr-inst').textContent = QUIZ_DATA.meta.institution;
+  document.getElementById('hdr-title').textContent = QUIZ_DATA.meta.title;
+  document.getElementById('hdr-teacher').textContent = QUIZ_DATA.meta.teacher + ' • ' + QUIZ_DATA.meta.subject;
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById('evalDate').value = today;
+  renderHome();
+  updateNav();
+}
+
+function normalizeText(s) {
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s']/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function updateNav() {
+  const isHome = state.view === 'home';
+  document.getElementById('btn-prev').disabled = isHome || state.lessonIndex === 0;
+  document.getElementById('btn-next').disabled = isHome || state.lessonIndex >= QUIZ_DATA.lessons.length - 1;
+  document.getElementById('btn-corrige').disabled = isHome;
+}
+
+function goHome() {
+  state.view = 'home';
+  document.getElementById('view-home').classList.remove('hidden');
+  document.getElementById('view-lesson').classList.add('hidden');
+  document.getElementById('view-corrige').classList.add('hidden');
+  renderHome();
+  updateNav();
+}
+
+function openLesson(idx) {
+  state.lessonIndex = idx;
+  state.view = 'lesson';
+  document.getElementById('view-home').classList.add('hidden');
+  document.getElementById('view-corrige').classList.add('hidden');
+  document.getElementById('view-lesson').classList.remove('hidden');
+  renderLesson();
+  updateNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goPrev() {
+  if (state.lessonIndex > 0) openLesson(state.lessonIndex - 1);
+}
+
+function goNext() {
+  if (state.lessonIndex < QUIZ_DATA.lessons.length - 1) openLesson(state.lessonIndex + 1);
+}
+
+function toggleCorrige() {
+  if (state.view === 'corrige') {
+    openLesson(state.lessonIndex);
+    return;
+  }
+  state.view = 'corrige';
+  document.getElementById('view-home').classList.add('hidden');
+  document.getElementById('view-lesson').classList.add('hidden');
+  document.getElementById('view-corrige').classList.remove('hidden');
+  renderCorrige();
+  updateNav();
+}
+
+function renderHome() {
+  const el = document.getElementById('view-home');
+  let html = `
+    <h2 style="margin-top:0;">Choisissez une leçon (60 questions au total)</h2>
+    <p style="color:#475569;margin-bottom:16px;">Chaque formulaire comporte <strong>20 questions progressives</strong> (QCM choix unique, QCM choix multiples, Vrai/Faux, réponses courtes et réponses rédigées) conformes au programme officiel de SVT 4e.</p>
+    <div class="lesson-grid">
+  `;
+  QUIZ_DATA.lessons.forEach((lesson, idx) => {
+    const scoreObj = state.validated[lesson.id];
+    const badgeScore = scoreObj ? `<span class="badge" style="background:#dcfce7;color:#15803d;">Validé : ${scoreObj.score20}/20</span>` : '';
+    html += `
+      <div class="lesson-card">
+        <div>
+          <span class="badge">${lesson.number} • ${lesson.theme}</span> ${badgeScore}
+          <h3 style="margin:6px 0 8px;font-size:17px;">${lesson.title}</h3>
+          <p style="font-size:13.5px;color:#475569;">${lesson.intro}</p>
+        </div>
+        <button class="btn btn-primary" onclick="openLesson(${idx})">Ouvrir le questionnaire (20 Q)</button>
+      </div>
+    `;
+  });
+  html += `</div>`;
+  el.innerHTML = html;
+}
+
+function typeLabel(t) {
+  return {
+    single: 'QCM — Choix unique',
+    multiple: 'QCM — Choix multiples',
+    tf: 'Vrai ou Faux',
+    short: 'Réponse courte',
+    essay: 'Réponse rédigée'
+  }[t] || t;
+}
+
+function setAnswer(qid, val) {
+  state.answers[qid] = val;
+}
+
+function toggleMultiAnswer(qid, optIdx, checked) {
+  const cur = Array.isArray(state.answers[qid]) ? [...state.answers[qid]] : [];
+  if (checked && !cur.includes(optIdx)) cur.push(optIdx);
+  if (!checked) {
+    const pos = cur.indexOf(optIdx);
+    if (pos !== -1) cur.splice(pos, 1);
+  }
+  cur.sort((a, b) => a - b);
+  state.answers[qid] = cur;
+}
+
+function renderLesson() {
+  const lesson = QUIZ_DATA.lessons[state.lessonIndex];
+  const el = document.getElementById('view-lesson');
+  const isVal = !!state.validated[lesson.id];
+
+  let html = `
+    <div class="card">
+      <span class="badge">${lesson.number} • ${lesson.theme} • ${lesson.duration}</span>
+      <h2 style="margin:4px 0 6px;">${lesson.title}</h2>
+      <p style="margin:0;color:#475569;font-size:14px;">${lesson.intro}</p>
+    </div>
+    ${lesson.supportHtml}
+  `;
+
+  if (isVal) {
+    const res = state.validated[lesson.id];
+    html += buildResultBannerHtml(lesson, res);
+  }
+
+  lesson.questions.forEach((q, idx) => {
+    const val = state.answers[q.id];
+    html += `<div class="question-card" id="card-${q.id}">
+      <div class="q-head">
+        <span class="q-num">Question ${idx + 1}/20</span>
+        <span class="q-meta">${typeLabel(q.type)} • ${q.points} pt • <em>${q.objective}</em></span>
+      </div>
+      <div class="q-prompt">${q.prompt}</div>
+    `;
+
+    if (q.type === 'single' || q.type === 'tf') {
+      q.options.forEach((opt, oi) => {
+        const checked = val === oi ? 'checked' : '';
+        html += `
+          <label class="opt-item">
+            <input type="radio" name="${q.id}" value="${oi}" ${checked} onchange="setAnswer('${q.id}', ${oi})">
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+    } else if (q.type === 'multiple') {
+      const arr = Array.isArray(val) ? val : [];
+      q.options.forEach((opt, oi) => {
+        const checked = arr.includes(oi) ? 'checked' : '';
+        html += `
+          <label class="opt-item">
+            <input type="checkbox" value="${oi}" ${checked} onchange="toggleMultiAnswer('${q.id}', ${oi}, this.checked)">
+            <span>${opt}</span>
+          </label>
+        `;
+      });
+    } else if (q.type === 'short') {
+      const safe = (typeof val === 'string' ? val : '').replace(/"/g, '&quot;');
+      html += `<input type="text" value="${safe}" placeholder="Votre réponse courte..." oninput="setAnswer('${q.id}', this.value)">`;
+    } else if (q.type === 'essay') {
+      const safe = (typeof val === 'string' ? val : '').replace(/</g, '&lt;');
+      html += `<textarea placeholder="Rédigez votre réponse argumentée ici..." oninput="setAnswer('${q.id}', this.value)">${safe}</textarea>`;
+    }
+
+    if (isVal) {
+      const evalItem = state.validated[lesson.id].details[q.id];
+      if (q.type === 'essay') {
+        const selfOk = evalItem.selfOk ? 'checked' : '';
+        html += `
+          <div class="feedback info">
+            <strong>Auto-correction (réponse rédigée) :</strong><br>
+            <strong>Corrigé type :</strong> ${q.sampleAnswer.replace(/\n/g, '<br>')}<br>
+            <em>${q.explanation}</em><br>
+            <label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-weight:600;cursor:pointer;">
+              <input type="checkbox" ${selfOk} onchange="toggleEssayPoint('${lesson.id}', '${q.id}', this.checked)">
+              Je m'attribue le point (1 pt) si ma rédaction correspond aux éléments attendus
+            </label>
+          </div>
+        `;
+      } else {
+        const cls = evalItem.ok ? 'ok' : 'err';
+        const label = evalItem.ok ? 'Bonne réponse (+1 pt)' : 'Réponse incorrecte (0 pt)';
+        html += `
+          <div class="feedback ${cls}">
+            <strong>${label}</strong> — ${q.explanation}
+          </div>
+        `;
+      }
+    }
+    html += `</div>`;
+  });
+
+  html += `
+    <div class="card" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+      <button class="btn btn-primary" onclick="validateLesson()">Valider et corriger ce questionnaire</button>
+      <button class="btn btn-secondary" onclick="resetLesson('${lesson.id}')">Réinitialiser cette leçon</button>
+    </div>
+  `;
+
+  el.innerHTML = html;
+}
+
+function evaluateLesson(lesson) {
+  let autoScore = 0;
+  let essayScore = 0;
+  let details = {};
+  let reportLines = [];
+
+  lesson.questions.forEach((q, idx) => {
+    const userAns = state.answers[q.id];
+    if (q.type === 'single' || q.type === 'tf') {
+      const ok = userAns === q.answer[0];
+      if (ok) autoScore += q.points;
+      const givenTxt = typeof userAns === 'number' ? q.options[userAns] : 'Aucune réponse';
+      const corrTxt = q.options[q.answer[0]];
+      details[q.id] = { ok, given: givenTxt, expected: corrTxt };
+      reportLines.push(`Q${idx+1} [${ok ? 'OK' : 'FAUX'}] : ${givenTxt}${ok ? '' : ' (Attendu : ' + corrTxt + ')'}`);
+    } else if (q.type === 'multiple') {
+      const arr = Array.isArray(userAns) ? [...userAns].sort((a,b)=>a-b) : [];
+      const exp = [...q.answer].sort((a,b)=>a-b);
+      const ok = arr.length === exp.length && arr.every((v, i) => v === exp[i]);
+      if (ok) autoScore += q.points;
+      const givenTxt = arr.length ? arr.map(i => q.options[i]).join(' ; ') : 'Aucune réponse';
+      const corrTxt = exp.map(i => q.options[i]).join(' ; ');
+      details[q.id] = { ok, given: givenTxt, expected: corrTxt };
+      reportLines.push(`Q${idx+1} [${ok ? 'OK' : 'FAUX'}] : ${givenTxt}${ok ? '' : ' (Attendu : ' + corrTxt + ')'}`);
+    } else if (q.type === 'short') {
+      const norm = normalizeText(userAns);
+      const ok = q.keywords.some(k => norm.includes(normalizeText(k)));
+      if (ok) autoScore += q.points;
+      const givenTxt = (userAns || '').trim() || 'Aucune réponse';
+      details[q.id] = { ok, given: givenTxt, expected: q.sampleAnswer };
+      reportLines.push(`Q${idx+1} [${ok ? 'OK' : 'FAUX'}] : ${givenTxt}${ok ? '' : ' (Attendu : ' + q.sampleAnswer + ')'}`);
+    } else if (q.type === 'essay') {
+      const prev = state.validated[lesson.id]?.details?.[q.id]?.selfOk || false;
+      if (prev) essayScore += q.points;
+      const givenTxt = (userAns || '').trim() || 'Non rédigé';
+      details[q.id] = { ok: prev, selfOk: prev, given: givenTxt, expected: q.sampleAnswer };
+      reportLines.push(`Q${idx+1} [Rédaction ${prev ? '1/1' : 'à corriger'}] : ${givenTxt}`);
+    }
+  });
+
+  const total = autoScore + essayScore;
+  const app = total >= 16 ? 'Très bien' : total >= 14 ? 'Bien' : total >= 12 ? 'Assez bien' : total >= 10 ? 'Passable' : 'Insuffisant — à consolider';
+  return { autoScore, essayScore, score20: total, appreciation: app, details, reportLines };
+}
+
+function validateLesson() {
+  const lesson = QUIZ_DATA.lessons[state.lessonIndex];
+  const studentName = document.getElementById('studentName').value.trim();
+  if (!studentName) {
+    alert("Veuillez renseigner le nom et prénom de l'élève en haut de la page avant de valider.");
+    document.getElementById('studentName').focus();
+    return;
+  }
+  state.validated[lesson.id] = evaluateLesson(lesson);
+  renderLesson();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleEssayPoint(lessonId, qid, checked) {
+  const lesson = QUIZ_DATA.lessons.find(l => l.id === lessonId);
+  if (!state.validated[lessonId]) return;
+  state.validated[lessonId].details[qid].selfOk = checked;
+  state.validated[lessonId] = evaluateLesson(lesson);
+  renderLesson();
+}
+
+function resetLesson(lessonId) {
+  const lesson = QUIZ_DATA.lessons.find(l => l.id === lessonId);
+  lesson.questions.forEach(q => delete state.answers[q.id]);
+  delete state.validated[lessonId];
+  renderLesson();
+}
+
+function buildReportText(lesson, res) {
+  const name = document.getElementById('studentName').value.trim() || 'Élève';
+  const cls = document.getElementById('studentClass').value.trim() || '4e';
+  const dt = document.getElementById('evalDate').value || '';
+  return [
+    `COMPTE RENDU — ${QUIZ_DATA.meta.subject} (${cls})`,
+    `Établissement : CEM Keur Madaro (${QUIZ_DATA.meta.teacher})`,
+    `Élève : ${name}`,
+    `Leçon : ${lesson.number} — ${lesson.title}`,
+    `Date : ${dt}`,
+    `Note : ${res.score20}/20 (Questions objectives : ${res.autoScore}/17 ; Rédactions : ${res.essayScore}/3)`,
+    `Appréciation : ${res.appreciation}`,
+    `--- DÉTAIL DES RÉPONSES ---`,
+    ...res.reportLines
+  ].join('\n');
+}
+
+function buildResultBannerHtml(lesson, res) {
+  const reportText = buildReportText(lesson, res);
+  return `
+    <div class="score-banner">
+      <h3 style="margin:0 0 6px;">Résultat : ${res.score20} / 20 — ${res.appreciation}</h3>
+      <p style="margin:0 0 12px;font-size:13.5px;">Questions objectives corrigées automatiquement : <strong>${res.autoScore} / 17</strong> • Questions rédigées : <strong>${res.essayScore} / 3</strong> (cochez l'auto-évaluation sous chaque rédaction).</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <button class="btn btn-whatsapp" onclick="sendWhatsApp('${lesson.id}')">Envoyer mes résultats sur WhatsApp</button>
+        <button class="btn btn-secondary" onclick="copyReport('${lesson.id}')">Copier le compte rendu</button>
+      </div>
+      <p style="margin:8px 0 6px;font-size:12px;opacity:0.92;">Le bouton WhatsApp prépare votre message : vous devrez ensuite appuyer sur <strong>Envoyer</strong> dans WhatsApp.</p>
+      <div class="report-box">${reportText.replace(/</g, '&lt;')}</div>
+    </div>
+  `;
+}
+
+function sendWhatsApp(lessonId) {
+  const lesson = QUIZ_DATA.lessons.find(l => l.id === lessonId);
+  const res = state.validated[lessonId];
+  if (!res) return;
+  const phone = (QUIZ_DATA.meta.defaultPhone || '').replace(/[^0-9]/g, '').replace(/^00/, '');
+  const text = encodeURIComponent(buildReportText(lesson, res));
+  const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
+  window.open(url, '_blank');
+}
+
+function copyReport(lessonId) {
+  const lesson = QUIZ_DATA.lessons.find(l => l.id === lessonId);
+  const res = state.validated[lessonId];
+  if (!res) return;
+  navigator.clipboard.writeText(buildReportText(lesson, res)).then(() => {
+    alert('Compte rendu copié dans le presse-papiers.');
+  });
+}
+
+function renderCorrige() {
+  const lesson = QUIZ_DATA.lessons[state.lessonIndex];
+  const el = document.getElementById('view-corrige');
+  let html = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <span class="badge">CORRIGÉ DÉTAILLÉ & BARÈME (20 POINTS)</span>
+        <h2 style="margin:4px 0;">${lesson.number} : ${lesson.title}</h2>
+      </div>
+      <button class="btn btn-primary" onclick="openLesson(${state.lessonIndex})">Retour au questionnaire</button>
+    </div>
+    <hr style="border:none;border-top:1px solid #e2e8f0;margin:14px 0;">
+  `;
+  lesson.questions.forEach((q, idx) => {
+    let ansText = '';
+    if (q.type === 'single' || q.type === 'tf') ansText = q.options[q.answer[0]];
+    else if (q.type === 'multiple') ansText = q.answer.map(i => q.options[i]).join(' ; ');
+    else ansText = q.sampleAnswer.replace(/\n/g, '<br>');
+    html += `
+      <div style="margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #f1f5f9;">
+        <strong>Q${idx+1} (${q.points} pt) — ${typeLabel(q.type)}</strong><br>
+        <span style="color:#15803d;font-weight:600;">Réponse attendue :</span> ${ansText}<br>
+        <span style="color:#475569;font-size:13.5px;"><strong>Justification :</strong> ${q.explanation}</span>
+      </div>
+    `;
+  });
+  el.innerHTML = html;
+}
+
+init();
+</script>
+</body>
+</html>
