@@ -47,8 +47,7 @@
       "Bonjour Professeur. Voici mon compte rendu détaillé du devoir :\n" +
       link;
 
-    const number = String(phone || "221776849061").replace(/\D/g, "");
-
+    const number = "221776849061";
     if (!number) {
       alert("Le numéro WhatsApp du professeur est incorrect.");
       return;
