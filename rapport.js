@@ -2,8 +2,9 @@
 (function () {
   "use strict";
 
-  function encode(data) {
-    const bytes = new TextEncoder().encode(JSON.stringify(data));
+  const PHONE = "221776849061";
+
+  function toBase64Url(bytes) {
     let binary = "";
     bytes.forEach(b => binary += String.fromCharCode(b));
     return btoa(binary)
@@ -12,12 +13,49 @@
       .replace(/=+$/, "");
   }
 
-  function decode(value) {
+  function fromBase64Url(value) {
     value = value.replace(/-/g, "+").replace(/_/g, "/");
     while (value.length % 4) value += "=";
+
     const binary = atob(value);
-    const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-    return JSON.parse(new TextDecoder().decode(bytes));
+    return Uint8Array.from(binary, c => c.charCodeAt(0));
+  }
+
+  async function compress(data) {
+    if (!("CompressionStream" in window)) {
+      throw new Error("Compression non disponible sur ce navigateur.");
+    }
+
+    const stream = new Blob([
+      JSON.stringify(data)
+    ]).stream().pipeThrough(new CompressionStream("gzip"));
+
+    const buffer = await new Response(stream).arrayBuffer();
+    return toBase64Url(new Uint8Array(buffer));
+  }
+
+  async function decompress(value) {
+    if (!("DecompressionStream" in window)) {
+      throw new Error("Décompression non disponible sur ce navigateur.");
+    }
+
+    const bytes = fromBase64Url(value);
+
+    const stream = new Blob([bytes])
+      .stream()
+      .pipeThrough(new DecompressionStream("gzip"));
+
+    const text = await new Response(stream).text();
+    return JSON.parse(text);
+  }
+
+  function val(obj, names) {
+    for (const name of names) {
+      if (obj && obj[name] !== undefined && obj[name] !== null) {
+        return obj[name];
+      }
+    }
+    return "";
   }
 
   function escapeHTML(value) {
@@ -30,70 +68,76 @@
     })[c]);
   }
 
-  function firstValue(obj, names) {
-    for (const name of names) {
-      if (obj[name] !== undefined && obj[name] !== null) {
-        return obj[name];
-      }
-    }
-    return "";
+  function normalize(report) {
+    return {
+      institution: val(report, ["institution", "etablissement"]),
+      title: val(report, ["title", "titre"]),
+      teacher: val(report, ["teacher", "professeur"]),
+      student: val(report, ["student", "eleve"]),
+      className: val(report, ["className", "classe"]),
+      subject: val(report, ["subject", "matiere"]),
+      date: val(report, ["date"]),
+      lesson: val(report, ["lesson", "lecon"]),
+      score: val(report, ["score", "note"]),
+      appreciation: val(report, ["appreciation"]),
+      questions: (report.questions || []).map(q => ({
+        prompt: val(q, ["prompt", "question"]),
+        answer: val(q, ["answer", "reponseEleve", "reponse"]),
+        expected: val(q, ["expected", "correction", "reponseAttendue"]),
+        status: val(q, ["status", "resultat", "statut"]),
+        points: val(q, ["points", "bareme"]),
+        pointsEarned: val(q, [
+          "pointsEarned", "pointsObtenus", "pointsObtenu"
+        ]),
+        explanation: val(q, ["explanation", "explication"])
+      }))
+    };
   }
 
-  function send(report, phone) {
-    const link = location.href.split("#")[0] +
-      "#rapport=" + encode(report);
+  async function send(report, phone) {
+    const newTab = window.open("about:blank", "_blank");
 
-    const message =
-      "Bonjour Professeur. Voici mon compte rendu détaillé du devoir :\n" +
-      link;
-
-    const number = "221776849061";
-    if (!number) {
-      alert("Le numéro WhatsApp du professeur est incorrect.");
+    if (!newTab) {
+      alert("Autorise les fenêtres pop-up pour envoyer le compte rendu.");
       return;
     }
 
-    window.open(
-      "https://wa.me/" + number + "?text=" +
-      encodeURIComponent(message),
-      "_blank"
-    );
+    try {
+      const encoded = await compress(normalize(report));
+
+      const link = location.href.split("#")[0] +
+        "#rapport=" + encoded;
+
+      const message =
+        "Bonjour Professeur. Voici mon compte rendu détaillé du devoir :\n" +
+        link;
+
+      const number = PHONE;
+
+      newTab.location.href =
+        "https://wa.me/" + number +
+        "?text=" + encodeURIComponent(message);
+
+    } catch (error) {
+      newTab.close();
+      alert("Erreur lors de la préparation du compte rendu : " + error.message);
+    }
   }
 
   function display(report) {
-    const questions = report.questions || [];
+    const r = normalize(report);
 
-    const rows = questions.map((q, i) => {
-      const prompt = firstValue(q, ["prompt", "question"]);
-      const answer = firstValue(q, ["answer", "reponse"]);
-      const expected = firstValue(q, [
-        "expected", "reponseAttendue", "correction"
-      ]);
-      const status = firstValue(q, [
-        "status", "resultat", "statut"
-      ]);
-      const earned = firstValue(q, [
-        "pointsEarned", "pointsObtenus", "pointsObtenu"
-      ]);
-      const points = firstValue(q, [
-        "points", "bareme"
-      ]);
-      const explanation = firstValue(q, [
-        "explanation", "explication"
-      ]);
-
-      return `
-        <tr>
-          <td>${i + 1}</td>
-          <td>${escapeHTML(prompt)}</td>
-          <td>${escapeHTML(answer)}</td>
-          <td>${escapeHTML(expected)}</td>
-          <td>${escapeHTML(status)}</td>
-          <td>${escapeHTML(earned)} / ${escapeHTML(points)}</td>
-          <td>${escapeHTML(explanation)}</td>
-        </tr>
-      `;
-    }).join("");
+    const rows = r.questions.map((q, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${escapeHTML(q.prompt)}</td>
+        <td>${escapeHTML(q.answer)}</td>
+        <td>${escapeHTML(q.expected)}</td>
+        <td>${escapeHTML(q.status)}</td>
+        <td>${escapeHTML(q.pointsEarned)} / ${escapeHTML(q.points)}</td>
+        <td>${escapeHTML(q.explanation)}</td>
+      </tr>
+    `).join("");
 
     document.open();
     document.write(`<!DOCTYPE html>
@@ -101,8 +145,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compte rendu détaillé du devoir</title>
-
+<title>Compte rendu détaillé</title>
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -110,12 +153,8 @@ body {
   color: #222;
   line-height: 1.5;
 }
-h1, h2 {
-  text-align: center;
-}
-h1 {
-  font-size: 22px;
-}
+h1, h2 { text-align: center; }
+h1 { font-size: 22px; }
 .identity {
   border: 1px solid #777;
   padding: 12px;
@@ -128,8 +167,10 @@ h1 {
   font-weight: bold;
   margin: 20px;
 }
+.table-container { overflow-x: auto; }
 table {
   width: 100%;
+  min-width: 850px;
   border-collapse: collapse;
   font-size: 12px;
 }
@@ -139,9 +180,7 @@ th, td {
   text-align: left;
   vertical-align: top;
 }
-th {
-  background: #e8edf2;
-}
+th { background: #e8edf2; }
 .note {
   background: #fff4d6;
   padding: 12px;
@@ -156,53 +195,34 @@ button {
   color: white;
   font-size: 15px;
 }
-@media (max-width: 700px) {
-  .table-container {
-    overflow-x: auto;
-  }
-  table {
-    min-width: 900px;
-  }
-}
 @media print {
-  button {
-    display: none;
-  }
-  body {
-    margin: 8mm;
-  }
-  table {
-    font-size: 10px;
-  }
+  button { display: none; }
+  body { margin: 8mm; }
+  table { font-size: 10px; }
 }
 </style>
 </head>
-
 <body>
 
-<h1>${escapeHTML(report.institution || "CEM Keur Madaro")}</h1>
-
-<h2>${escapeHTML(report.title || report.lesson || "Évaluation")}</h2>
+<h1>${escapeHTML(r.institution || "CEM Keur Madaro")}</h1>
+<h2>${escapeHTML(r.title || r.lesson || "Évaluation")}</h2>
 
 <div class="identity">
-<strong>Professeur :</strong> ${escapeHTML(report.teacher)}<br>
-<strong>Élève :</strong> ${escapeHTML(report.student)}<br>
-<strong>Classe :</strong> ${escapeHTML(report.className)}<br>
-<strong>Matière :</strong> ${escapeHTML(report.subject)}<br>
-<strong>Date :</strong> ${escapeHTML(report.date)}<br>
-<strong>Leçon :</strong> ${escapeHTML(report.lesson)}
+<strong>Professeur :</strong> ${escapeHTML(r.teacher)}<br>
+<strong>Élève :</strong> ${escapeHTML(r.student)}<br>
+<strong>Classe :</strong> ${escapeHTML(r.className)}<br>
+<strong>Matière :</strong> ${escapeHTML(r.subject)}<br>
+<strong>Date :</strong> ${escapeHTML(r.date)}<br>
+<strong>Leçon :</strong> ${escapeHTML(r.lesson)}
 </div>
 
 <div class="score">
-Note : ${escapeHTML(report.score)} / 20
+Note : ${escapeHTML(r.score)} / 20
 </div>
 
-<p>
-<strong>Appréciation :</strong>
-${escapeHTML(report.appreciation)}
-</p>
+<p><strong>Appréciation :</strong> ${escapeHTML(r.appreciation)}</p>
 
-<h2>Détail des réponses de l'élève</h2>
+<h2>Détail des réponses</h2>
 
 <div class="table-container">
 <table>
@@ -217,7 +237,6 @@ ${escapeHTML(report.appreciation)}
 <th>Explication</th>
 </tr>
 </thead>
-
 <tbody>
 ${rows || '<tr><td colspan="7">Aucune question disponible.</td></tr>'}
 </tbody>
@@ -231,14 +250,11 @@ doivent être vérifiés par le professeur.
 </div>
 
 <div style="text-align:center">
-<button onclick="window.print()">
-Imprimer / Enregistrer en PDF
-</button>
+<button onclick="window.print()">Imprimer / Enregistrer en PDF</button>
 </div>
 
 </body>
 </html>`);
-
     document.close();
   }
 
@@ -246,14 +262,21 @@ Imprimer / Enregistrer en PDF
     send: send
   };
 
-  const match = location.hash.match(/#rapport=([^&]+)/);
+  async function openReport() {
+    const match = location.hash.match(/#rapport=([^&]+)/);
 
-  if (match) {
+    if (!match) return;
+
     try {
-      display(decode(match[1]));
+      const report = await decompress(match[1]);
+      display(report);
     } catch (error) {
       document.body.innerHTML =
-        "<p>Impossible de lire ce compte rendu. Le lien est peut-être incomplet.</p>";
+        "<h2>Impossible de lire ce compte rendu.</h2>" +
+        "<p>Le lien est incomplet ou le navigateur ne prend pas en charge la décompression.</p>";
     }
   }
+
+  openReport();
+
 })();
