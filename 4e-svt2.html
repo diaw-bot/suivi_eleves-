@@ -604,56 +604,102 @@ function buildResultBannerHtml(lesson, res) {
   `;
 }
 
+function encodeReportData(data) {
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+function decodeReportData(value) {
+  let base64 = value.replace(/-/g, '+').replace(/_/g, '/');
+  while (base64.length % 4) base64 += '=';
+  const binary = atob(base64);
+  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function reportEscape(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[c]);
+}
+
+function showDetailedReport(data) {
+  if (!data || !Array.isArray(data.questions)) {
+    document.body.innerHTML = '<main style="font-family:Arial;padding:24px"><h2>Compte rendu invalide</h2><p>Le lien ne contient pas toutes les données nécessaires.</p></main>';
+    return;
+  }
+  const rows = data.questions.map(q => `
+    <tr>
+      <td>${reportEscape(q.number)}</td>
+      <td><strong>${reportEscape(q.prompt)}</strong><div class="muted">${reportEscape(q.objective)}</div></td>
+      <td>${reportEscape(q.answer).replace(/\n/g, '<br>')}</td>
+      <td>${reportEscape(q.expected).replace(/\n/g, '<br>')}</td>
+      <td>${reportEscape(q.result)}</td>
+      <td class="center">${reportEscape(q.earned)} / ${reportEscape(q.points)}</td>
+    </tr>
+    <tr class="explanation"><td></td><td colspan="5"><strong>Explication :</strong> ${reportEscape(q.explanation)}</td></tr>
+  `).join('');
+  document.open();
+  document.write(`<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compte rendu détaillé</title>
+  <style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#172033;margin:0;padding:18px;background:#f1f5f9;line-height:1.45}.sheet{max-width:1100px;margin:auto;background:white;padding:22px;border:1px solid #cbd5e1}.school{text-align:center;color:#475569;font-size:12px}h1{text-align:center;color:#115e59;font-size:22px}.identity{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px;background:#f8fafc;margin:16px 0}.score{padding:14px;background:#ecfdf5;border:1px solid #86efac;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left;vertical-align:top}th{background:#e2e8f0}.center{text-align:center;white-space:nowrap}.muted{font-size:11px;color:#64748b}.explanation td{background:#f8fafc;color:#475569;font-size:11px}.actions{max-width:1100px;margin:12px auto}button{padding:11px 16px;background:#0f766e;color:white;border:0;border-radius:7px;font-weight:bold}@media(max-width:700px){body{padding:6px}.sheet{padding:10px;overflow-x:auto}.identity{grid-template-columns:1fr}table{min-width:850px}}@media print{body{background:white;padding:0}.sheet{border:0}.actions{display:none}}</style></head><body>
+  <main class="sheet"><div class="school">${reportEscape(data.institution)}<br>${reportEscape(data.teacher)}</div><h1>COMPTE RENDU DÉTAILLÉ DU DEVOIR</h1><div class="school">${reportEscape(data.subject)} — ${reportEscape(data.title)}</div>
+  <section class="identity"><div><b>Élève :</b> ${reportEscape(data.student)}</div><div><b>Classe :</b> ${reportEscape(data.studentClass)}</div><div><b>Date :</b> ${reportEscape(data.date)}</div><div><b>Leçon :</b> ${reportEscape(data.lesson)}</div></section>
+  <section class="score"><b>Note : ${reportEscape(data.score)} / 20 — ${reportEscape(data.appreciation)}</b><br>Questions objectives : ${reportEscape(data.autoScore)} / 17 — Rédactions auto-évaluées : ${reportEscape(data.essayScore)} / 3</section>
+  <h2>Détail des réponses, corrections et points</h2><table><thead><tr><th>N°</th><th>Question / objectif</th><th>Réponse de l'élève</th><th>Réponse attendue</th><th>Résultat</th><th>Points</th></tr></thead><tbody>${rows}</tbody></table></main><div class="actions"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div></body></html>`);
+  document.close();
+}
+
 function sendWhatsApp(lessonId) {
   const lesson = QUIZ_DATA.lessons.find(l => l.id === lessonId);
   const res = state.validated[lessonId];
-
-  if (!lesson || !res) {
-    alert("Validez d'abord le devoir.");
-    return;
-  }
-
-  const questions = lesson.questions.map((q, index) => {
-    const d = res.details[q.id] || {};
-
-    return {
-      numero: index + 1,
-      question: q.prompt,
-      reponseEleve: d.given || "Aucune réponse",
-      correction: d.expected || q.sampleAnswer || "",
-      points: q.points,
-      pointsObtenus: d.ok ? q.points : 0,
-      resultat: q.type === "essay"
-        ? "À vérifier par le professeur"
-        : (d.ok ? "Correct" : "Incorrect")
-    };
-  });
-
-  const rapport = {
-    etablissement: QUIZ_DATA.meta.institution,
-    titre: QUIZ_DATA.meta.title,
-    professeur: QUIZ_DATA.meta.teacher,
-    matiere: QUIZ_DATA.meta.subject,
-    classe: QUIZ_DATA.meta.level,
-    lecon: lesson.title,
-    eleve: document.getElementById("studentName")?.value.trim() || "Non renseigné",
-    date: document.getElementById("evalDate")?.value || "",
-    note: res.score20,
-    scoreAutomatique: res.autoScore,
-    scoreRedaction: res.essayScore,
+  if (!res) return;
+  const student = document.getElementById('studentName').value.trim() || 'Élève';
+  const studentClass = document.getElementById('studentClass').value.trim() || QUIZ_DATA.meta.level;
+  const date = document.getElementById('evalDate').value || '';
+  const report = {
+    institution: QUIZ_DATA.meta.institution,
+    teacher: QUIZ_DATA.meta.teacher,
+    subject: QUIZ_DATA.meta.subject,
+    title: QUIZ_DATA.meta.title,
+    student,
+    studentClass,
+    date,
+    lesson: lesson.number + ' — ' + lesson.title,
+    score: res.score20,
     appreciation: res.appreciation,
-    questions: questions
+    autoScore: res.autoScore,
+    essayScore: res.essayScore,
+    questions: lesson.questions.map((q, idx) => {
+      const d = res.details[q.id] || {};
+      return {
+        number: idx + 1,
+        prompt: q.prompt,
+        objective: q.objective || '',
+        answer: d.given || 'Aucune réponse',
+        expected: d.expected || q.sampleAnswer || '',
+        result: q.type === 'essay' ? (d.selfOk ? 'Auto-évaluation positive — à vérifier' : 'À corriger par le professeur') : (d.ok ? 'Correct' : 'Incorrect'),
+        earned: d.ok ? q.points : (d.selfOk ? q.points : 0),
+        points: q.points,
+        explanation: q.explanation || ''
+      };
+    })
   };
+  const reportURL = location.origin + location.pathname + '#rapport=' + encodeReportData(report);
+  const phone = String(QUIZ_DATA.meta.defaultPhone || '221776849061').replace(/\D/g, '').replace(/^00/, '');
+  const message = 'Bonjour Professeur. Voici le compte rendu détaillé de mon devoir.\nÉlève : ' + student + '\nClasse : ' + studentClass + '\nNote : ' + res.score20 + '/20\nOuvrir le tableau détaillé :\n' + reportURL;
+  const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
+  window.location.href = url;
+}
 
-  if (!window.RapportCommun) {
-    alert("Le fichier rapport.js n'est pas encore connecté.");
-    return;
+// Si le lien reçu contient un compte rendu, afficher directement le tableau.
+if (location.hash.indexOf('#rapport=') === 0) {
+  try {
+    showDetailedReport(decodeReportData(location.hash.slice('#rapport='.length)));
+  } catch (error) {
+    document.body.innerHTML = '<main style="font-family:Arial;padding:24px"><h2>Impossible d’ouvrir ce compte rendu</h2><p>Le lien a été tronqué ou les données sont endommagées. Demandez à l’élève de renvoyer le lien.</p></main>';
   }
-
-  window.RapportCommun.send(
-    rapport,
-    QUIZ_DATA.meta.defaultPhone
-  );
 }
 
 function copyReport(lessonId) {
@@ -694,8 +740,7 @@ function renderCorrige() {
   el.innerHTML = html;
 }
 
-init();
+if (location.hash.indexOf('#rapport=') !== 0) init();
 </script>
-    <script src="rapport.js"></script>
 </body>
 </html>
