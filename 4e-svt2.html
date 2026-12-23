@@ -607,11 +607,51 @@ function buildResultBannerHtml(lesson, res) {
 function sendWhatsApp(lessonId) {
   const lesson = QUIZ_DATA.lessons.find(l => l.id === lessonId);
   const res = state.validated[lessonId];
-  if (!res) return;
-  const phone = (QUIZ_DATA.meta.defaultPhone || '').replace(/[^0-9]/g, '').replace(/^00/, '');
-  const text = encodeURIComponent(buildReportText(lesson, res));
-  const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
-  window.open(url, '_blank');
+  if (!lesson || !res) {
+    alert("Validez d'abord le devoir.");
+    return;
+  }
+
+  const questions = lesson.questions.map((q, index) => {
+    const d = res.details[q.id] || {};
+    return {
+      numero: index + 1,
+      question: q.prompt,
+      reponseEleve: d.given || "Aucune réponse",
+      correction: d.expected || q.sampleAnswer || "",
+      points: q.points,
+      pointsObtenus: d.ok ? q.points : 0,
+      resultat: q.type === "essay"
+        ? "À vérifier par le professeur"
+        : (d.ok ? "Correct" : "Incorrect")
+    };
+  });
+
+  const rapport = {
+    etablissement: QUIZ_DATA.meta.institution,
+    titre: QUIZ_DATA.meta.title,
+    professeur: QUIZ_DATA.meta.teacher,
+    matiere: QUIZ_DATA.meta.subject,
+    classe: QUIZ_DATA.meta.level,
+    lecon: lesson.title,
+    eleve: document.getElementById("studentName")?.value.trim() || "Non renseigné",
+    date: document.getElementById("evalDate")?.value || "",
+    note: res.score20,
+    scoreAutomatique: res.autoScore,
+    scoreRedaction: res.essayScore,
+    appreciation: res.appreciation,
+    questions: questions
+  };
+
+  if (!window.RapportCommun) {
+    alert("Le fichier rapport.js n'est pas encore connecté.");
+    return;
+  }
+
+  window.RapportCommun.send(
+    rapport,
+    QUIZ_DATA.meta.defaultPhone
+  );
 }
 
 function copyReport(lessonId) {
