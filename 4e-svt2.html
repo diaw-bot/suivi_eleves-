@@ -607,6 +607,7 @@ function buildResultBannerHtml(lesson, res) {
 function sendWhatsApp(lessonId) {
   const lesson = QUIZ_DATA.lessons.find(l => l.id === lessonId);
   const res = state.validated[lessonId];
+
   if (!lesson || !res) {
     alert("Validez d'abord le devoir.");
     return;
@@ -614,6 +615,7 @@ function sendWhatsApp(lessonId) {
 
   const questions = lesson.questions.map((q, index) => {
     const d = res.details[q.id] || {};
+
     return {
       numero: index + 1,
       question: q.prompt,
@@ -694,5 +696,6 @@ function renderCorrige() {
 
 init();
 </script>
+  <script src="rapport.js"></script>
 </body>
 </html>
