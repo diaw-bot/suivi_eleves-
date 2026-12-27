@@ -562,6 +562,9 @@
       <button type="button" class="btn-primary" id="btn-submit">Valider et corriger mes réponses</button>
       <button type="button" class="btn-secondary" id="btn-reset">Recommencer</button>
       <button type="button" class="btn-secondary" onclick="window.print()">Imprimer / PDF</button>
+      <button type="button" class="btn-secondary" id="btn-export">Sauvegarder mon historique</button>
+<button type="button" class="btn-secondary" id="btn-import">Restaurer un historique</button>
+<input type="file" id="import-file" accept=".json,application/json" hidden />
     </div>
 
     <!-- Panneau des résultats -->
@@ -575,6 +578,29 @@
       </div>
 
       <div class="chap-grid" id="chap-stats"></div>
+      <h3 style="color:var(--primary)">Détail des réponses par question</h3>
+<div style="overflow-x:auto">
+  <table id="details-table" style="width:100%;border-collapse:collapse;font-size:.85rem">
+    <thead>
+      <tr style="background:#e7eef7">
+        <th>Question</th>
+        <th>Réponse donnée</th>
+        <th>Réponse correcte</th>
+        <th>Résultat</th>
+      </tr>
+    </thead>
+    <tbody id="details-body"></tbody>
+  </table>
+</div>
+
+<h3 style="color:var(--primary)">Analyse des difficultés et remédiation</h3>
+<div id="remediation-box"></div>
+
+<h3 style="color:var(--primary)">Historique et erreurs récurrentes</h3>
+<div id="history-box"></div>
+<p class="helper-note">
+  Historique conservé uniquement sur cet appareil et dans ce navigateur.
+</p>
 
       <h3 style="margin: 12px 0 6px; font-size: 1rem; color: var(--primary);">Compte rendu automatique détaillé</h3>
       <textarea id="report-text" class="report-box" readonly></textarea>
