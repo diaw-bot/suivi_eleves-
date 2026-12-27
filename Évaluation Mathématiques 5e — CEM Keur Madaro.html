@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Évaluation Mathématiques 5e — CEM Keur Madaro</title>
+  <style>
+    :root {
+      --primary: #0f2a4a;
+      --primary-light: #1e4675;
+      --accent: #157347;
+      --accent-hover: #0f5836;
+      --gold: #d99b26;
+      --danger: #b02a37;
+      --danger-bg: #fcebec;
+      --ok-bg: #eaf6ef;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #1c2430;
+      --muted: #5a6778;
+      --border: #d7e0ea;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 42, 74, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header institutionnel */
+    .inst-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 20px 22px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .inst-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      opacity: 0.95;
+    }
+
+    .inst-top strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .badge-class {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+
+    .inst-title {
+      margin: 14px 0 4px;
+      font-size: 1.45rem;
+      font-weight: 700;
+    }
+
+    .inst-subtitle {
+      margin: 0;
+      font-size: 0.94rem;
+      opacity: 0.92;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 12px;
+      padding: 10px 14px;
+      background: #e7eef7;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .section-title.geo {
+      border-left-color: var(--accent);
+      background: #e7f4ed;
+      color: #0f4c2f;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(30, 70, 117, 0.14);
+    }
+
+    .helper-note {
+      margin: 10px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(243, 246, 250, 0.95);
+      backdrop-filter: blur(6px);
+      padding: 8px 0 10px;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-bg {
+      height: 8px;
+      background: #d7e0ea;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    /* Question card */
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .q-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: #edf2f7;
+      color: #364559;
+    }
+
+    .tag.type-mc {
+      background: #fff4dd;
+      color: #875c06;
+    }
+
+    .tag.type-tf {
+      background: #e9f2ff;
+      color: #16498a;
+    }
+
+    .tag.pts {
+      background: #e7f4ed;
+      color: #0f5836;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+
+    .q-instruction {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: -6px 0 10px;
+    }
+
+    .svg-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #fafcff;
+      border: 1px dashed #c7d4e3;
+      border-radius: 10px;
+      padding: 10px;
+      margin: 10px 0 14px;
+      overflow-x: auto;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    .option-label:hover {
+      background: #f6f9fd;
+      border-color: #9cb4cf;
+    }
+
+    .option-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .option-label.correct-opt {
+      background: var(--ok-bg);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .option-label.wrong-opt {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.9em;
+      line-height: 1.08;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 4px;
+    }
+
+    .frac > span:last-child {
+      padding: 0 4px;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.89rem;
+      display: none;
+    }
+
+    .feedback.ok {
+      display: block;
+      background: var(--ok-bg);
+      border-left: 4px solid var(--accent);
+      color: #0f4c2f;
+    }
+
+    .feedback.ko {
+      display: block;
+      background: var(--danger-bg);
+      border-left: 4px solid var(--danger);
+      color: #7d1d27;
+    }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    button {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s, background 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-wa {
+      background: #1da851;
+      color: #fff;
+    }
+
+    .btn-wa:hover {
+      background: #16863f;
+    }
+
+    .btn-secondary {
+      background: #e7eef7;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: #d7e3f1;
+    }
+
+    /* Results Panel */
+    #results-panel {
+      display: none;
+    }
+
+    .score-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      background: linear-gradient(135deg, #0f2a4a, #1d4a7a);
+      color: #fff;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .score-big {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-sub {
+      font-size: 0.92rem;
+      opacity: 0.9;
+      margin-top: 4px;
+    }
+
+    .appreciation-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #1c2430;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .chap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chap-stat {
+      background: #f6f9fd;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+
+    .chap-stat strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 2px;
+    }
+
+    .report-box {
+      width: 100%;
+      min-height: 220px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      background: #fafcff;
+      color: #1c2430;
+      resize: vertical;
+    }
+
+    .wa-notice {
+      font-size: 0.83rem;
+      color: var(--muted);
+      background: #fff8e6;
+      border-left: 4px solid var(--gold);
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 24px 0 10px;
+    }
+
+    @media print {
+      .progress-wrap,
+      .actions,
+      .wa-notice,
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- En-tête institutionnel -->
+    <header class="inst-header">
+      <div class="inst-top">
+        <div>
+          <strong>RÉPUBLIQUE DU SÉNÉGAL</strong>
+          IA THIÈS • IEF THIÈS DÉPARTEMENT • CEM KEUR MADARO
+        </div>
+        <div class="badge-class">Mathématiques • Classe de 5e</div>
+      </div>
+      <h1 class="inst-title">Questionnaire d’évaluation — 20 questions</h1>
+      <p class="inst-subtitle">
+        Activités numériques (Les fractions • Multiples et diviseurs) &amp; Activités géométriques (Symétrie centrale • Angles) — Barème : 20 points
+      </p>
+    </header>
+
+    <!-- Identification élève -->
+    <section class="card" aria-label="Identification de l'élève">
+      <div class="info-grid">
+        <div class="field">
+          <label for="student-name">Nom et prénom de l’élève *</label>
+          <input id="student-name" type="text" placeholder="Ex. : Aminata Diop" />
+        </div>
+        <div class="field">
+          <label for="student-class">Classe</label>
+          <input id="student-class" type="text" value="5e" placeholder="Ex. : 5e A" />
+        </div>
+        <div class="field">
+          <label for="eval-date">Date de l’évaluation</label>
+          <input id="eval-date" type="date" />
+        </div>
+        <div class="field no-print">
+          <label for="teacher-wa">Numéro WhatsApp du professeur</label>
+          <input id="teacher-wa" type="tel" placeholder="Ex. : +221 77 000 00 00" />
+        </div>
+      </div>
+      <p class="helper-note">
+        Ce questionnaire fonctionne <strong>100 % hors connexion</strong> pour répondre et obtenir la correction automatique. Une connexion Internet n’est nécessaire que si tu cliques sur le bouton pour ouvrir WhatsApp et envoyer ton compte rendu.
+      </p>
+    </section>
+
+    <!-- Barre de progression -->
+    <div class="progress-wrap no-print">
+      <div class="progress-text">
+        <span id="progress-label">0 / 20 questions répondues</span>
+        <span>Barème : 1 point par question</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div id="progress-fill" class="progress-bar-fill"></div>
+      </div>
+    </div>
+
+    <!-- Formulaire de questions -->
+    <form id="quiz-form"></form>
+
+    <!-- Boutons d'action -->
+    <div class="actions no-print">
+      <button type="button" class="btn-primary" id="btn-submit">Valider et corriger mes réponses</button>
+      <button type="button" class="btn-secondary" id="btn-reset">Recommencer</button>
+      <button type="button" class="btn-secondary" onclick="window.print()">Imprimer / PDF</button>
+    </div>
+
+    <!-- Panneau des résultats -->
+    <section id="results-panel" class="card" aria-live="polite">
+      <div class="score-hero">
+        <div>
+          <div class="score-big" id="score-display">0 / 20</div>
+          <div class="score-sub" id="score-sub">0 % de réussite</div>
+        </div>
+        <div class="appreciation-badge" id="appreciation-badge">—</div>
+      </div>
+
+      <div class="chap-grid" id="chap-stats"></div>
+
+      <h3 style="margin: 12px 0 6px; font-size: 1rem; color: var(--primary);">Compte rendu automatique détaillé</h3>
+      <textarea id="report-text" class="report-box" readonly></textarea>
+
+      <div class="actions no-print" style="margin-bottom: 6px;">
+        <button type="button" class="btn-wa" id="btn-whatsapp">Envoyer mes résultats sur WhatsApp</button>
+        <button type="button" class="btn-secondary" id="btn-copy">Copier le compte rendu</button>
+      </div>
+      <div class="wa-notice" id="wa-notice">
+        Le bouton prépare un message WhatsApp pré-rempli avec ton compte rendu et le numéro du professeur. Les résultats ne sont pas transmis automatiquement : tu devras vérifier le message puis appuyer sur <strong>Envoyer</strong> dans WhatsApp.
+      </div>
+    </section>
+
+    <p class="footer-note">
+      CEM Keur Madaro — Mathématiques 5e • Support conforme au GP (Les fractions) et au programme officiel du Sénégal
+    </p>
+  </div>
+
+  <script>
+    // SVG Schemas
+    const SVG_SYMETRIE = `
+      <svg width="420" height="118" viewBox="0 0 420 118" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rectangle, cercle, segment et triangle équilatéral">
+        <!-- Rectangle -->
+        <rect x="14" y="28" width="76" height="46" fill="#eaf2fb" stroke="#0f2a4a" stroke-width="2"/>
+        <line x1="14" y1="28" x2="90" y2="74" stroke="#7c96b4" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <line x1="90" y1="28" x2="14" y2="74" stroke="#7c96b4" stroke-dasharray="4 3" stroke-width="1.2"/>
+        <circle cx="52" cy="51" r="3" fill="#d99b26"/>
+        <text x="52" y="96" text-anchor="middle" font-size="11" fill="#1c2430">Rectangle</text>
+        <!-- Cercle -->
+        <circle cx="152" cy="51" r="28" fill="#eaf6ef" stroke="#157347" stroke-width="2"/>
+        <circle cx="152" cy="51" r="3" fill="#d99b26"/>
+        <text x="152" y="96" text-anchor="middle" font-size="11" fill="#1c2430">Cercle</text>
+        <!-- Segment -->
+        <line x1="215" y1="51" x2="295" y2="51" stroke="#0f2a4a" stroke-width="3"/>
+        <line x1="215" y1="45" x2="215" y2="57" stroke="#0f2a4a" stroke-width="2"/>
+        <line x1="295" y1="45" x2="295" y2="57" stroke="#0f2a4a" stroke-width="2"/>
+        <circle cx="255" cy="51" r="3.2" fill="#d99b26"/>
+        <text x="255" y="96" text-anchor="middle" font-size="11" fill="#1c2430">Segment</text>
+        <!-- Triangle équilatéral -->
+        <polygon points="365,24 333,76 397,76" fill="#fff4dd" stroke="#875c06" stroke-width="2"/>
+        <text x="365" y="96" text-anchor="middle" font-size="11" fill="#1c2430">Triangle équilatéral</text>
+      </svg>`;
+
+    const SVG_OPPOSES = `
+      <svg width="280" height="150" viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deux droites sécantes en O">
+        <line x1="35" y1="25" x2="245" y2="125" stroke="#0f2a4a" stroke-width="2.2"/>
+        <line x1="35" y1="125" x2="245" y2="25" stroke="#0f2a4a" stroke-width="2.2"/>
+        <!-- Arcs opposés par le sommet -->
+        <path d="M 105 58 A 38 38 0 0 0 105 92" fill="rgba(217,155,38,0.28)" stroke="#d99b26" stroke-width="2"/>
+        <path d="M 175 58 A 38 38 0 0 1 175 92" fill="rgba(217,155,38,0.28)" stroke="#d99b26" stroke-width="2"/>
+        <circle cx="140" cy="75" r="3.2" fill="#0f2a4a"/>
+        <text x="140" y="61" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f2a4a">O</text>
+        <text x="24" y="24" font-size="13" font-style="italic" fill="#0f2a4a">x</text>
+        <text x="250" y="130" font-size="13" font-style="italic" fill="#0f2a4a">x'</text>
+        <text x="24" y="132" font-size="13" font-style="italic" fill="#0f2a4a">y</text>
+        <text x="250" y="24" font-size="13" font-style="italic" fill="#0f2a4a">y'</text>
+      </svg>`;
+
+    const SVG_PARALLELES = `
+      <svg width="360" height="190" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deux droites coupées par une sécante avec angles numérotés de 1 à 8">
+        <!-- Droite d1 -->
+        <line x1="25" y1="62" x2="335" y2="62" stroke="#0f2a4a" stroke-width="2.2"/>
+        <text x="342" y="66" font-size="12" font-weight="bold" fill="#0f2a4a">(d₁)</text>
+        <!-- Droite d2 -->
+        <line x1="25" y1="130" x2="335" y2="130" stroke="#0f2a4a" stroke-width="2.2"/>
+        <text x="342" y="134" font-size="12" font-weight="bold" fill="#0f2a4a">(d₂)</text>
+        <!-- Sécante s -->
+        <line x1="125" y1="15" x2="235" y2="175" stroke="#157347" stroke-width="2.2"/>
+        <text x="239" y="178" font-size="12" font-weight="bold" fill="#157347">(s)</text>
+        <!-- Intersection haute (approx 157,62) -->
+        <text x="135" y="51" font-size="13" font-weight="bold" fill="#b02a37">1</text>
+        <text x="172" y="51" font-size="13" font-weight="bold" fill="#0f2a4a">2</text>
+        <text x="148" y="81" font-size="13" font-weight="bold" fill="#0f2a4a">3</text>
+        <text x="184" y="81" font-size="13" font-weight="bold" fill="#b02a37">4</text>
+        <!-- Intersection basse (approx 204,130) -->
+        <text x="182" y="119" font-size="13" font-weight="bold" fill="#b02a37">5</text>
+        <text x="218" y="119" font-size="13" font-weight="bold" fill="#0f2a4a">6</text>
+        <text x="195" y="149" font-size="13" font-weight="bold" fill="#0f2a4a">7</text>
+        <text x="230" y="149" font-size="13" font-weight="bold" fill="#b02a37">8</text>
+      </svg>`;
+
+    function frac(n, d) {
+      return `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+    }
+
+    const SECTIONS = [
+      { id: "fractions", title: "Partie I — Activités numériques : Les fractions (Q1 à Q5)", cls: "" },
+      { id: "multiples", title: "Partie II — Activités numériques : Multiples et diviseurs (Q6 à Q10)", cls: "" },
+      { id: "symetrie", title: "Partie III — Activités géométriques : Symétrie centrale (Q11 à Q15)", cls: "geo" },
+      { id: "angles", title: "Partie IV — Activités géométriques : Angles (Q16 à Q20)", cls: "geo" }
+    ];
+
+    const QUESTIONS = [
+      // CHAPITRE 1 : LES FRACTIONS (Q1–Q5)
+      {
+        id: 1,
+        section: "fractions",
+        chapter: "Les fractions",
+        objective: "Simplifier et rendre irréductible une fraction",
+        type: "single",
+        text: `Quelle est la fraction irréductible égale à ${frac("84", "126")} ?`,
+        options: [`${frac("2", "3")}`, `${frac("4", "6")}`, `${frac("14", "21")}`, `${frac("7", "9")}`],
+        answer: [0],
+        plainAnswer: "2/3",
+        explanation: "On a PGCD(84 ; 126) = 42. En divisant le numérateur et le dénominateur par 42 : 84 ÷ 42 = 2 et 126 ÷ 42 = 3. Donc 84/126 = 2/3, qui est irréductible."
+      },
+      {
+        id: 2,
+        section: "fractions",
+        chapter: "Les fractions",
+        objective: "Écrire une fraction sous la forme q + r/b",
+        text: `Quelle est l’écriture de ${frac("37", "6")} sous la forme <em>q</em> + ${frac("<em>r</em>", "<em>b</em>")} avec <em>r</em> &lt; <em>b</em> ?`,
+        options: [
+          `6 + ${frac("1", "6")}`,
+          `5 + ${frac("7", "6")}`,
+          `6 + ${frac("6", "1")}`,
+          `7 + ${frac("1", "6")}`
+        ],
+        answer: [0],
+        plainAnswer: "6 + 1/6",
+        explanation: "La division euclidienne de 37 par 6 donne 37 = 6 × 6 + 1 (reste 1 < 6). Donc 37/6 = 6 + 1/6."
+      },
+      {
+        id: 3,
+        section: "fractions",
+        chapter: "Les fractions",
+        objective: "Comparer et encadrer des fractions",
+        type: "multiple",
+        text: `Parmi les comparaisons et encadrements ci-dessous, coche <strong>toutes</strong> les affirmations exactes :`,
+        options: [
+          `${frac("19", "6")} &gt; 1`,
+          `3 &lt; ${frac("19", "6")} &lt; 4`,
+          `${frac("5", "7")} &gt; ${frac("3", "7")}`,
+          `${frac("11", "5")} &lt; ${frac("11", "7")}`
+        ],
+        answer: [0, 1, 2],
+        plainAnswer: "19/6 > 1 ; 3 < 19/6 < 4 ; 5/7 > 3/7",
+        explanation: "19 > 6 donc 19/6 > 1. Comme 18 < 19 < 24, on a 3 < 19/6 < 4. À même dénominateur, 5/7 > 3/7. En revanche, à même numérateur, la plus grande fraction a le plus petit dénominateur : donc 11/5 > 11/7."
+      },
+      {
+        id: 4,
+        section: "fractions",
+        chapter: "Les fractions",
+        objective: "Additionner deux fractions",
+        type: "single",
+        text: `Quel est le résultat de l’opération ${frac("5", "6")} + ${frac("1", "4")} sous forme irréductible ?`,
+        options: [`${frac("13", "12")}`, `${frac("6", "10")}`, `${frac("3", "5")}`, `${frac("11", "12")}`],
+        answer: [0],
+        plainAnswer: "13/12",
+        explanation: "Le dénominateur commun est PPCM(6 ; 4) = 12 : 5/6 = 10/12 et 1/4 = 3/12. Leur somme vaut (10 + 3)/12 = 13/12."
+      },
+      {
+        id: 5,
+        section: "fractions",
+        chapter: "Les fractions",
+        objective: "Diviser une fraction par un nombre",
+        type: "tf",
+        text: `On affirme que : ${frac("3", "4")} ÷ 5 = ${frac("15", "4")}.`,
+        options: ["Vrai", "Faux"],
+        answer: [1],
+        plainAnswer: "Faux",
+        explanation: "Pour diviser une fraction par un nombre non nul, on multiplie son dénominateur par ce nombre : (3/4) ÷ 5 = 3 / (4 × 5) = 3/20 (et non 15/4)."
+      },
+
+      // CHAPITRE 2 : MULTIPLES ET DIVISEURS (Q6–Q10)
+      {
+        id: 6,
+        section: "multiples",
+        chapter: "Multiples et diviseurs",
+        objective: "Reconnaître une division euclidienne",
+        type: "single",
+        text: `Laquelle de ces égalités traduit la <strong>division euclidienne de 51 par 6</strong> ?`,
+        options: [
+          "51 = 6 × 8 + 3",
+          "51 = 6 × 7 + 9",
+          "51 = 6 × 9 − 3",
+          "51 = 3 × 17 + 0"
+        ],
+        answer: [0],
+        plainAnswer: "51 = 6 × 8 + 3",
+        explanation: "Dans la division euclidienne de a par b, on a a = b × q + r avec 0 ≤ r < b. Ici 51 = 6 × 8 + 3 et le reste 3 vérifie bien 0 ≤ 3 < 6."
+      },
+      {
+        id: 7,
+        section: "multiples",
+        chapter: "Multiples et diviseurs",
+        objective: "Reconnaître un quotient exact",
+        type: "tf",
+        text: `Puisque 156 = 12 × 13 + 0, le nombre 13 est le quotient exact de 156 par 12 et 12 est un diviseur de 156.`,
+        options: ["Vrai", "Faux"],
+        answer: [0],
+        plainAnswer: "Vrai",
+        explanation: "Comme le reste est nul (r = 0), la division tombe juste : 13 est le quotient exact de 156 par 12, et 12 est un diviseur de 156."
+      },
+      {
+        id: 8,
+        section: "multiples",
+        chapter: "Multiples et diviseurs",
+        objective: "Calculer le PGCD",
+        type: "single",
+        text: `Sachant que 90 = 2 × 3² × 5 et 84 = 2² × 3 × 7, quel est le <strong>PGCD(90 ; 84)</strong> ?`,
+        options: ["6", "12", "18", "42"],
+        answer: [0],
+        plainAnswer: "6",
+        explanation: "Pour obtenir le PGCD, on prend uniquement les facteurs premiers communs affectés de leur plus petit exposant : 2¹ × 3¹ = 6."
+      },
+      {
+        id: 9,
+        section: "multiples",
+        chapter: "Multiples et diviseurs",
+        objective: "Calculer et utiliser le PPCM dans un problème",
+        type: "multiple",
+        text: `À la gare routière de Thiès, un bus vers Dakar part toutes les <strong>12 min</strong> et un minicar vers Tivaouane toutes les <strong>18 min</strong>. Ils partent ensemble à <strong>8 h 00</strong>. Coche <strong>toutes</strong> les affirmations exactes :`,
+        options: [
+          "PPCM(12 ; 18) = 36",
+          "Ils repartiront ensemble pour la première fois à 8 h 36",
+          "Ils repartiront aussi ensemble à 9 h 12",
+          "PPCM(12 ; 18) = 6"
+        ],
+        answer: [0, 1, 2],
+        plainAnswer: "PPCM(12 ; 18) = 36 ; 8 h 36 ; 9 h 12",
+        explanation: "12 = 2² × 3 et 18 = 2 × 3². Donc PPCM(12 ; 18) = 2² × 3² = 36 min. Les départs simultanés ont lieu à 8 h 00, 8 h 36, puis 9 h 12. (6 est le PGCD, pas le PPCM.)"
+      },
+      {
+        id: 10,
+        section: "multiples",
+        chapter: "Multiples et diviseurs",
+        objective: "Utiliser le PGCD dans un problème",
+        type: "single",
+        text: `Une couturière veut découper un coupon rectangulaire de <strong>120 cm</strong> sur <strong>90 cm</strong> en carrés identiques les plus grands possibles, sans aucune chute. Quelle doit être la longueur du côté de chaque carré ?`,
+        options: ["30 cm", "15 cm", "45 cm", "60 cm"],
+        answer: [0],
+        plainAnswer: "30 cm",
+        explanation: "La longueur maximale du côté correspond au PGCD(120 ; 90). 120 = 2³ × 3 × 5 et 90 = 2 × 3² × 5, donc PGCD = 2 × 3 × 5 = 30 cm."
+      },
+
+      // CHAPITRE 3 : SYMÉTRIE CENTRALE (Q11–Q15)
+      {
+        id: 11,
+        section: "symetrie",
+        chapter: "Symétrie centrale",
+        objective: "Utiliser la conservation des longueurs et des angles",
+        type: "single",
+        text: `Le triangle A'B'C' est le symétrique du triangle ABC par rapport au point O. On donne AB = 5,4 cm et BÂC = 62°. Quelles sont les mesures de A'B' et B'Â'C' ?`,
+        options: [
+          "A'B' = 5,4 cm et B'Â'C' = 62°",
+          "A'B' = 10,8 cm et B'Â'C' = 62°",
+          "A'B' = 5,4 cm et B'Â'C' = 118°",
+          "A'B' = 2,7 cm et B'Â'C' = 31°"
+        ],
+        answer: [0],
+        plainAnswer: "A'B' = 5,4 cm et B'Â'C' = 62°",
+        explanation: "La symétrie centrale conserve les longueurs et les mesures d’angles : donc A'B' = AB = 5,4 cm et B'Â'C' = BÂC = 62°."
+      },
+      {
+        id: 12,
+        section: "symetrie",
+        chapter: "Symétrie centrale",
+        objective: "Utiliser la conservation de l'alignement",
+        type: "tf",
+        text: `Si trois points M, N et P sont alignés, alors leurs symétriques M', N' et P' par rapport à un point O sont aussi alignés.`,
+        options: ["Vrai", "Faux"],
+        answer: [0],
+        plainAnswer: "Vrai",
+        explanation: "La symétrie centrale transforme une droite en une droite : elle conserve donc l’alignement des points."
+      },
+      {
+        id: 13,
+        section: "symetrie",
+        chapter: "Symétrie centrale",
+        objective: "Utiliser la conservation du parallélisme et de l'orthogonalité",
+        type: "multiple",
+        text: `Deux droites (d₁) et (d₂) sont parallèles, et une droite (d₃) est perpendiculaire à (d₁). Leurs symétriques par rapport à O sont (d₁'), (d₂') et (d₃'). Coche <strong>toutes</strong> les affirmations exactes :`,
+        options: [
+          "(d₁') est parallèle à (d₂')",
+          "(d₃') est perpendiculaire à (d₁')",
+          "(d₃') est perpendiculaire à (d₂')",
+          "(d₁') et (d₂') sont sécantes"
+        ],
+        answer: [0, 1, 2],
+        plainAnswer: "(d₁') // (d₂') ; (d₃') ⊥ (d₁') ; (d₃') ⊥ (d₂')",
+        explanation: "La symétrie centrale conserve le parallélisme et l’orthogonalité : (d₁') // (d₂'), (d₃') ⊥ (d₁'), et donc aussi (d₃') ⊥ (d₂')."
+      },
+      {
+        id: 14,
+        section: "symetrie",
+        chapter: "Symétrie centrale",
+        objective: "Utiliser la conservation du parallélisme",
+        type: "single",
+        text: `Le segment [A'B'] est le symétrique du segment [AB] par rapport à un point O non situé sur (AB). Les droites (AB) et (A'B') sont toujours :`,
+        options: ["parallèles", "perpendiculaires", "confondues", "sécantes en O"],
+        answer: [0],
+        plainAnswer: "parallèles",
+        explanation: "Le symétrique d’une droite (AB) par rapport à un point O extérieur à la droite est une droite (A'B') parallèle à (AB)."
+      },
+      {
+        id: 15,
+        section: "symetrie",
+        chapter: "Symétrie centrale",
+        objective: "Reconnaître le centre de symétrie d'une figure",
+        type: "multiple",
+        svg: SVG_SYMETRIE,
+        text: `Parmi les figures suivantes, coche <strong>toutes</strong> celles qui admettent un <strong>centre de symétrie</strong> :`,
+        options: [
+          "Un rectangle",
+          "Un cercle",
+          "Un segment",
+          "Un triangle équilatéral"
+        ],
+        answer: [0, 1, 2],
+        plainAnswer: "Rectangle ; Cercle ; Segment",
+        explanation: "Le rectangle (intersection des diagonales), le cercle (son centre) et le segment (son milieu) ont un centre de symétrie. Le triangle équilatéral possède 3 axes de symétrie mais aucun centre de symétrie."
+      },
+
+      // CHAPITRE 4 : ANGLES (Q16–Q20)
+      {
+        id: 16,
+        section: "angles",
+        chapter: "Angles",
+        objective: "Reconnaître des angles opposés par le sommet",
+        type: "single",
+        svg: SVG_OPPOSES,
+        text: `Sur la figure ci-dessus, les droites (xx') et (yy') se coupent en O. Les angles colorés <strong>xÔy</strong> et <strong>x'Ôy'</strong> sont :`,
+        options: [
+          "opposés par le sommet (et de même mesure)",
+          "complémentaires",
+          "alternes-internes",
+          "correspondants"
+        ],
+        answer: [0],
+        plainAnswer: "opposés par le sommet (et de même mesure)",
+        explanation: "Deux angles qui ont le même sommet et dont les côtés sont dans le prolongement l’un de l’autre sont opposés par le sommet : ils ont toujours la même mesure."
+      },
+      {
+        id: 17,
+        section: "angles",
+        chapter: "Angles",
+        objective: "Reconnaître des angles alternes-internes",
+        type: "single",
+        svg: SVG_PARALLELES,
+        text: `Sur la figure ci-dessus, quelle paire est formée de deux angles <strong>alternes-internes</strong> ?`,
+        options: [
+          "Les angles 3 et 6",
+          "Les angles 1 et 5",
+          "Les angles 3 et 5",
+          "Les angles 2 et 7"
+        ],
+        answer: [0],
+        plainAnswer: "Les angles 3 et 6",
+        explanation: "Les angles 3 et 6 sont situés entre les droites (d₁) et (d₂) (internes) et de part et d’autre de la sécante (s) : ce sont des angles alternes-internes."
+      },
+      {
+        id: 18,
+        section: "angles",
+        chapter: "Angles",
+        objective: "Reconnaître des angles correspondants et intérieurs d'un même côté",
+        type: "multiple",
+        svg: SVG_PARALLELES,
+        text: `En observant la même figure (angles numérotés de 1 à 8), coche <strong>toutes</strong> les affirmations exactes :`,
+        options: [
+          "Les angles 1 et 5 sont correspondants",
+          "Les angles 2 et 6 sont correspondants",
+          "Les angles 3 et 5 sont intérieurs d’un même côté",
+          "Les angles 1 et 8 sont alternes-internes"
+        ],
+        answer: [0, 1, 2],
+        plainAnswer: "1 et 5 correspondants ; 2 et 6 correspondants ; 3 et 5 intérieurs d'un même côté",
+        explanation: "1 et 5 (ainsi que 2 et 6) occupent la même position par rapport aux intersections : ils sont correspondants. 3 et 5 sont internes du même côté de (s). En revanche, 1 et 8 sont alternes-externes (à l’extérieur de d₁ et d₂)."
+      },
+      {
+        id: 19,
+        section: "angles",
+        chapter: "Angles",
+        objective: "Calculer des mesures d'angles (parallélisme)",
+        type: "single",
+        svg: SVG_PARALLELES,
+        text: `On suppose maintenant que <strong>(d₁) est parallèle à (d₂)</strong> et que l’angle <strong>4 mesure 58°</strong>. Quelle est la mesure de l’angle <strong>5</strong> ?`,
+        options: ["58°", "32°", "122°", "116°"],
+        answer: [0],
+        plainAnswer: "58°",
+        explanation: "Comme (d₁) // (d₂), deux angles alternes-internes (ici 4 et 5) ont la même mesure. Donc l’angle 5 mesure 58°."
+      },
+      {
+        id: 20,
+        section: "angles",
+        chapter: "Angles",
+        objective: "Calculer une mesure avec la complémentarité",
+        type: "tf",
+        text: `Si deux angles AÔB et BÔC sont <strong>complémentaires</strong> et que AÔB = 37°, alors BÔC = 53°.`,
+        options: ["Vrai", "Faux"],
+        answer: [0],
+        plainAnswer: "Vrai",
+        explanation: "Deux angles complémentaires ont une somme égale à 90°. Or 90° − 37° = 53°, donc l’affirmation est vraie."
+      }
+    ];
+
+    const form = document.getElementById("quiz-form");
+    const evalDateInput = document.getElementById("eval-date");
+    const today = new Date();
+    evalDateInput.value = today.toISOString().split("T")[0];
+
+    function renderQuiz() {
+      form.innerHTML = "";
+      SECTIONS.forEach((sec) => {
+        const heading = document.createElement("div");
+        heading.className = `section-title ${sec.cls}`;
+        heading.textContent = sec.title;
+        form.appendChild(heading);
+
+        QUESTIONS.filter((q) => q.section === sec.id).forEach((q) => {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.id = `card-q${q.id}`;
+
+          let typeLabel = "Choix unique";
+          let typeClass = "";
+          let inputType = "radio";
+          let hint = "Choisis une seule réponse.";
+          if (q.type === "multiple") {
+            typeLabel = "Choix multiples";
+            typeClass = "type-mc";
+            inputType = "checkbox";
+            hint = "Plusieurs réponses peuvent être cochées.";
+          } else if (q.type === "tf") {
+            typeLabel = "Vrai ou Faux";
+            typeClass = "type-tf";
+            inputType = "radio";
+            hint = "Choisis Vrai ou Faux.";
+          }
+
+          const optionsHtml = q.options
+            .map(
+              (opt, idx) => `
+              <label class="option-label" id="lbl-q${q.id}-${idx}">
+                <input type="${inputType}" name="q${q.id}" value="${idx}" />
+                <span>${opt}</span>
+              </label>`
+            )
+            .join("");
+
+          card.innerHTML = `
+            <div class="q-header">
+              <span class="q-num">Question ${q.id} — ${q.objective}</span>
+              <div class="q-tags">
+                <span class="tag ${typeClass}">${typeLabel}</span>
+                <span class="tag pts">1 pt</span>
+              </div>
+            </div>
+            <p class="q-text">${q.text}</p>
+            <p class="q-instruction">${hint}</p>
+            ${q.svg ? `<div class="svg-box">${q.svg}</div>` : ""}
+            <div class="options">${optionsHtml}</div>
+            <div class="feedback" id="fb-q${q.id}"></div>
+          `;
+          form.appendChild(card);
+        });
+      });
+
+      form.querySelectorAll("input").forEach((inp) => {
+        inp.addEventListener("change", updateProgress);
+      });
+      updateProgress();
+    }
+
+    function getSelected(qId) {
+      return Array.from(form.querySelectorAll(`input[name="q${qId}"]:checked`)).map((el) =>
+        parseInt(el.value, 10)
+      );
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      QUESTIONS.forEach((q) => {
+        if (getSelected(q.id).length > 0) answered++;
+      });
+      document.getElementById("progress-label").textContent = `${answered} / ${QUESTIONS.length} questions répondues`;
+      document.getElementById("progress-fill").style.width = `${(answered / QUESTIONS.length) * 100}%`;
+    }
+
+    function getAppreciation(score) {
+      if (score >= 18) return "Excellent";
+      if (score >= 16) return "Très bien";
+      if (score >= 14) return "Bien";
+      if (score >= 12) return "Assez bien";
+      if (score >= 10) return "Passable";
+      return "Insuffisant (à consolider)";
+    }
+
+    function arraysEqual(a, b) {
+      if (a.length !== b.length) return false;
+      const sa = [...a].sort((x, y) => x - y);
+      const sb = [...b].sort((x, y) => x - y);
+      return sa.every((val, i) => val === sb[i]);
+    }
+
+    function stripHtml(html) {
+      const tmp = document.createElement("div");
+      tmp.innerHTML = html.replace(/<\/span><span/g, "</span> / <span");
+      return tmp.textContent.replace(/\s+/g, " ").trim();
+    }
+
+    function gradeQuiz() {
+      let total = 0;
+      const chapterScores = {};
+      SECTIONS.forEach((s) => {
+        chapterScores[s.id] = { label: s.id === "fractions" ? "Les fractions" : s.id === "multiples" ? "Multiples & diviseurs" : s.id === "symetrie" ? "Symétrie centrale" : "Angles", ok: 0, max: 0 };
+      });
+
+      const detailsLines = [];
+      const errorsLines = [];
+
+      QUESTIONS.forEach((q) => {
+        const selected = getSelected(q.id);
+        const isCorrect = arraysEqual(selected, q.answer);
+        chapterScores[q.section].max += 1;
+        if (isCorrect) {
+          total += 1;
+          chapterScores[q.section].ok += 1;
+        }
+
+        // Visual feedback on options
+        q.options.forEach((_, idx) => {
+          const lbl = document.getElementById(`lbl-q${q.id}-${idx}`);
+          lbl.classList.remove("correct-opt", "wrong-opt");
+          if (q.answer.includes(idx)) {
+            lbl.classList.add("correct-opt");
+          } else if (selected.includes(idx)) {
+            lbl.classList.add("wrong-opt");
+          }
+        });
+
+        const fb = document.getElementById(`fb-q${q.id}`);
+        fb.className = `feedback ${isCorrect ? "ok" : "ko"}`;
+        fb.innerHTML = `<strong>${isCorrect ? "✓ Bonne réponse (+1 pt)" : "✗ Réponse incorrecte (0 pt)"}</strong> — ${q.explanation}`;
+
+        const givenText =
+          selected.length > 0
+            ? selected.map((i) => stripHtml(q.options[i])).join(" ; ")
+            : "Aucune réponse";
+
+        detailsLines.push(`Q${q.id} [${isCorrect ? "OK 1/1" : "ERR 0/1"}] : ${givenText}`);
+        if (!isCorrect) {
+          errorsLines.push(`• Q${q.id} (${q.chapter}) — Ta réponse : ${givenText} | Attendu : ${q.plainAnswer}`);
+        }
+      });
+
+      const pct = Math.round((total / QUESTIONS.length) * 100);
+      const appreciation = getAppreciation(total);
+      const studentName = document.getElementById("student-name").value.trim() || "Non renseigné";
+      const studentClass = document.getElementById("student-class").value.trim() || "5e";
+      const evalDate = document.getElementById("eval-date").value || today.toISOString().split("T")[0];
+      const teacherWa = document.getElementById("teacher-wa").value.trim();
+
+      document.getElementById("score-display").textContent = `${total} / 20`;
+      document.getElementById("score-sub").textContent = `${pct} % de réussite`;
+      document.getElementById("appreciation-badge").textContent = appreciation;
+
+      const chapStatsEl = document.getElementById("chap-stats");
+      chapStatsEl.innerHTML = Object.values(chapterScores)
+        .map((c) => `<div class="chap-stat"><strong>${c.label}</strong>${c.ok} / ${c.max} pt(s)</div>`)
+        .join("");
+
+      const report = [
+        "=== COMPTE RENDU D'ÉVALUATION ===",
+        "Établissement : CEM Keur Madaro (Thiès)",
+        `Élève : ${studentName}`,
+        `Classe : ${studentClass}`,
+        "Matière : Mathématiques",
+        `Date : ${evalDate}`,
+        `Professeur (WhatsApp) : ${teacherWa || "Non renseigné"}`,
+        `NOTE : ${total} / 20 (${pct} %)`,
+        `Appréciation : ${appreciation}`,
+        "",
+        "--- Résultats par chapitre ---",
+        ...Object.values(chapterScores).map((c) => `• ${c.label} : ${c.ok}/${c.max}`),
+        "",
+        "--- Réponses données ---",
+        ...detailsLines,
+        "",
+        "--- Corrigé et erreurs ---",
+        errorsLines.length > 0 ? errorsLines.join("\n") : "Aucune erreur ! Bravo !"
+      ].join("\n");
+
+      document.getElementById("report-text").value = report;
+      const panel = document.getElementById("results-panel");
+      panel.style.display = "block";
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.getElementById("btn-submit").addEventListener("click", gradeQuiz);
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      form.reset();
+      document.querySelectorAll(".option-label").forEach((l) => l.classList.remove("correct-opt", "wrong-opt"));
+      document.querySelectorAll(".feedback").forEach((f) => {
+        f.className = "feedback";
+        f.innerHTML = "";
+      });
+      document.getElementById("results-panel").style.display = "none";
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      const box = document.getElementById("report-text");
+      box.select();
+      box.setSelectionRange(0, box.value.length);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value).then(() => {
+          alert("Compte rendu copié !");
+        }).catch(() => {
+          document.execCommand("copy");
+          alert("Compte rendu copié !");
+        });
+      } else {
+        document.execCommand("copy");
+        alert("Compte rendu copié !");
+      }
+    });
+
+    document.getElementById("btn-whatsapp").addEventListener("click", () => {
+      const report = document.getElementById("report-text").value;
+      const rawPhone = document.getElementById("teacher-wa").value.replace(/[^\d]/g, "");
+      const encoded = encodeURIComponent(report);
+      const url = rawPhone
+        ? `https://wa.me/${rawPhone}?text=${encoded}`
+        : `https://wa.me/?text=${encoded}`;
+
+      if (!rawPhone) {
+        document.getElementById("wa-notice").innerHTML =
+          `Aucun numéro de professeur n’est renseigné : WhatsApp s’ouvrira pour te laisser choisir le contact du professeur, puis tu devras appuyer sur <strong>Envoyer</strong>.`;
+      }
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
