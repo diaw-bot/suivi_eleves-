@@ -1102,126 +1102,321 @@
       return tmp.textContent.replace(/\s+/g, " ").trim();
     }
 
-    function gradeQuiz() {
-      let total = 0;
-      const chapterScores = {};
-      SECTIONS.forEach((s) => {
-        chapterScores[s.id] = { label: s.id === "fractions" ? "Les fractions" : s.id === "multiples" ? "Multiples & diviseurs" : s.id === "symetrie" ? "Symétrie centrale" : "Angles", ok: 0, max: 0 };
-      });
+const STORAGE_KEY = "cem_keur_madaro_suivi_v1";
 
-      const detailsLines = [];
-      const errorsLines = [];
+function cleanText(html) {
+  return stripHtml(String(html || ""));
+}
 
-      QUESTIONS.forEach((q) => {
-        const selected = getSelected(q.id);
-        const isCorrect = arraysEqual(selected, q.answer);
-        chapterScores[q.section].max += 1;
-        if (isCorrect) {
-          total += 1;
-          chapterScores[q.section].ok += 1;
-        }
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
 
-        // Visual feedback on options
-        q.options.forEach((_, idx) => {
-          const lbl = document.getElementById(`lbl-q${q.id}-${idx}`);
-          lbl.classList.remove("correct-opt", "wrong-opt");
-          if (q.answer.includes(idx)) {
-            lbl.classList.add("correct-opt");
-          } else if (selected.includes(idx)) {
-            lbl.classList.add("wrong-opt");
-          }
-        });
+function studentKey(name, classe) {
+  return (name + "_" + classe)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_");
+}
 
-        const fb = document.getElementById(`fb-q${q.id}`);
-        fb.className = `feedback ${isCorrect ? "ok" : "ko"}`;
-        fb.innerHTML = `<strong>${isCorrect ? "✓ Bonne réponse (+1 pt)" : "✗ Réponse incorrecte (0 pt)"}</strong> — ${q.explanation}`;
+function loadHistory() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
 
-        const givenText =
-          selected.length > 0
-            ? selected.map((i) => stripHtml(q.options[i])).join(" ; ")
-            : "Aucune réponse";
+function saveHistory(history) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
+    return true;
+  } catch {
+    alert("Impossible de sauvegarder. L'espace de stockage du navigateur est peut-être plein.");
+    return false;
+  }
+}
 
-        detailsLines.push(`Q${q.id} [${isCorrect ? "OK 1/1" : "ERR 0/1"}] : ${givenText}`);
-        if (!isCorrect) {
-          errorsLines.push(`• Q${q.id} (${q.chapter}) — Ta réponse : ${givenText} | Attendu : ${q.plainAnswer}`);
-        }
-      });
+function getRemediation(objective, section) {
+  const suggestions = {
+    fractions: {
+      "Simplifier et rendre irréductible une fraction":
+        "Revoir le calcul du PGCD, puis simplifier 5 fractions en divisant le numérateur et le dénominateur par un même diviseur.",
+      "Écrire une fraction sous la forme q + r/b":
+        "Revoir la division euclidienne. S'entraîner à écrire 5 fractions sous la forme quotient + reste/dénominateur.",
+      "Comparer et encadrer des fractions":
+        "Revoir la comparaison des fractions : même dénominateur, même numérateur et encadrement entre deux entiers.",
+      "Additionner deux fractions":
+        "Revoir la recherche d'un dénominateur commun et l'addition des numérateurs.",
+      "Diviser une fraction par un nombre":
+        "Revoir la règle de division d'une fraction par un entier non nul et résoudre 5 exemples guidés."
+    },
+    multiples: {
+      "Reconnaître une division euclidienne":
+        "Revoir la relation dividende = diviseur × quotient + reste, avec un reste inférieur au diviseur.",
+      "Reconnaître un quotient exact":
+        "Revoir les divisions dont le reste est nul et la notion de diviseur.",
+      "Calculer le PGCD":
+        "Revoir la décomposition en facteurs premiers et retenir les facteurs communs avec les plus petits exposants.",
+      "Calculer et utiliser le PPCM dans un problème":
+        "Revoir la décomposition en facteurs premiers et résoudre des problèmes de départs simultanés.",
+      "Utiliser le PGCD dans un problème":
+        "S'entraîner à reconnaître les problèmes de partage en parts identiques les plus grandes possibles."
+    },
+    symetrie: {
+      "Utiliser la conservation des longueurs et des angles":
+        "Revoir les propriétés de conservation des longueurs et des angles par symétrie centrale.",
+      "Utiliser la conservation de l'alignement":
+        "Revoir la conservation de l'alignement et construire les symétriques de trois points alignés.",
+      "Utiliser la conservation du parallélisme et de l'orthogonalité":
+        "Revoir la conservation du parallélisme et de la perpendicularité par symétrie centrale.",
+      "Utiliser la conservation du parallélisme":
+        "Construire le symétrique d'une droite et vérifier le parallélisme des deux droites.",
+      "Reconnaître le centre de symétrie d'une figure":
+        "Revoir la définition du centre de symétrie et étudier plusieurs figures usuelles."
+    },
+    angles: {
+      "Reconnaître des angles opposés par le sommet":
+        "Revoir la définition des angles opposés par le sommet et leur propriété d'égalité.",
+      "Reconnaître des angles alternes-internes":
+        "Repérer les angles situés entre deux droites et de part et d'autre de la sécante.",
+      "Reconnaître des angles correspondants et intérieurs d'un même côté":
+        "Revoir les positions des angles correspondants et des angles intérieurs du même côté.",
+      "Calculer des mesures d'angles (parallélisme)":
+        "Revoir les propriétés des angles formés par deux droites parallèles et une sécante.",
+      "Calculer une mesure avec la complémentarité":
+        "Revoir la somme de deux angles complémentaires : 90°."
+    }
+  };
 
-      const pct = Math.round((total / QUESTIONS.length) * 100);
-      const appreciation = getAppreciation(total);
-      const studentName = document.getElementById("student-name").value.trim() || "Non renseigné";
-      const studentClass = document.getElementById("student-class").value.trim() || "5e";
-      const evalDate = document.getElementById("eval-date").value || today.toISOString().split("T")[0];
-      const teacherWa = document.getElementById("teacher-wa").value.trim();
+  return suggestions[section]?.[objective] ||
+    "Reprendre la leçon correspondante, refaire un exemple corrigé, puis résoudre trois exercices d'application.";
+}
 
-      document.getElementById("score-display").textContent = `${total} / 20`;
-      document.getElementById("score-sub").textContent = `${pct} % de réussite`;
-      document.getElementById("appreciation-badge").textContent = appreciation;
+function gradeQuiz() {
+  let total = 0;
+  const chapterScores = {};
 
-      const chapStatsEl = document.getElementById("chap-stats");
-      chapStatsEl.innerHTML = Object.values(chapterScores)
-        .map((c) => `<div class="chap-stat"><strong>${c.label}</strong>${c.ok} / ${c.max} pt(s)</div>`)
-        .join("");
+  SECTIONS.forEach(s => {
+    chapterScores[s.id] = {
+      label: s.title.split("—").pop().split("(")[0].trim(),
+      ok: 0,
+      max: 0
+    };
+  });
 
-      const report = [
-        "=== COMPTE RENDU D'ÉVALUATION ===",
-        "Établissement : CEM Keur Madaro (Thiès)",
-        `Élève : ${studentName}`,
-        `Classe : ${studentClass}`,
-        "Matière : Mathématiques",
-        `Date : ${evalDate}`,
-        `Professeur (WhatsApp) : ${teacherWa || "Non renseigné"}`,
-        `NOTE : ${total} / 20 (${pct} %)`,
-        `Appréciation : ${appreciation}`,
-        "",
-        "--- Résultats par chapitre ---",
-        ...Object.values(chapterScores).map((c) => `• ${c.label} : ${c.ok}/${c.max}`),
-        "",
-        "--- Réponses données ---",
-        ...detailsLines,
-        "",
-        "--- Corrigé et erreurs ---",
-        errorsLines.length > 0 ? errorsLines.join("\n") : "Aucune erreur ! Bravo !"
-      ].join("\n");
+  const details = [];
 
-      document.getElementById("report-text").value = report;
-      const panel = document.getElementById("results-panel");
-      panel.style.display = "block";
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  QUESTIONS.forEach(q => {
+    const selected = getSelected(q.id);
+    const isCorrect = arraysEqual(selected, q.answer);
+
+    chapterScores[q.section].max++;
+    if (isCorrect) {
+      total++;
+      chapterScores[q.section].ok++;
     }
 
-    document.getElementById("btn-submit").addEventListener("click", gradeQuiz);
+    q.options.forEach((_, idx) => {
+      const lbl = document.getElementById(`lbl-q${q.id}-${idx}`);
+      lbl.classList.remove("correct-opt", "wrong-opt");
 
-    document.getElementById("btn-reset").addEventListener("click", () => {
-      form.reset();
-      document.querySelectorAll(".option-label").forEach((l) => l.classList.remove("correct-opt", "wrong-opt"));
-      document.querySelectorAll(".feedback").forEach((f) => {
-        f.className = "feedback";
-        f.innerHTML = "";
-      });
-      document.getElementById("results-panel").style.display = "none";
-      updateProgress();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    document.getElementById("btn-copy").addEventListener("click", () => {
-      const box = document.getElementById("report-text");
-      box.select();
-      box.setSelectionRange(0, box.value.length);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(box.value).then(() => {
-          alert("Compte rendu copié !");
-        }).catch(() => {
-          document.execCommand("copy");
-          alert("Compte rendu copié !");
-        });
-      } else {
-        document.execCommand("copy");
-        alert("Compte rendu copié !");
+      if (q.answer.includes(idx)) {
+        lbl.classList.add("correct-opt");
+      } else if (selected.includes(idx)) {
+        lbl.classList.add("wrong-opt");
       }
     });
 
-    document.getElementById("btn-whatsapp").addEventListener("click", () => {
+    const given = selected.length
+      ? selected.map(i => cleanText(q.options[i])).join(" ; ")
+      : "Aucune réponse";
+
+    const correct = q.answer.map(i => cleanText(q.options[i])).join(" ; ");
+
+    const fb = document.getElementById(`fb-q${q.id}`);
+    fb.className = `feedback ${isCorrect ? "ok" : "ko"}`;
+    fb.innerHTML =
+      `<strong>${isCorrect ? "✓ Bonne réponse (+1 pt)" : "✗ Réponse incorrecte (0 pt)"}</strong> — ${q.explanation}`;
+
+    details.push({
+      id: q.id,
+      chapter: q.chapter,
+      section: q.section,
+      objective: q.objective,
+      question: cleanText(q.text),
+      given,
+      correct,
+      explanation: q.explanation,
+      status: isCorrect ? "Réussie" : "Échouée",
+      points: isCorrect ? 1 : 0
+    });
+  });
+
+  const pct = Math.round(total / QUESTIONS.length * 100);
+  const appreciation = getAppreciation(total);
+  const studentName = document.getElementById("student-name").value.trim() || "Non renseigné";
+  const studentClass = document.getElementById("student-class").value.trim() || "5e";
+  const evalDate = document.getElementById("eval-date").value || today.toISOString().split("T")[0];
+
+  document.getElementById("score-display").textContent = `${total} / 20`;
+  document.getElementById("score-sub").textContent = `${pct} % de réussite`;
+  document.getElementById("appreciation-badge").textContent = appreciation;
+
+  document.getElementById("chap-stats").innerHTML =
+    Object.values(chapterScores).map(c =>
+      `<div class="chap-stat"><strong>${escapeHtml(c.label)}</strong>${c.ok} / ${c.max} point(s)</div>`
+    ).join("");
+
+  // Tableau détaillé
+  document.getElementById("details-body").innerHTML = details.map(d => `
+    <tr style="border-bottom:1px solid #d7e0ea">
+      <td style="padding:9px">Q${d.id}<br><small>${escapeHtml(d.chapter)}</small></td>
+      <td style="padding:9px">${escapeHtml(d.given)}</td>
+      <td style="padding:9px">${escapeHtml(d.correct)}</td>
+      <td style="padding:9px;font-weight:bold;color:${d.points ? "#157347" : "#b02a37"}">
+        ${d.status} (${d.points}/1)
+      </td>
+    </tr>
+    <tr style="background:#fafcff;border-bottom:1px solid #d7e0ea">
+      <td colspan="4" style="padding:8px">
+        <strong>Énoncé :</strong> ${escapeHtml(d.question)}<br>
+        <strong>Explication :</strong> ${escapeHtml(d.explanation)}
+      </td>
+    </tr>
+  `).join("");
+
+  // Analyse et remédiation
+  const errors = details.filter(d => d.points === 0);
+  const objectives = [...new Set(errors.map(d => d.objective))];
+
+  document.getElementById("remediation-box").innerHTML =
+    errors.length === 0
+      ? "<p>Félicitations ! Toutes les questions sont réussies. Continue à t'entraîner pour consolider tes acquis.</p>"
+      : objectives.map(obj => {
+          const d = errors.find(x => x.objective === obj);
+          return `<div class="chap-stat">
+            <strong>Objectif à renforcer : ${escapeHtml(obj)}</strong>
+            <p>${escapeHtml(getRemediation(obj, d.section))}</p>
+          </div>`;
+        }).join("");
+
+  // Historique local
+  const key = studentKey(studentName, studentClass);
+  const history = loadHistory();
+
+  const attempt = {
+    id: Date.now(),
+    student: studentName,
+    studentKey: key,
+    classe: studentClass,
+    date: evalDate,
+    matiere: "Mathématiques",
+    devoir: "Évaluation Mathématiques 5e — 20 questions",
+    note: total,
+    maximum: 20,
+    pourcentage: pct,
+    appreciation,
+    details
+  };
+
+  history.push(attempt);
+  saveHistory(history);
+
+  // Erreurs récurrentes de cet élève
+  const studentAttempts = history.filter(h => h.studentKey === key);
+  const errorCounts = {};
+
+  studentAttempts.forEach(h => {
+    (h.details || []).filter(d => d.points === 0).forEach(d => {
+      errorCounts[d.objective] = (errorCounts[d.objective] || 0) + 1;
+    });
+  });
+
+  document.getElementById("history-box").innerHTML = `
+    <p><strong>${escapeHtml(studentName)}</strong> — ${escapeHtml(studentClass)}</p>
+    <p>Nombre d'évaluations enregistrées : ${studentAttempts.length}</p>
+    <p>Dernière note : <strong>${total}/20</strong></p>
+    <h4>Historique des notes</h4>
+    ${studentAttempts.slice(-10).reverse().map(h =>
+      `<div class="chap-stat">${escapeHtml(h.date)} : <strong>${h.note}/${h.maximum}</strong> — ${escapeHtml(h.appreciation)}</div>`
+    ).join("")}
+    <h4>Erreurs récurrentes par objectif</h4>
+    ${Object.keys(errorCounts).length
+      ? Object.entries(errorCounts).sort((a,b) => b[1]-a[1]).map(([obj,n]) =>
+          `<div class="chap-stat">${escapeHtml(obj)} : <strong>${n} erreur(s)</strong></div>`
+        ).join("")
+      : "<p>Aucune erreur enregistrée.</p>"}
+  `;
+
+  // Compte rendu WhatsApp détaillé
+  const report = [
+    "📘 COMPTE RENDU D'ÉVALUATION",
+    "CEM KEUR MADARO — IA THIÈS — IEF THIÈS DÉPARTEMENT",
+    "Matière : Mathématiques",
+    `Élève : ${studentName}`,
+    `Classe : ${studentClass}`,
+    `Date : ${evalDate}`,
+    "",
+    `NOTE : ${total}/20 (${pct} %)`,
+    `Appréciation : ${appreciation}`,
+    `Questions réussies : ${total}/${QUESTIONS.length}`,
+    `Questions échouées : ${QUESTIONS.length-total}/${QUESTIONS.length}`,
+    "",
+    "RÉSULTATS PAR CHAPITRE",
+    ...Object.values(chapterScores).map(c =>
+      `${c.label} : ${c.ok}/${c.max}`
+    ),
+    "",
+    "DÉTAIL DES 20 QUESTIONS"
+  ];
+
+  details.forEach(d => {
+    report.push(
+      "",
+      `QUESTION ${d.id} — ${d.status.toUpperCase()} (${d.points}/1)`,
+      `Chapitre : ${d.chapter}`,
+      `Objectif : ${d.objective}`,
+      `Énoncé : ${d.question}`,
+      `Réponse de l'élève : ${d.given}`,
+      `Réponse correcte : ${d.correct}`,
+      `Explication : ${d.explanation}`
+    );
+  });
+
+  report.push("", "ANALYSE ET REMÉDIATION");
+
+  if (!errors.length) {
+    report.push("Toutes les questions sont réussies. Poursuivre les exercices d'approfondissement.");
+  } else {
+    objectives.forEach(obj => {
+      const d = errors.find(x => x.objective === obj);
+      report.push(
+        `• Objectif : ${obj}`,
+        `Remédiation : ${getRemediation(obj, d.section)}`
+      );
+    });
+  }
+
+  report.push(
+    "",
+    "Le rapport a été généré automatiquement.",
+    "Le professeur doit appuyer sur Envoyer dans WhatsApp pour transmettre le résultat."
+  );
+
+  document.getElementById("report-text").value = report.join("\n");
+
+  const panel = document.getElementById("results-panel");
+  panel.style.display = "block";
+  panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+    
+  document.getElementById("btn-whatsapp").addEventListener("click", () => {
       const report = document.getElementById("report-text").value;
       const rawPhone = document.getElementById("teacher-wa").value.replace(/[^\d]/g, "");
       const encoded = encodeURIComponent(report);
@@ -1235,6 +1430,109 @@
       }
       window.open(url, "_blank", "noopener,noreferrer");
     });
+    
+document.getElementById("btn-export").addEventListener("click", () => {
+  const history = loadHistory();
+  const blob = new Blob(
+    [JSON.stringify(history, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "suivi-eleves-kezr-madaro.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("btn-import").addEventListener("click", () => {
+  document.getElementById("import-file").click();
+});
+
+document.getElementById("import-file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const imported = JSON.parse(await file.text());
+
+    if (!Array.isArray(imported)) {
+      throw new Error("Format invalide");
+    }
+
+    const current = loadHistory();
+    const combined = [...current];
+
+    imported.forEach(item => {
+      if (item && item.id && item.studentKey && Array.isArray(item.details)) {
+        if (!combined.some(existing => existing.id === item.id)) {
+          combined.push(item);
+        }
+      }
+    });
+
+    if (saveHistory(combined)) {
+      alert("Historique restauré avec succès.");
+    }
+  } catch {
+    alert("Impossible de restaurer ce fichier. Vérifie qu'il s'agit d'une sauvegarde valide.");
+  }
+
+  event.target.value = "";
+});
+
+document.getElementById("btn-export").addEventListener("click", () => {
+  const history = loadHistory();
+  const blob = new Blob(
+    [JSON.stringify(history, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "suivi-eleves-kezr-madaro.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("btn-import").addEventListener("click", () => {
+  document.getElementById("import-file").click();
+});
+
+document.getElementById("import-file").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  try {
+    const imported = JSON.parse(await file.text());
+
+    if (!Array.isArray(imported)) {
+      throw new Error("Format invalide");
+    }
+
+    const current = loadHistory();
+    const combined = [...current];
+
+    imported.forEach(item => {
+      if (item && item.id && item.studentKey && Array.isArray(item.details)) {
+        if (!combined.some(existing => existing.id === item.id)) {
+          combined.push(item);
+        }
+      }
+    });
+
+    if (saveHistory(combined)) {
+      alert("Historique restauré avec succès.");
+    }
+  } catch {
+    alert("Impossible de restaurer ce fichier. Vérifie qu'il s'agit d'une sauvegarde valide.");
+  }
+
+  event.target.value = "";
+});
+
 
     renderQuiz();
   </script>
