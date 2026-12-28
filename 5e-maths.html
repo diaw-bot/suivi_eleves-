@@ -1496,56 +1496,6 @@ document.getElementById("import-file").addEventListener("change", async event =>
   event.target.value = "";
 });
 
-document.getElementById("btn-export").addEventListener("click", () => {
-  const history = loadHistory();
-  const blob = new Blob(
-    [JSON.stringify(history, null, 2)],
-    { type: "application/json" }
-  );
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "suivi-eleves-kezr-madaro.json";
-  a.click();
-  URL.revokeObjectURL(url);
-});
-
-document.getElementById("btn-import").addEventListener("click", () => {
-  document.getElementById("import-file").click();
-});
-
-document.getElementById("import-file").addEventListener("change", async event => {
-  const file = event.target.files[0];
-  if (!file) return;
-
-  try {
-    const imported = JSON.parse(await file.text());
-
-    if (!Array.isArray(imported)) {
-      throw new Error("Format invalide");
-    }
-
-    const current = loadHistory();
-    const combined = [...current];
-
-    imported.forEach(item => {
-      if (item && item.id && item.studentKey && Array.isArray(item.details)) {
-        if (!combined.some(existing => existing.id === item.id)) {
-          combined.push(item);
-        }
-      }
-    });
-
-    if (saveHistory(combined)) {
-      alert("Historique restauré avec succès.");
-    }
-  } catch {
-    alert("Impossible de restaurer ce fichier. Vérifie qu'il s'agit d'une sauvegarde valide.");
-  }
-
-  event.target.value = "";
-});
 
 
     renderQuiz();
