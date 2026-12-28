@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateur de devoirs - CEM Keur Madaro</title>
+<style>
+:root {
+  --bleu:#12365b;
+  --bleu2:#245b8d;
+  --fond:#f2f5f9;
+  --vert:#16734b;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  padding:16px;
+  background:var(--fond);
+  color:#172638;
+  font-family:Arial,sans-serif;
+}
+header {
+  background:var(--bleu);
+  color:white;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+}
+header h1 { font-size:22px; margin:5px 0; }
+main {
+  max-width:850px;
+  margin:18px auto;
+}
+section {
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  margin-bottom:16px;
+  box-shadow:0 2px 8px #00000010;
+}
+h2 { color:var(--bleu); font-size:19px; }
+label {
+  display:block;
+  font-weight:bold;
+  margin:13px 0 6px;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #bdc9d6;
+  border-radius:7px;
+  font-size:16px;
+  background:white;
+}
+textarea { min-height:85px; }
+button {
+  border:0;
+  border-radius:8px;
+  padding:12px 16px;
+  background:var(--bleu);
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  margin:6px 4px 6px 0;
+  cursor:pointer;
+}
+button.vert { background:var(--vert); }
+button.gris { background:#5c6875; }
+.question {
+  border:1px solid #d6e0e9;
+  padding:14px;
+  border-radius:9px;
+  margin:12px 0;
+}
+.question h3 { font-size:16px; }
+.actions { display:flex; flex-wrap:wrap; gap:5px; }
+#message { font-weight:bold; margin-top:12px; }
+.petit { color:#637386; font-size:13px; }
+</style>
+</head>
+
+<body>
+<header>
+  <div>RÉPUBLIQUE DU SÉNÉGAL</div>
+  <h1>CEM KEUR MADARO</h1>
+  <div>IA Thiès – IEF Thiès Département</div>
+  <h2 style="color:white">GÉNÉRATEUR UNIVERSEL DE DEVOIRS</h2>
+  <div>Mathématiques et SVT – 6e à 3e</div>
+</header>
+
+<main>
+
+<section>
+<h2>1. Identification du devoir</h2>
+
+<label>Matière</label>
+<select id="matiere">
+<option value="Mathématiques">Mathématiques</option>
+<option value="SVT">SVT</option>
+</select>
+
+<label>Classe</label>
+<select id="classe">
+<option>6e</option>
+<option>5e</option>
+<option>4e</option>
+<option>3e</option>
+</select>
+
+<label>Titre du devoir</label>
+<input id="titre" placeholder="Ex. Évaluation sur les fractions">
+
+<label>Chapitre</label>
+<input id="chapitre" placeholder="Nom du chapitre">
+
+<label>Leçon</label>
+<input id="lecon" placeholder="Nom de la leçon">
+
+<label>Durée</label>
+<input id="duree" placeholder="Ex. 1 heure">
+
+<label>Consignes générales</label>
+<textarea id="consignes" placeholder="Consignes données aux élèves"></textarea>
+</section>
+
+<section>
+<h2>2. Objectifs à évaluer</h2>
+<p class="petit">Un objectif par ligne.</p>
+<textarea id="objectifs" placeholder="Ex. Effectuer une addition de fractions&#10;Résoudre un problème"></textarea>
+</section>
+
+<section>
+<h2>3. Construction des questions</h2>
+
+<label>Énoncé de la question</label>
+<textarea id="enonce" placeholder="Saisir la question"></textarea>
+
+<label>Type de question</label>
+<select id="type">
+<option value="qcm">QCM</option>
+<option value="texte">Réponse courte</option>
+<option value="vrai-faux">Vrai ou faux</option>
+</select>
+
+<div id="zoneQcm">
+<label>Propositions du QCM (une par ligne)</label>
+<textarea id="propositions" placeholder="Proposition A&#10;Proposition B&#10;Proposition C"></textarea>
+</div>
+
+<label>Bonne réponse exacte</label>
+<input id="reponse" placeholder="Réponse attendue">
+
+<label>Explication de la correction</label>
+<textarea id="explication" placeholder="Explication pédagogique"></textarea>
+
+<label>Objectif évalué</label>
+<input id="objectif" placeholder="Objectif correspondant">
+
+<label>Points</label>
+<input id="points" type="number" min="0" step="0.25" value="1">
+
+<button type="button" onclick="ajouterQuestion()">Ajouter la question</button>
+
+<div id="listeQuestions"></div>
+<p id="compteur">Aucune question ajoutée.</p>
+</section>
+
+<section>
+<h2>4. Publication du devoir</h2>
+<p>Vérifie les questions et les réponses avant de générer la page destinée aux élèves.</p>
+<div class="actions">
+<button class="vert" onclick="genererDevoir()">Générer le devoir HTML</button>
+<button class="gris" onclick="reinitialiser()">Réinitialiser le formulaire</button>
+</div>
+<p id="message"></p>
+</section>
+
+</main>
+
+<script>
+"use strict";
+
+const questions = [];
+
+const $ = id => document.getElementById(id);
+
+$("type").addEventListener("change", () => {
+  $("zoneQcm").style.display =
+    $("type").value === "qcm" ? "block" : "none";
+});
+
+function ajouterQuestion() {
+  const text = $("enonce").value.trim();
+  const answer = $("reponse").value.trim();
+  const points = Number($("points").value);
+
+  if (!text || !answer || !Number.isFinite(points) || points <= 0) {
+    alert("Renseigne l'énoncé, la bonne réponse et un nombre de points positif.");
+    return;
+  }
+
+  const type = $("type").value;
+  const options = $("propositions").value
+    .split("\n")
+    .map(x => x.trim())
+    .filter(Boolean);
+
+  if (type === "qcm" && options.length < 2) {
+    alert("Ajoute au moins deux propositions.");
+    return;
+  }
+
+  if (type === "qcm" && !options.includes(answer)) {
+    alert("La bonne réponse doit correspondre exactement à une proposition.");
+    return;
+  }
+
+  questions.push({
+    id: "q" + (questions.length + 1),
+    text,
+    answer,
+    points,
+    type,
+    options,
+    explanation: $("explication").value.trim(),
+    objective: $("objectif").value.trim() || "Non précisé",
+    chapter: $("chapitre").value.trim() || "Non précisé"
+  });
+
+  $("enonce").value = "";
+  $("reponse").value = "";
+  $("propositions").value = "";
+  $("explication").value = "";
+  afficherQuestions();
+}
+
+function afficherQuestions() {
+  $("listeQuestions").innerHTML = "";
+
+  questions.forEach((q, index) => {
+    const div = document.createElement("div");
+    div.className = "question";
+
+    const titre = document.createElement("h3");
+    titre.textContent = "Question " + (index + 1);
+
+    const texte = document.createElement("p");
+    texte.textContent = q.text;
+
+    const info = document.createElement("p");
+    info.className = "petit";
+    info.textContent = q.points + " point(s) – " + q.objective;
+
+    const supprimer = document.createElement("button");
+    supprimer.className = "gris";
+    supprimer.textContent = "Supprimer";
+    supprimer.onclick = () => {
+      questions.splice(index, 1);
+      questions.forEach((item, i) => item.id = "q" + (i + 1));
+      afficherQuestions();
+    };
+
+    div.append(titre, texte, info, supprimer);
+    $("listeQuestions").appendChild(div);
+  });
+
+  $("compteur").textContent =
+    questions.length + " question(s) ajoutée(s).";
+}
+
+function genererDevoir() {
+  if (!questions.length) {
+    alert("Ajoute au moins une question.");
+    return;
+  }
+
+  const matiere = $("matiere").value;
+  const classe = $("classe").value;
+  const titre = $("titre").value.trim() || "Devoir";
+  const chapitre = $("chapitre").value.trim();
+  const lecon = $("lecon").value.trim();
+  const duree = $("duree").value.trim();
+  const consignes = $("consignes").value.trim();
+  const objectifs = $("objectifs").value
+    .split("\n").map(x => x.trim()).filter(Boolean);
+
+  const total = questions.reduce((s, q) => s + q.points, 0);
+
+  const contenu = {
+    matiere, classe, titre, chapitre, lecon,
+    duree, consignes, objectifs, questions, total
+  };
+
+  const html = creerPageEleve(contenu);
+
+  const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const lien = document.createElement("a");
+  lien.href = url;
+  lien.download = "devoir-" + classe + "-" +
+    matiere.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".html";
+  document.body.appendChild(lien);
+  lien.click();
+  lien.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+  $("message").textContent =
+    "Le devoir HTML a été généré. Tu peux maintenant le publier sur GitHub.";
+}
+
+function creerPageEleve(d) {
+  const json = JSON.stringify(d)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+
+  return `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${echapper(d.titre)}</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f2f5f9;color:#172638;padding:15px}
+main{max-width:800px;margin:auto}
+header,.carte{background:white;padding:18px;border-radius:10px;margin-bottom:15px}
+header{background:#12365b;color:white;text-align:center}
+.question{border:1px solid #d4dce5;padding:14px;border-radius:8px;margin:12px 0}
+label{display:block;margin:10px 0}
+input{margin-right:8px}
+button{padding:12px 18px;background:#12365b;color:white;border:0;border-radius:7px;font-size:16px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h2>CEM KEUR MADARO</h2>
+<p>IA Thiès – IEF Thiès Département</p>
+<h2>${echapper(d.titre)}</h2>
+<p>${echapper(d.matiere)} – ${echapper(d.classe)}</p>
+<p>${echapper(d.chapitre)} | ${echapper(d.lecon)}</p>
+<p>Durée : ${echapper(d.duree)}</p>
+</header>
+
+<div class="carte">
+<label>Nom et prénom de l'élève
+<input id="nom" required placeholder="Nom et prénom">
+</label>
+<label>Classe
+<input id="classeEleve" value="${echapper(d.classe)}" required>
+</label>
+<label>Consignes : ${echapper(d.consignes)}</label>
+</div>
+
+<form id="formulaire">
+<div id="questions"></div>
+<button type="submit">Valider et corriger mes réponses</button>
+</form>
+
+<div id="resultat" class="carte" hidden>
+<h2>Résultat</h2>
+<div id="rapport"></div>
+<button type="button" id="copier">Copier le compte rendu</button>
+<button type="button" id="whatsapp">Envoyer sur WhatsApp</button>
+</div>
+</main>
+
+<script>
+const DEVOIR = ${json};
+const MOTEUR = window.CEMMoteurDevoirs;
+
+function echapperTexte(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+const zone = document.getElementById("questions");
+
+DEVOIR.questions.forEach((q, i) => {
+  const div = document.createElement("div");
+  div.className = "question";
+
+  const h = document.createElement("h3");
+  h.textContent = "Question " + (i + 1) + " (" + q.points + " point(s))";
+  const p = document.createElement("p");
+  p.textContent = q.text;
+  div.append(h, p);
+
+  if (q.type === "qcm") {
+    q.options.forEach((option, j) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = q.id;
+      input.value = option;
+      label.append(input, document.createTextNode(option));
+      div.appendChild(label);
+    });
+  } else if (q.type === "vrai-faux") {
+    ["Vrai", "Faux"].forEach(option => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = q.id;
+      input.value = option;
+      label.append(input, document.createTextNode(option));
+      div.appendChild(label);
+    });
+  } else {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.name = q.id;
+    input.style.width = "95%";
+    input.placeholder = "Ta réponse";
+    div.appendChild(input);
+  }
+
+  zone.appendChild(div);
+});
+
+let RAPPORT = "";
+
+document.getElementById("formulaire").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  if (!MOTEUR) {
+    alert("Le moteur commun de correction n'est pas chargé.");
+    return;
+  }
+
+  const reponses = {};
+
+  DEVOIR.questions.forEach(q => {
+    const selection = document.querySelector(
+      '[name="' + q.id + '"]:checked'
+    );
+    const saisie = document.querySelector(
+      'input[type="text"][name="' + q.id + '"]'
+    );
+    reponses[q.id] = selection ? selection.value :
+      (saisie ? saisie.value.trim() : "");
+  });
+
+  const resultat = MOTEUR.corriger(DEVOIR.questions, reponses);
+
+  const eleve = {
+    nom: document.getElementById("nom").value.trim(),
+    classe: document.getElementById("classeEleve").value.trim(),
+    matiere: DEVOIR.matiere,
+    date: new Date().toLocaleDateString("fr-FR")
+  };
+
+  if (!eleve.nom) {
+    alert("Renseigne le nom et prénom de l'élève.");
+    return;
+  }
+
+  RAPPORT = MOTEUR.creerRapport(eleve, resultat);
+
+  MOTEUR.sauvegarder("CEM_KEUR_MADARO_HISTORIQUE", {
+    eleve,
+    titre: DEVOIR.titre,
+    obtenu: resultat.obtenu,
+    total: resultat.total,
+    noteSur20: resultat.noteSur20,
+    details: resultat.details
+  });
+
+  const zoneRapport = document.getElementById("rapport");
+  zoneRapport.replaceChildren();
+
+  const note = document.createElement("h3");
+  note.textContent = resultat.noteSur20 + " / 20 – " +
+    MOTEUR.appreciation(resultat.noteSur20, 20);
+
+  const details = document.createElement("p");
+  details.textContent = resultat.details.filter(x => x.correcte).length +
+    " réponse(s) réussie(s) sur " + resultat.details.length;
+
+  zoneRapport.append(note, details);
+  document.getElementById("resultat").hidden = false;
+  document.getElementById("resultat").scrollIntoView({behavior:"smooth"});
+});
+
+document.getElementById("copier").addEventListener("click", async () => {
+  const ok = await MOTEUR.copier(RAPPORT);
+  alert(ok ? "Compte rendu copié." : "Copie impossible.");
+});
+
+document.getElementById("whatsapp").addEventListener("click", () => {
+  MOTEUR.envoyerWhatsApp(undefined, RAPPORT);
+});
+<\/script>
+
+<script src="moteur-devoirs.js"><\/script>
+</body>
+</html>`;
+}
+
+function echapper(texte) {
+  return String(texte ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function reinitialiser() {
+  if (!confirm("Effacer le formulaire et toutes les questions saisies ?")) return;
+  $("titre").value = "";
+  $("chapitre").value = "";
+  $("lecon").value = "";
+  $("duree").value = "";
+  $("consignes").value = "";
+  $("objectifs").value = "";
+  $("listeQuestions").innerHTML = "";
+  $("compteur").textContent = "Aucune question ajoutée.";
+  $("message").textContent = "";
+  questions.length = 0;
+}
+</script>
+</body>
+</html>
