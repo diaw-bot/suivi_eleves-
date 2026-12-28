@@ -1002,6 +1002,35 @@
     const evalDateInput = document.getElementById("eval-date");
     const today = new Date();
     evalDateInput.value = today.toISOString().split("T")[0];
+// Bouton de correction
+document.getElementById("btn-submit").addEventListener("click", () => {
+  const studentName = document.getElementById("student-name").value.trim();
+
+  if (!studentName) {
+    alert("Veuillez renseigner le nom et le prénom de l'élève.");
+    document.getElementById("student-name").focus();
+    return;
+  }
+
+  gradeQuiz();
+});
+
+// Bouton WhatsApp : ouverture directe, compatible avec les mobiles
+document.getElementById("btn-whatsapp").addEventListener("click", () => {
+  const report = document.getElementById("report-text").value.trim();
+  const phone = document.getElementById("teacher-wa").value.replace(/\D/g, "");
+
+  if (!report) {
+    alert("Veuillez d'abord corriger le devoir.");
+    return;
+  }
+
+  const url = phone
+    ? `https://wa.me/${phone}?text=${encodeURIComponent(report)}`
+    : `https://wa.me/?text=${encodeURIComponent(report)}`;
+
+  window.location.href = url;
+});
 
     function renderQuiz() {
       form.innerHTML = "";
