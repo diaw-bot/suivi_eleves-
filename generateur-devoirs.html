@@ -112,7 +112,9 @@ button.gris { background:#5c6875; }
 <input id="titre" placeholder="Ex. Évaluation sur les fractions">
 
 <label>Chapitre</label>
-<input id="chapitre" placeholder="Nom du chapitre">
+<select id="chapitre">
+  <option value="">Choisir un chapitre</option>
+</select>
 
 <label>Leçon</label>
 <input id="lecon" placeholder="Nom de la leçon">
@@ -184,6 +186,44 @@ button.gris { background:#5c6875; }
 const questions = [];
 
 const $ = id => document.getElementById(id);
+// CHARGEMENT AUTOMATIQUE DU REFERENTIEL
+function actualiserChapitres() {
+  const matiereChoisie = $("matiere").value;
+  const classeChoisie = $("classe").value;
+
+  const cleMatiere =
+    matiereChoisie === "Mathématiques" ? "maths" : "svt";
+
+  const select = $("chapitre");
+  select.innerHTML = "";
+
+  const premier = document.createElement("option");
+  premier.value = "";
+  premier.textContent = "Choisir un chapitre";
+  select.appendChild(premier);
+
+  if (!window.REFERENTIEL_PROGRAMMES) {
+    alert("Le référentiel pédagogique n'est pas chargé.");
+    return;
+  }
+
+  const chapitres = obtenirChapitres(
+    cleMatiere,
+    classeChoisie
+  );
+
+  chapitres.forEach(chapitre => {
+    const option = document.createElement("option");
+    option.value = chapitre;
+    option.textContent = chapitre;
+    select.appendChild(option);
+  });
+}
+
+$("matiere").addEventListener("change", actualiserChapitres);
+$("classe").addEventListener("change", actualiserChapitres);
+
+document.addEventListener("DOMContentLoaded", actualiserChapitres);
 
 $("type").addEventListener("change", () => {
   $("zoneQcm").style.display =
