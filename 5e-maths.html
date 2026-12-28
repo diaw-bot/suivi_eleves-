@@ -1443,23 +1443,7 @@ function gradeQuiz() {
   const panel = document.getElementById("results-panel");
   panel.style.display = "block";
   panel.scrollIntoView({ behavior: "smooth", block: "start" });
-}
 
-    
-  document.getElementById("btn-whatsapp").addEventListener("click", () => {
-      const report = document.getElementById("report-text").value;
-      const rawPhone = document.getElementById("teacher-wa").value.replace(/[^\d]/g, "");
-      const encoded = encodeURIComponent(report);
-      const url = rawPhone
-        ? `https://wa.me/${rawPhone}?text=${encoded}`
-        : `https://wa.me/?text=${encoded}`;
-
-      if (!rawPhone) {
-        document.getElementById("wa-notice").innerHTML =
-          `Aucun numéro de professeur n’est renseigné : WhatsApp s’ouvrira pour te laisser choisir le contact du professeur, puis tu devras appuyer sur <strong>Envoyer</strong>.`;
-      }
-      window.open(url, "_blank", "noopener,noreferrer");
-    });
     
 document.getElementById("btn-export").addEventListener("click", () => {
   const history = loadHistory();
