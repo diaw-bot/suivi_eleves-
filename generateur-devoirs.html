@@ -563,7 +563,8 @@ function reinitialiser() {
 </script>
 <script src="referentiel-programmes.js"></script>
 
-<!-- MODULE IMPORTATION DES DEVOIRS HTML GITHUB -->
+
+<!-- MODULE IMPORTATION ET EXTRACTION DES DEVOIRS HTML -->
 <section id="importation-github" style="
   margin:20px auto;
   padding:18px;
@@ -575,52 +576,66 @@ function reinitialiser() {
   <h2>📚 Importer un devoir depuis GitHub</h2>
 
   <label for="listeDevoirs">Choisir un devoir :</label>
-
-  <select id="listeDevoirs" style="width:100%;padding:12px;margin:10px 0;">
-    <option value="">Chargement des devoirs...</option>
+  <select id="listeDevoirs">
+    <option value="">Chargement...</option>
   </select>
 
-  <button type="button" onclick="chargerDevoirGitHub()"
-    style="padding:12px;background:#12365b;color:white;border:0;border-radius:7px;">
-    Charger le devoir
+  <button type="button" onclick="chargerDevoirGitHub()">
+    Télécharger et analyser le devoir
   </button>
 
   <p id="messageImportation"></p>
 
   <div id="contenuDevoir"
-    style="background:white;padding:15px;margin-top:15px;border-radius:8px;">
+       style="background:white;padding:12px;border-radius:8px;">
+  </div>
+
+  <div id="commandesImportation" hidden>
+    <h3>Questions récupérées</h3>
+    <p id="progressionImportation"></p>
+    <button type="button" onclick="chargerQuestionSuivante()">
+      Charger la prochaine question
+    </button>
   </div>
 </section>
 
 <script>
-const DEPOT_DEVOIRS =
+"use strict";
+
+const DEPOT_DEVOIRS_CEM =
 "https://api.github.com/repos/diaw-bot/suivi_eleves-/contents/devoirs/devoirs?ref=main";
 
-    
+let questionsImportees = [];
+let indexImportation = 0;
+
 async function listerDevoirsGitHub() {
-  const liste = document.getElementById("listeDevoirs");
-  const message = document.getElementById("messageImportation");
+  const liste = $("listeDevoirs");
+  const message = $("messageImportation");
 
   liste.innerHTML = '<option value="">Chargement...</option>';
 
   try {
-    const url = "https://api.github.com/repos/diaw-bot/suivi_eleves-/contents/devoirs/devoirs?ref=main";
-
-    const reponse = await fetch(url, {
-      headers: { "Accept": "application/vnd.github+json" },
+    const reponse = await fetch(DEPOT_DEVOIRS_CEM, {
+      headers: {
+        "Accept": "application/vnd.github+json"
+      },
       cache: "no-store"
     });
 
     if (!reponse.ok) {
-      throw new Error("GitHub : erreur HTTP " + reponse.status);
+      throw new Error("Erreur GitHub : " + reponse.status);
     }
 
     const fichiers = await reponse.json();
 
-    liste.innerHTML = '<option value="">Sélectionner un devoir</option>';
+    liste.innerHTML =
+      '<option value="">Sélectionner un devoir</option>';
 
     fichiers
-      .filter(f => f.type === "file" && /\.html$/i.test(f.name))
+      .filter(f =>
+        f.type === "file" &&
+        f.name.toLowerCase().endsWith(".html")
+      )
       .forEach(f => {
         const option = document.createElement("option");
         option.value = f.download_url;
@@ -629,98 +644,182 @@ async function listerDevoirsGitHub() {
       });
 
     message.textContent =
-      "Nombre de devoirs trouvés : " + (liste.options.length - 1);
+      "Nombre de devoirs disponibles : " +
+      (liste.options.length - 1);
 
   } catch (erreur) {
-    liste.innerHTML = '<option value="">Erreur de chargement</option>';
     message.textContent = erreur.message;
-    console.error("Importation GitHub :", erreur);
   }
 }
- {
-  const liste = document.getElementById("listeDevoirs");
-  const message = document.getElementById("messageImportation");
 
-  try {
-    const reponse = await fetch(DEPOT_DEVOIRS);
+function extraireQuestionsHTML(doc) {
+  const resultats = [];
 
-    if (!reponse.ok) throw new Error("Impossible de lire le dossier GitHub.");
+  // Format du devoir de test :
+  // <p>Question 1 : ...</p>
+  doc.querySelectorAll("p, li").forEach(element => {
+    const texte = element.textContent.trim();
 
-    const fichiers = await reponse.json();
+    const correspondance = texte.match(
+      /^Question\s*\d+\s*[:.)-]\s*(.+)$/is
+    );
 
-    liste.innerHTML = '<option value="">Sélectionner un devoir</option>';
-
-    fichiers
-      .filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".html"))
-      .forEach(f => {
-        const option = document.createElement("option");
-        option.value = f.download_url;
-        option.textContent = f.name;
-        liste.appendChild(option);
-      });
-
-    if (liste.options.length === 1) {
-      message.textContent = "Aucun devoir HTML trouvé.";
-    } else {
-      message.textContent = "Devoirs disponibles : " + (liste.options.length - 1);
+    if (correspondance) {
+      resultats.push(correspondance[1].trim());
     }
+  });
 
-  } catch (erreur) {
-    message.textContent = "Erreur : " + erreur.message;
+  // Autre format : cartes de questions HTML.
+  if (resultats.length === 0) {
+    doc.querySelectorAll(".question, [data-question]")
+      .forEach(element => {
+        const h = element.querySelector("h3, h4");
+        const p = element.querySelector("p");
+
+        if (p && !/^Question\s*\d+/i.test(p.textContent.trim())) {
+          resultats.push(p.textContent.trim());
+        } else if (p) {
+          resultats.push(
+            p.textContent.replace(/^Question\s*\d+\s*[:.)-]\s*/i, "").trim()
+          );
+        } else if (h) {
+          resultats.push(
+            h.textContent.replace(/^Question\s*\d+\s*[:.)-]\s*/i, "").trim()
+          );
+        }
+      });
   }
+
+  return [...new Set(resultats)].filter(Boolean);
 }
 
 async function chargerDevoirGitHub() {
-  const url = document.getElementById("listeDevoirs").value;
-  const message = document.getElementById("messageImportation");
-  const zone = document.getElementById("contenuDevoir");
+  const url = $("listeDevoirs").value;
+  const message = $("messageImportation");
+  const zone = $("contenuDevoir");
 
   if (!url) {
-    message.textContent = "Veuillez sélectionner un devoir.";
+    message.textContent = "Sélectionnez un devoir.";
     return;
   }
 
   try {
-    message.textContent = "Chargement en cours...";
+    message.textContent = "Téléchargement et analyse...";
+    $("commandesImportation").hidden = true;
 
     const reponse = await fetch(url);
-    if (!reponse.ok) throw new Error("Lecture impossible.");
+
+    if (!reponse.ok) {
+      throw new Error("Impossible de télécharger le devoir.");
+    }
 
     const html = await reponse.text();
 
-    const documentHTML = new DOMParser().parseFromString(html, "text/html");
+    const doc = new DOMParser().parseFromString(
+      html, "text/html"
+    );
 
-    zone.replaceChildren();
+    // Récupération des informations générales.
+    const titre = doc.querySelector("h1");
+    if (titre && $("titre")) {
+      $("titre").value = titre.textContent.trim();
+    }
 
-    // Afficher uniquement le contenu pédagogique, sans exécuter
-    // les scripts du fichier importé.
-    const contenu = documentHTML.body || documentHTML.documentElement;
+    const chapitres = [...doc.querySelectorAll("h2, h3")];
+    const chapitre = chapitres.find(h =>
+      /^Chapitre\s*:/i.test(h.textContent.trim())
+    );
 
-    const copie = contenu.cloneNode(true);
-    copie.querySelectorAll("script, iframe, object, embed, form").forEach(e => e.remove());
+    if (chapitre) {
+      $("lecon").value =
+        chapitre.textContent.replace(/^Chapitre\s*:/i, "").trim();
+    }
 
-    copie.querySelectorAll("*").forEach(e => {
-      [...e.attributes].forEach(a => {
-        if (a.name.toLowerCase().startsWith("on") ||
-            (["href", "src"].includes(a.name.toLowerCase()) &&
-             /^\s*javascript:/i.test(a.value))) {
-          e.removeAttribute(a.name);
-        }
-      });
-    });
+    // Identification de la classe.
+    const texteComplet = doc.body.textContent;
 
-    zone.appendChild(document.importNode(copie, true));
+    const classe = ["6e", "5e", "4e", "3e"].find(c =>
+      new RegExp("\\b" + c + "\\b", "i").test(texteComplet)
+    );
 
-    message.textContent = "Devoir chargé avec succès.";
+    if (classe) $("classe").value = classe;
+
+    // Extraction des énoncés.
+    questionsImportees = extraireQuestionsHTML(doc);
+    indexImportation = 0;
+
+    zone.textContent =
+      questionsImportees.length +
+      " question(s) récupérée(s) depuis le devoir.";
+
+    if (questionsImportees.length === 0) {
+      message.textContent =
+        "Aucune question reconnue. Vérifiez la structure HTML.";
+      return;
+    }
+
+    $("commandesImportation").hidden = false;
+
+    afficherProgressionImportation();
+
+    message.textContent =
+      "Devoir téléchargé et analysé avec succès.";
+
+    chargerQuestionSuivante();
 
   } catch (erreur) {
-    message.textContent = "Erreur de chargement : " + erreur.message;
+    message.textContent =
+      "Erreur : " + erreur.message;
   }
 }
 
+function afficherProgressionImportation() {
+  $("progressionImportation").textContent =
+    indexImportation + " / " +
+    questionsImportees.length + " question(s) chargée(s).";
+}
+
+function chargerQuestionSuivante() {
+  if (indexImportation >= questionsImportees.length) {
+    $("progressionImportation").textContent =
+      "Toutes les questions ont été chargées.";
+
+    return;
+  }
+
+  $("enonce").value =
+    questionsImportees[indexImportation];
+
+  // Les réponses ne sont pas inventées.
+  $("reponse").value = "";
+  $("propositions").value = "";
+  $("explication").value = "";
+  $("objectif").value = "";
+  $("points").value = "1";
+  $("type").value = "texte";
+
+  $("zoneQcm").style.display = "none";
+
+  indexImportation++;
+
+  afficherProgressionImportation();
+
+  $("enonce").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  $("messageImportation").textContent =
+    "Question chargée. Complétez sa réponse attendue, " +
+    "son objectif et son barème, puis cliquez sur " +
+    "Ajouter la question.";
+}
+
+// Chargement initial.
 listerDevoirsGitHub();
 </script>
-<!-- FIN MODULE IMPORTATION -->
+<!-- FIN MODULE IMPORTATION ET EXTRACTION -->
+
 
 </body>
 </html>
