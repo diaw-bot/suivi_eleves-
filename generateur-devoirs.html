@@ -565,6 +565,7 @@ function reinitialiser() {
 
 
 
+
 <!-- IMPORTATION COMPLETE DES DEVOIRS HTML GITHUB -->
 <section id="importation-github" style="
   margin:20px auto;
@@ -574,7 +575,7 @@ function reinitialiser() {
   border:1px solid #c8d8e8;
   border-radius:12px;
 ">
-  <h2>📚 Importer un devoir complet depuis GitHub</h2>
+  <h2>Importer un devoir complet depuis GitHub</h2>
 
   <label for="listeDevoirs">Choisir un devoir HTML</label>
   <select id="listeDevoirs">
@@ -590,23 +591,19 @@ function reinitialiser() {
 </section>
 
 <script>
-"use strict";
-
 const API_DEVOIRS_CEM =
 "https://api.github.com/repos/diaw-bot/suivi_eleves-/contents/devoirs/devoirs?ref=main";
 
 async function listerDevoirsGitHub() {
-  const liste = document.getElementById("listeDevoirs");
-  const message = document.getElementById("messageImportation");
+  const liste = $("listeDevoirs");
+  const message = $("messageImportation");
 
   try {
     const r = await fetch(API_DEVOIRS_CEM, {cache:"no-store"});
     if (!r.ok) throw new Error("GitHub HTTP " + r.status);
 
     const fichiers = await r.json();
-
-    liste.innerHTML =
-      '<option value="">Sélectionner un devoir</option>';
+    liste.innerHTML = '<option value="">Sélectionner un devoir</option>';
 
     fichiers.filter(f =>
       f.type === "file" && /\.html$/i.test(f.name)
@@ -621,54 +618,56 @@ async function listerDevoirsGitHub() {
       (liste.options.length - 1) + " devoir(s) disponible(s).";
 
   } catch(e) {
-    message.textContent = "Erreur : " + e.message;
+    message.textContent = "Erreur de lecture GitHub : " + e.message;
   }
 }
 
-function extraireTexteQuestion(element) {
-  const clone = element.cloneNode(true);
+function afficherApercuImportation(data) {
+  const zone = $("apercuImportation");
+  zone.replaceChildren();
 
-  clone.querySelectorAll(
-    "input,button,script,style"
-  ).forEach(e => e.remove());
+  const titre = document.createElement("h3");
+  titre.textContent = data.title || "Devoir importé";
+  zone.appendChild(titre);
 
-  return clone.textContent.trim();
-}
+  data.questions.forEach(q => {
+    const bloc = document.createElement("div");
+    bloc.style.cssText =
+      "background:white;padding:12px;margin:10px 0;border-radius:8px;border:1px solid #ccd6e0";
 
-function extraireQuestionsCompletes(doc) {
-  const resultats = [];
+    const enonce = document.createElement("p");
+    enonce.textContent = "Question " + q.number + " : " + q.text;
+    bloc.appendChild(enonce);
 
-  // Format : Question 1 : énoncé
-  doc.querySelectorAll("p,li").forEach(el => {
-    const texte = extraireTexteQuestion(el);
-
-    const match = texte.match(
-      /^Question\s*\d+\s*[:.)-]\s*(.+)$/i
-    );
-
-    if (match && match[1].trim()) {
-      resultats.push(match[1].trim());
+    if (q.options && q.options.length) {
+      q.options.forEach(o => {
+        const p = document.createElement("p");
+        p.textContent = o.label + ") " + o.text;
+        bloc.appendChild(p);
+      });
     }
+
+    const reponse = document.createElement("p");
+    reponse.textContent =
+      "Bonne(s) réponse(s) : " + q.correct.join(", ");
+    bloc.appendChild(reponse);
+
+    const explication = document.createElement("p");
+    explication.textContent =
+      "Explication : " + q.explanation;
+    bloc.appendChild(explication);
+
+    const points = document.createElement("p");
+    points.textContent = "Barème : " + q.points + " point(s)";
+    bloc.appendChild(points);
+
+    zone.appendChild(bloc);
   });
-
-  // Format : cartes HTML de questions
-  if (!resultats.length) {
-    doc.querySelectorAll(
-      ".question,[data-question]"
-    ).forEach(el => {
-      const texte = extraireTexteQuestion(el);
-
-      if (texte) resultats.push(texte);
-    });
-  }
-
-  return [...new Set(resultats)];
 }
 
 async function importerDevoirComplet() {
-  const url = document.getElementById("listeDevoirs").value;
-  const message = document.getElementById("messageImportation");
-  const apercu = document.getElementById("apercuImportation");
+  const url = $("listeDevoirs").value;
+  const message = $("messageImportation");
 
   if (!url) {
     message.textContent = "Sélectionnez un devoir.";
@@ -676,62 +675,83 @@ async function importerDevoirComplet() {
   }
 
   try {
-    message.textContent = "Lecture complète du devoir...";
-    apercu.replaceChildren();
+    message.textContent = "Lecture du devoir en cours...";
+    $("apercuImportation").replaceChildren();
 
-    const r = await fetch(url);
-    if (!r.ok) throw new Error("Téléchargement impossible.");
+    const r = await fetch(url, {cache:"no-store"});
+    if (!r.ok) throw new Error("Téléchargement impossible : HTTP " + r.status);
 
     const html = await r.text();
-    const doc = new DOMParser().parseFromString(
-      html, "text/html"
-    );
+    const doc = new DOMParser().parseFromString(html, "text/html");
 
-    const nouvellesQuestions = extraireQuestionsCompletes(doc);
+    const blocJSON = doc.getElementById("donnees-devoir");
 
-    if (!nouvellesQuestions.length) {
-      throw new Error("Aucune question reconnue dans ce document.");
+    if (!blocJSON) {
+      throw new Error("Bloc de données donnees-devoir introuvable.");
     }
 
-    // Récupération des métadonnées disponibles.
-    const titre = doc.querySelector("h1");
-    if (titre) $("titre").value = titre.textContent.trim();
+    const data = JSON.parse(blocJSON.textContent);
 
-    const chapitre = [...doc.querySelectorAll("h2,h3")]
-      .find(el => /^Chapitre\s*:/i.test(el.textContent.trim()));
-
-    if (chapitre) {
-      $("lecon").value = chapitre.textContent
-        .replace(/^Chapitre\s*:/i, "").trim();
+    if (!Array.isArray(data.questions) || !data.questions.length) {
+      throw new Error("Aucune question dans les données du devoir.");
     }
 
-    // Éviter de supprimer les questions déjà présentes.
-    const debut = questions.length;
+    // Métadonnées du devoir
+    $("titre").value = data.title || "";
+    $("matiere").value = data.subject || "Mathématiques";
+    $("classe").value = data.class || "6e";
+    $("consignes").value = data.instructions || "";
 
-    nouvellesQuestions.forEach((texte, index) => {
-      questions.push({
-        id: "q" + (questions.length + 1),
-        text: texte,
-        answer: "",
-        points: 1,
-        type: "texte",
-        options: [],
-        explanation: "",
-        objective: "À préciser",
-        chapter: $("chapitre").value || "Non précisé"
+    actualiserChapitres();
+
+    if (data.objectives) {
+      $("objectifs").value = data.objectives.join("\n");
+    }
+
+    // Importer les questions sans perdre les propositions et corrections.
+    questions.length = 0;
+
+    data.questions.forEach((q, index) => {
+      const options = (q.options || []).map(o =>
+        o.label + ") " + o.text
+      );
+
+      const bonnesReponses = (q.correct || []).map(label => {
+        const option = (q.options || []).find(o => o.label === label);
+        return option ? option.label + ") " + option.text : label;
       });
 
-      const ligne = document.createElement("p");
-      ligne.textContent =
-        "Question " + (index + 1) + " : " + texte;
-      apercu.appendChild(ligne);
+      const type =
+        q.type === "true_false" ? "vrai-faux" :
+        q.type === "single_choice" ? "qcm" :
+        q.type === "multiple_choice" ? "qcm-multiple" :
+        "texte";
+
+      questions.push({
+        id: "q" + (index + 1),
+        text: q.text || "",
+        answer: bonnesReponses.join(" ; "),
+        points: Number(q.points) || 1,
+        type: type,
+        options: options,
+        explanation: q.explanation || "",
+        objective: q.objective || "Non précisé",
+        chapter: q.chapter || "Non précisé",
+
+        // Données complémentaires conservées
+        correctAnswers: q.correct || [],
+        sourceType: q.type || "",
+        stimulus: q.stimulus || null,
+        questionNumber: q.number || index + 1
+      });
     });
 
     afficherQuestions();
+    afficherApercuImportation(data);
 
     message.textContent =
-      nouvellesQuestions.length +
-      " question(s) importée(s) avec succès.";
+      "Importation réussie : " + questions.length +
+      " questions, propositions, réponses, explications et barèmes récupérés.";
 
     $("compteur").scrollIntoView({
       behavior:"smooth",
@@ -746,6 +766,7 @@ async function importerDevoirComplet() {
 listerDevoirsGitHub();
 </script>
 <!-- FIN IMPORTATION COMPLETE -->
+
 
 
 
