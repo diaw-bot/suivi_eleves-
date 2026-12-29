@@ -596,7 +596,48 @@ function reinitialiser() {
 const DEPOT_DEVOIRS =
 "https://api.github.com/repos/diaw-bot/suivi_eleves-/contents/devoirs/devoirs?ref=main";
 
+    
 async function listerDevoirsGitHub() {
+  const liste = document.getElementById("listeDevoirs");
+  const message = document.getElementById("messageImportation");
+
+  liste.innerHTML = '<option value="">Chargement...</option>';
+
+  try {
+    const url = "https://api.github.com/repos/diaw-bot/suivi_eleves-/contents/devoirs/devoirs?ref=main";
+
+    const reponse = await fetch(url, {
+      headers: { "Accept": "application/vnd.github+json" },
+      cache: "no-store"
+    });
+
+    if (!reponse.ok) {
+      throw new Error("GitHub : erreur HTTP " + reponse.status);
+    }
+
+    const fichiers = await reponse.json();
+
+    liste.innerHTML = '<option value="">Sélectionner un devoir</option>';
+
+    fichiers
+      .filter(f => f.type === "file" && /\.html$/i.test(f.name))
+      .forEach(f => {
+        const option = document.createElement("option");
+        option.value = f.download_url;
+        option.textContent = f.name;
+        liste.appendChild(option);
+      });
+
+    message.textContent =
+      "Nombre de devoirs trouvés : " + (liste.options.length - 1);
+
+  } catch (erreur) {
+    liste.innerHTML = '<option value="">Erreur de chargement</option>';
+    message.textContent = erreur.message;
+    console.error("Importation GitHub :", erreur);
+  }
+}
+ {
   const liste = document.getElementById("listeDevoirs");
   const message = document.getElementById("messageImportation");
 
