@@ -562,5 +562,124 @@ function reinitialiser() {
 }
 </script>
 <script src="referentiel-programmes.js"></script>
+
+<!-- MODULE IMPORTATION DES DEVOIRS HTML GITHUB -->
+<section id="importation-github" style="
+  margin:20px auto;
+  padding:18px;
+  max-width:900px;
+  background:#eef4fa;
+  border:1px solid #c8d8e8;
+  border-radius:12px;
+">
+  <h2>📚 Importer un devoir depuis GitHub</h2>
+
+  <label for="listeDevoirs">Choisir un devoir :</label>
+
+  <select id="listeDevoirs" style="width:100%;padding:12px;margin:10px 0;">
+    <option value="">Chargement des devoirs...</option>
+  </select>
+
+  <button type="button" onclick="chargerDevoirGitHub()"
+    style="padding:12px;background:#12365b;color:white;border:0;border-radius:7px;">
+    Charger le devoir
+  </button>
+
+  <p id="messageImportation"></p>
+
+  <div id="contenuDevoir"
+    style="background:white;padding:15px;margin-top:15px;border-radius:8px;">
+  </div>
+</section>
+
+<script>
+const DEPOT_DEVOIRS = 
+"https://api.github.com/repos/diaw-bot/suivi_eleves-/contents/devoirs?ref=main";
+
+async function listerDevoirsGitHub() {
+  const liste = document.getElementById("listeDevoirs");
+  const message = document.getElementById("messageImportation");
+
+  try {
+    const reponse = await fetch(DEPOT_DEVOIRS);
+
+    if (!reponse.ok) throw new Error("Impossible de lire le dossier GitHub.");
+
+    const fichiers = await reponse.json();
+
+    liste.innerHTML = '<option value="">Sélectionner un devoir</option>';
+
+    fichiers
+      .filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".html"))
+      .forEach(f => {
+        const option = document.createElement("option");
+        option.value = f.download_url;
+        option.textContent = f.name;
+        liste.appendChild(option);
+      });
+
+    if (liste.options.length === 1) {
+      message.textContent = "Aucun devoir HTML trouvé.";
+    } else {
+      message.textContent = "Devoirs disponibles : " + (liste.options.length - 1);
+    }
+
+  } catch (erreur) {
+    message.textContent = "Erreur : " + erreur.message;
+  }
+}
+
+async function chargerDevoirGitHub() {
+  const url = document.getElementById("listeDevoirs").value;
+  const message = document.getElementById("messageImportation");
+  const zone = document.getElementById("contenuDevoir");
+
+  if (!url) {
+    message.textContent = "Veuillez sélectionner un devoir.";
+    return;
+  }
+
+  try {
+    message.textContent = "Chargement en cours...";
+
+    const reponse = await fetch(url);
+    if (!reponse.ok) throw new Error("Lecture impossible.");
+
+    const html = await reponse.text();
+
+    const documentHTML = new DOMParser().parseFromString(html, "text/html");
+
+    zone.replaceChildren();
+
+    // Afficher uniquement le contenu pédagogique, sans exécuter
+    // les scripts du fichier importé.
+    const contenu = documentHTML.body || documentHTML.documentElement;
+
+    const copie = contenu.cloneNode(true);
+    copie.querySelectorAll("script, iframe, object, embed, form").forEach(e => e.remove());
+
+    copie.querySelectorAll("*").forEach(e => {
+      [...e.attributes].forEach(a => {
+        if (a.name.toLowerCase().startsWith("on") ||
+            (["href", "src"].includes(a.name.toLowerCase()) &&
+             /^\s*javascript:/i.test(a.value))) {
+          e.removeAttribute(a.name);
+        }
+      });
+    });
+
+    zone.appendChild(document.importNode(copie, true));
+
+    message.textContent = "Devoir chargé avec succès.";
+
+  } catch (erreur) {
+    message.textContent = "Erreur de chargement : " + erreur.message;
+  }
+}
+
+listerDevoirsGitHub();
+</script>
+<!-- FIN MODULE IMPORTATION -->
+
 </body>
 </html>
