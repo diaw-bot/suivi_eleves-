@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire de révision — Mathématiques 6e | CEM Keur Madaro</title>
+<style>
+:root{--bleu:#173b63;--vert:#315f48;--fond:#f4f6f8;--ligne:#cbd5df}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;line-height:1.5;color:#17212b;margin:0;background:var(--fond)}
+main{max-width:950px;margin:24px auto;background:white;padding:28px}
+header{border:2px solid var(--bleu);padding:16px;text-align:center}
+header h1{color:var(--bleu);font-size:23px;margin:12px 0 4px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0;padding:12px;border:1px solid var(--ligne)}
+.notice{background:#fff8e5;border-left:5px solid #d48a19;padding:12px;margin:16px 0}
+h2{background:var(--bleu);color:white;padding:9px 12px;font-size:18px}
+h3{color:var(--vert);border-bottom:1px solid var(--vert);padding-bottom:5px}
+.question{padding:12px 8px;border-bottom:1px dotted var(--ligne);break-inside:avoid}
+.question p{margin:5px 0}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px;margin:8px 0 0 12px}
+.choice{padding:2px 0}.tag{font-size:13px;color:#566574}
+table{border-collapse:collapse;width:100%;margin:10px 0}th,td{border:1px solid #9eacba;padding:7px;text-align:left}th{background:#e8eef4}
+.diagram{display:block;margin:12px auto;max-width:100%;height:auto}
+#correction{margin-top:32px}.correction-item{padding:9px;border-bottom:1px solid var(--ligne);break-inside:avoid}
+@media print{body{background:white}main{margin:0;max-width:none;padding:12mm}.no-print{display:none}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><strong>RÉPUBLIQUE DU SÉNÉGAL</strong> <span style="float:right"><strong>CEM KEUR MADARO</strong></span></div>
+<div style="text-align:left">IA THIÈS • IEF THIÈS DÉPARTEMENT <span style="float:right">ANNÉE SCOLAIRE : 2026 – 2027</span></div>
+<h1>QUESTIONNAIRE DE RÉVISION — MATHÉMATIQUES 6e</h1>
+<div>Activités numériques &amp; Activités géométriques • 20 questions • Barème total : / 20</div>
+</header>
+<div class="meta"><span>Nom et Prénom : __________________________</span><span>Classe : 6e ____</span><span>Note : ____ / 20</span></div>
+<div class="notice"><strong>Consignes :</strong> Lis attentivement chaque question et observe bien les documents (tableau, texte et figures). Chaque question vaut 1 point. Pour les QCM à choix unique et Vrai/Faux, coche une seule case. Pour les QCM à choix multiples, coche toutes les bonnes réponses.</div>
+<h2>PARTIE I : ACTIVITÉS NUMÉRIQUES (10 points)</h2>
+<h3>Chapitre 1 : Nombres décimaux arithmétiques</h3>
+<div id="questions"></div>
+<h3>Chapitre 2 : Addition et soustraction des décimaux</h3>
+<div id="questions2"></div>
+<h2>PARTIE II : ACTIVITÉS GÉOMÉTRIQUES (10 points)</h2>
+<h3>Chapitre 3 : Éléments de géométrie (droites, demi-droites, segments)</h3>
+<div id="questions3"></div>
+<h3>Chapitre 4 : Le cercle</h3>
+<div id="questions4"></div>
+<section id="correction">
+<h2>CORRIGÉ ET BARÈME (À L'USAGE DU PROFESSEUR)</h2>
+<div id="corrige"></div>
+</section>
+<p class="no-print" style="font-size:12px;color:#667">Fichier HTML structuré pour importation : les données complètes sont intégrées dans le bloc JSON ci-dessous.</p>
+</main>
+<script type="application/json" id="donnees-devoir">
+{
+  "schema_version":"1.0",
+  "title":"Questionnaire de révision — Mathématiques 6e",
+  "subject":"Mathématiques",
+  "class":"6e",
+  "school":"CEM Keur Madaro",
+  "academic_year":"2026-2027",
+  "duration":"",
+  "total_points":20,
+  "instructions":"Chaque question vaut 1 point. Pour les QCM à choix unique et Vrai/Faux, coche une seule case. Pour les QCM à choix multiples, coche toutes les bonnes réponses.",
+  "questions":[
+    {"number":1,"chapter":"Nombres décimaux arithmétiques","type":"single_choice","points":1,"text":"Dans le nombre décimal 47,308, quel est le chiffre des centièmes ?","options":[{"label":"a","text":"3"},{"label":"b","text":"0"},{"label":"c","text":"8"},{"label":"d","text":"7"}],"correct":["b"],"explanation":"Après la virgule : 3 est le chiffre des dixièmes, 0 celui des centièmes et 8 celui des millièmes."},
+    {"number":2,"chapter":"Nombres décimaux arithmétiques","type":"single_choice","points":1,"text":"D'après le tableau ci-dessous, quel élève est le plus grand ?","stimulus":{"type":"table","headers":["Élève","Taille (en m)"],"rows":[["Awa","1,42"],["Moussa","1,408"],["Fatou","1,45"],["Ibrahima","1,39"]]},"options":[{"label":"a","text":"Awa"},{"label":"b","text":"Moussa"},{"label":"c","text":"Fatou"},{"label":"d","text":"Ibrahima"}],"correct":["c"],"explanation":"En comparant les décimaux : 1,39 < 1,408 < 1,42 < 1,45. Fatou est donc la plus grande."},
+    {"number":3,"chapter":"Nombres décimaux arithmétiques","type":"multiple_choice","points":1,"text":"Coche TOUTES les écritures égales au nombre 12,50.","options":[{"label":"a","text":"12,5"},{"label":"b","text":"12,05"},{"label":"c","text":"012,500"},{"label":"d","text":"12 + 0,5"}],"correct":["a","c","d"],"explanation":"Les zéros placés à droite de la partie décimale ne changent pas la valeur. Ainsi 12,5 = 12,50 = 012,500 et 12 + 0,5 = 12,5."},
+    {"number":4,"chapter":"Nombres décimaux arithmétiques","type":"true_false","points":1,"text":"Le nombre 6,75 est compris entre 6,7 et 6,8.","options":[{"label":"Vrai","text":"Vrai"},{"label":"Faux","text":"Faux"}],"correct":["Vrai"],"explanation":"On peut écrire 6,70 < 6,75 < 6,80. L'affirmation est vraie."},
+    {"number":5,"chapter":"Nombres décimaux arithmétiques","type":"single_choice","points":1,"text":"Quelle est la partie entière du nombre 205,04 ?","options":[{"label":"a","text":"205"},{"label":"b","text":"04"},{"label":"c","text":"205,0"},{"label":"d","text":"4"}],"correct":["a"],"explanation":"La partie entière d'un nombre décimal est située à gauche de la virgule : c'est 205."},
+    {"number":6,"chapter":"Addition et soustraction des décimaux","type":"single_choice","points":1,"text":"Calcule la somme : 14,5 + 3,25 =","options":[{"label":"a","text":"17,30"},{"label":"b","text":"17,75"},{"label":"c","text":"47,0"},{"label":"d","text":"17,075"}],"correct":["b"],"explanation":"On aligne les virgules : 14,50 + 3,25 = 17,75."},
+    {"number":7,"chapter":"Addition et soustraction des décimaux","type":"single_choice","points":1,"text":"Calcule la différence : 20 − 6,4 =","options":[{"label":"a","text":"14,4"},{"label":"b","text":"13,6"},{"label":"c","text":"14,6"},{"label":"d","text":"13,4"}],"correct":["b"],"explanation":"20,0 − 6,4 = 13,6. Vérification : 13,6 + 6,4 = 20,0."},
+    {"number":8,"chapter":"Addition et soustraction des décimaux","type":"multiple_choice","points":1,"text":"Coche TOUTES les égalités qui sont vraies.","options":[{"label":"a","text":"7,5 + 2,5 = 10"},{"label":"b","text":"8,4 + 1,2 = 1,2 + 8,4"},{"label":"c","text":"9 − 3,5 = 3,5 − 9"},{"label":"d","text":"15,8 − 0 = 15,8"}],"correct":["a","b","d"],"explanation":"a est vraie car 7,5 + 2,5 = 10. b est vraie grâce à la commutativité de l'addition. c est fausse car la soustraction n'est pas commutative. d est vraie car soustraire zéro ne change pas le nombre."},
+    {"number":9,"chapter":"Addition et soustraction des décimaux","type":"true_false","points":1,"text":"La marchande doit lui rendre exactement 1 000 F.","stimulus":{"type":"situation","text":"Au marché de Thiès, Aminata achète du riz à 2 500,5 F et de l'huile à 1 499,5 F. Elle paie avec un billet de 5 000 F."},"options":[{"label":"Vrai","text":"Vrai"},{"label":"Faux","text":"Faux"}],"correct":["Vrai"],"explanation":"Dépense : 2 500,5 + 1 499,5 = 4 000 F. Monnaie : 5 000 − 4 000 = 1 000 F. L'affirmation est vraie."},
+    {"number":10,"chapter":"Addition et soustraction des décimaux","type":"single_choice","points":1,"text":"Un ordre de grandeur de la somme 48,9 + 31,2 est :","options":[{"label":"a","text":"50"},{"label":"b","text":"70"},{"label":"c","text":"80"},{"label":"d","text":"100"}],"correct":["c"],"explanation":"On arrondit 48,9 à 50 et 31,2 à 30. Donc 50 + 30 = 80."},
+    {"number":11,"chapter":"Éléments de géométrie","type":"single_choice","points":1,"text":"Comment note-t-on le segment d'extrémités A et B ?","options":[{"label":"a","text":"(AB)"},{"label":"b","text":"[AB]"},{"label":"c","text":"[AB)"},{"label":"d","text":"AB"}],"correct":["b"],"explanation":"Le segment d'extrémités A et B se note [AB]. Les crochets indiquent que le segment est limité par ses deux extrémités."},
+    {"number":12,"chapter":"Éléments de géométrie","type":"single_choice","points":1,"text":"Observe la figure ci-dessous. Quels points sont alignés ?","stimulus":{"type":"diagram","description":"Les points A, B et C sont placés sur une même droite horizontale. Le point D est au-dessus de cette droite."},"options":[{"label":"a","text":"A, B et D"},{"label":"b","text":"A, B et C"},{"label":"c","text":"B, C et D"},{"label":"d","text":"A, C et D"}],"correct":["b"],"explanation":"Les points A, B et C appartiennent à la même droite : ils sont alignés."},
+    {"number":13,"chapter":"Éléments de géométrie","type":"multiple_choice","points":1,"text":"En reprenant la figure de la question 12, coche TOUTES les notations correctes.","options":[{"label":"a","text":"B ∈ [AC]"},{"label":"b","text":"D ∉ (AB)"},{"label":"c","text":"C ∈ [AB]"},{"label":"d","text":"C ∈ [AB)"}],"correct":["a","b","d"],"explanation":"B appartient au segment [AC]. D n'appartient pas à la droite (AB), car il n'est pas aligné avec A et B. C n'appartient pas au segment [AB], mais appartient à la demi-droite [AB)."},
+    {"number":14,"chapter":"Éléments de géométrie","type":"true_false","points":1,"text":"Par deux points distincts A et B, il passe une seule droite.","options":[{"label":"Vrai","text":"Vrai"},{"label":"Faux","text":"Faux"}],"correct":["Vrai"],"explanation":"Par deux points distincts, il passe une unique droite."},
+    {"number":15,"chapter":"Éléments de géométrie","type":"single_choice","points":1,"text":"Que représente la notation [MN) ?","options":[{"label":"a","text":"La droite passant par M et N"},{"label":"b","text":"Le segment d'extrémités M et N"},{"label":"c","text":"La demi-droite d'origine M passant par N"},{"label":"d","text":"La longueur du segment [MN]"}],"correct":["c"],"explanation":"[MN) désigne la demi-droite d'origine M qui passe par N."},
+    {"number":16,"chapter":"Le cercle","type":"single_choice","points":1,"text":"Sur le cercle de centre O ci-dessous, comment appelle-t-on le segment [EF] ?","stimulus":{"type":"diagram","description":"Un cercle de centre O. E et F sont deux points opposés du cercle ; le segment [EF] passe par le centre O. Une autre corde [MN] est dessinée au-dessus."},"options":[{"label":"a","text":"Un rayon"},{"label":"b","text":"Un diamètre"},{"label":"c","text":"Un arc de cercle"},{"label":"d","text":"Le centre"}],"correct":["b"],"explanation":"[EF] relie deux points du cercle et passe par le centre O : c'est un diamètre."},
+    {"number":17,"chapter":"Le cercle","type":"single_choice","points":1,"text":"Un cercle a un rayon de 4,5 cm. Quelle est la longueur de son diamètre ?","options":[{"label":"a","text":"2,25 cm"},{"label":"b","text":"8 cm"},{"label":"c","text":"9 cm"},{"label":"d","text":"4,5 cm"}],"correct":["c"],"explanation":"Le diamètre vaut deux fois le rayon : D = 2 × r = 2 × 4,5 = 9 cm."},
+    {"number":18,"chapter":"Le cercle","type":"multiple_choice","points":1,"text":"En observant la figure de la question 16, coche TOUTES les affirmations exactes.","options":[{"label":"a","text":"[OE] est un rayon du cercle"},{"label":"b","text":"[MN] est une corde du cercle"},{"label":"c","text":"[MN] est un diamètre du cercle"},{"label":"d","text":"OE = OF"}],"correct":["a","b","d"],"explanation":"[OE] et [OF] sont des rayons du cercle, donc OE = OF. [MN] relie deux points du cercle : c'est une corde, mais ce n'est pas un diamètre car elle ne passe pas par O."},
+    {"number":19,"chapter":"Le cercle","type":"true_false","points":1,"text":"Si un point P appartient au cercle C(O ; 5 cm), alors la distance OP est égale à 5 cm.","options":[{"label":"Vrai","text":"Vrai"},{"label":"Faux","text":"Faux"}],"correct":["Vrai"],"explanation":"Tout point appartenant à un cercle est situé à une distance du centre égale au rayon. Ici OP = 5 cm."},
+    {"number":20,"chapter":"Le cercle","type":"single_choice","points":1,"text":"Observe la position relative des deux cercles ci-dessous. Ces deux cercles sont :","stimulus":{"type":"diagram","description":"Deux cercles distincts, extérieurs l'un à l'autre, qui se touchent en un seul point."},"options":[{"label":"a","text":"Concentriques"},{"label":"b","text":"Disjoints"},{"label":"c","text":"Tangents extérieurement"},{"label":"d","text":"Sécants"}],"correct":["c"],"explanation":"Les deux cercles se touchent en un seul point à l'extérieur l'un de l'autre : ils sont tangents extérieurement."}
+  ]
+}
+</script>
+<script>
+const data=JSON.parse(document.getElementById('donnees-devoir').textContent);
+const groups=[data.questions.slice(0,5),data.questions.slice(5,10),data.questions.slice(10,15),data.questions.slice(15,20)];
+const targets=['questions','questions2','questions3','questions4'];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function drawStimulus(s){
+ if(!s)return '';
+ if(s.type==='table')return '<table><thead><tr>'+s.headers.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+s.rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ if(s.type==='situation')return '<p><strong>Situation :</strong> '+esc(s.text)+'</p>';
+ if(s.type==='diagram')return '<p><em>Figure : '+esc(s.description)+'</em></p>';
+ return '';
+}
+groups.forEach((arr,idx)=>document.getElementById(targets[idx]).innerHTML=arr.map(q=>'<div class="question"><p><strong>'+q.number+'. '+esc(q.text)+'</strong> <span class="tag">('+(q.type==='multiple_choice'?'Choix multiples':q.type==='true_false'?'Vrai / Faux':'Choix unique')+' — '+q.points+' pt)</span></p>'+drawStimulus(q.stimulus)+'<div class="choices">'+q.options.map(o=>'<div class="choice">□ '+esc(o.label)+') '+esc(o.text)+'</div>').join('')+'</div></div>').join(''));
+document.getElementById('corrige').innerHTML=data.questions.map(q=>'<div class="correction-item"><strong>Q'+q.number+' — '+esc(q.chapter)+'</strong><br><strong>Bonne(s) réponse(s) :</strong> '+q.correct.map(esc).join(', ')+'<br><strong>Explication :</strong> '+esc(q.explanation)+'<br><strong>Barème :</strong> '+q.points+' point</div>').join('');
+</script>
+</body>
+</html>
